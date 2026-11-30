@@ -15,12 +15,19 @@ export function setup(c: MotionContext): void | (() => void) {
 
   if (c.mobile) {
     root.querySelectorAll<HTMLElement>('.fl-step__visual').forEach((visual) => {
+      // De verdict-kaart is interactief: eenmaal zichtbaar nooit meer terugdraaien, anders verdwijnt hij
+      // (autoAlpha 0) zodra een tik op een chip de pagina net over de triggerlijn terugschuift.
+      const interactive = visual.querySelector('[data-verdict-root]') !== null;
       gsap.from(visual, {
         autoAlpha: 0,
         y: 16,
         duration: c.tokens.durSlow,
         ease: 'power2.out',
-        scrollTrigger: { trigger: visual, start: 'top 85%', toggleActions: 'play none none reverse' },
+        scrollTrigger: {
+          trigger: visual,
+          start: 'top 85%',
+          toggleActions: interactive ? 'play none none none' : 'play none none reverse',
+        },
       });
     });
     return;
@@ -157,7 +164,7 @@ export function setup(c: MotionContext): void | (() => void) {
     });
   }
 
-  // 04 · Eerlijk advies — geen scroll-animatie; de kaart fadet eenmalig in.
+  // 04 · Eerlijk advies — geen scroll-animatie; de kaart fadet eenmalig in (niet terug: hij is interactief).
   const advies = root.querySelector<HTMLElement>('[data-step="advies"]');
   if (advies) {
     gsap.from(advies.querySelector('.fl-verdict'), {
@@ -168,7 +175,7 @@ export function setup(c: MotionContext): void | (() => void) {
       scrollTrigger: {
         trigger: advies,
         start: 'top 85%',
-        toggleActions: 'play none none reverse',
+        toggleActions: 'play none none none',
         onEnter: () => lightTick('advies', true),
         onLeaveBack: () => lightTick('advies', false),
       },
