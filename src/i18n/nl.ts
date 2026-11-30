@@ -47,7 +47,7 @@ export const nl = {
   werkwijze: {
     kicker: 'Werkwijze',
     title: 'Van losse stappen naar een vloeiend proces',
-    lead: 'Veel processen zijn gegroeid in plaats van ontworpen. Ik maak ze zichtbaar, gestandaardiseerd, en automatiseer alleen wat dat waard is.',
+    lead: 'Veel processen zijn gegroeid in plaats van ontworpen. Ik maak ze zichtbaar en eenduidig, en automatiseer alleen wat dat waard is.',
     steps: [
       {
         id: 'kaart',
