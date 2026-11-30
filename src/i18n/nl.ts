@@ -24,7 +24,7 @@ export const nl = {
   hero: {
     kicker: 'Procesautomatisering & AI voor het mkb',
     kickerShort: 'Procesautomatisering & AI',
-    title: 'Eerst het proces op orde. Dan automatisering die de praktijk overleeft.',
+    title: 'Van abstracte bedrijfskennis naar geautomatiseerde processen.',
     lead: 'Voor productie-, handels- en dienstverlenende bedrijven met 10 tot 100 mensen. Eerst je processen in kaart, dan pas de software.',
     ctaPrimary: 'Plan een kennismaking',
     ctaSecondary: 'Hoe ik werk',
@@ -43,11 +43,11 @@ export const nl = {
     nodesMobile: ['Handmatige stap', 'Overtypen', 'Welke versie klopt?'],
   },
 
-  // 02 · Werkwijze — vervangt Inzicht, Standaard, Automatisch en Oordeel (ADR-015).
+  // Werkwijze — vervangt Inzicht, Standaard, Automatisch en Oordeel (ADR-015).
   werkwijze: {
-    kicker: 'Hoofdstuk 02 · Werkwijze',
-    title: 'Van losse stappen naar een proces dat loopt',
-    lead: 'Veel processen zijn gegroeid in plaats van ontworpen. Ik maak ze zichtbaar, maak ze eenduidig, en automatiseer alleen wat dat waard is.',
+    kicker: 'Werkwijze',
+    title: 'Van losse stappen naar een floeiend proces',
+    lead: 'Veel processen zijn gegroeid in plaats van ontworpen. Ik maak ze zichtbaar, gestandarizeerd, en automatiseer alleen wat dat waard is.',
     steps: [
       {
         id: 'kaart',
@@ -131,11 +131,11 @@ export const nl = {
     },
   },
 
-  // 03 · Aanbod (licht)
+  // Aanbod (licht)
   aanbod: {
-    kicker: 'Hoofdstuk 03 · Aanbod',
+    kicker: 'Aanbod',
     title: 'Drie stappen, één richting',
-    lead: 'Je begint klein met een audit. Wat daaruit komt, bouw ik. Wat ik bouw, houd ik draaiend.',
+    lead: 'Je begint klein met een audit. Wat daaruit komt, wordt geimplementeerd en houd ik draaiend.',
     services: [
       {
         num: '01',
@@ -173,7 +173,7 @@ export const nl = {
 
   // 04 · Over mij
   overMij: {
-    kicker: 'Hoofdstuk 04 · Wie ik ben',
+    kicker: 'Wie ik ben',
     title: 'Eén aanspreekpunt, van kaart tot code',
     name: 'Sander Nales',
     role: 'Oprichter · procesautomatisering & AI',
@@ -189,7 +189,7 @@ export const nl = {
 
   // 05 · Contact (formulierdeel licht)
   contact: {
-    kicker: 'Hoofdstuk 05 · Contact',
+    kicker: 'Contact',
     title: 'Welk proces kost jou te veel tijd?',
     lead: 'Vertel het in een paar zinnen.',
     fields: {
