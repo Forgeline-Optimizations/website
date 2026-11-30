@@ -46,8 +46,8 @@ export const nl = {
   // Werkwijze — vervangt Inzicht, Standaard, Automatisch en Oordeel (ADR-015).
   werkwijze: {
     kicker: 'Werkwijze',
-    title: 'Van losse stappen naar een floeiend proces',
-    lead: 'Veel processen zijn gegroeid in plaats van ontworpen. Ik maak ze zichtbaar, gestandarizeerd, en automatiseer alleen wat dat waard is.',
+    title: 'Van losse stappen naar een vloeiend proces',
+    lead: 'Veel processen zijn gegroeid in plaats van ontworpen. Ik maak ze zichtbaar, gestandaardiseerd, en automatiseer alleen wat dat waard is.',
     steps: [
       {
         id: 'kaart',
@@ -135,7 +135,7 @@ export const nl = {
   aanbod: {
     kicker: 'Aanbod',
     title: 'Drie stappen, één richting',
-    lead: 'Je begint klein met een audit. Wat daaruit komt, wordt geimplementeerd en houd ik draaiend.',
+    lead: 'Je begint klein met een audit. Wat daaruit komt, wordt geïmplementeerd en houd ik draaiend.',
     services: [
       {
         num: '01',
