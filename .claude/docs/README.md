@@ -10,6 +10,8 @@ Instructies voor Claude Code, één plan per fase. Werk ze in volgorde af; een f
 | 4 | `fase-4-beweging.md` | Forge line + scroll-choreografie per hoofdstuk | 2 (3 mag parallel) |
 | 5 | `fase-5-kwaliteit.md` | Mobiele afwerking, toegankelijkheid, prestaties, Lighthouse-gate | 3, 4 |
 | 6 | `fase-6-lancering.md` | SEO, OG, Plausible, DNS, livegang | 5 |
+| 7 | `fase-7-verhaal-inkorten.md` | Acht hoofdstukken naar vijf | 4 |
+| 8 | `fase-8-herpositionering.md` | Team, wij-vorm, kernzin, zeven secties, snelmenu | 7 |
 
 ## Hoe je een plan gebruikt
 - Elke stap noemt een bestand, **waarom** het nodig is en **wat** erin moet. De codevoorbeelden zijn bindend waar namen, attributen of tokens ertoe doen; elders zijn ze een richting.

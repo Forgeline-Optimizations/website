@@ -23,8 +23,12 @@ Alle teksten staan in `src/i18n/nl.ts`. Pas de tekst tussen de aanhalingstekens 
 | 3 | ~~GitHub-gebruikersnaam~~ Opgelost: de repo staat in de organisatie `Forgeline-Optimizations`, dus `www` CNAME → `forgeline-optimizations.github.io.` | fase 1, stap 12 | — |
 | 4 | ~~Privacyverklaring~~ Opgelost (2026-10-13): `src/i18n/legal/privacy.nl.md` | fase 3 | — |
 | 5 | ~~Algemene voorwaarden~~ Opgelost (2026-10-13): eigen voorwaarden (geen NLdigital), `src/i18n/legal/voorwaarden.nl.md`, versie 1.0 | fase 3 | — |
-| 6 | **Professionele portretfoto** | fase 6 | `src/assets/images/sander-portrait-tijdelijk.jpg` |
-| 7 | **Doelgroepgrootte**: board zegt 10–100, businessplan 10–50 | fase 2 | Board (10–100) is leidend |
+| 6 | **Teamfoto's** (B2): nu monogrammen. Zet `src/assets/images/team-stan.jpg`, `team-sten.jpg` en `team-sander.jpg` neer en `usePhotos` in `src/data/team.ts` op `true`. | later | Monogram-tegels |
+| 7 | ~~Doelgroepgrootte~~ Opgelost (2026-12-11): "kleine mkb-bedrijven", geen aantal medewerkers | — | — |
 | 8 | ~~Voorbeeldgetallen in 04 en 05~~ Vervallen (2026-10-19, fase 7): die hoofdstukken bestaan niet meer, Werkwijze is abstract en heeft geen verzonnen getallen ([ADR-015](../.claude/decisions/ADR-015-verhaal-inkorten.md)). | — | — |
 | 9 | **Engelse versie** | later | i18n is ingericht, `en.ts` bestaat nog niet |
-| 10 | **Teksten Werkwijze en hero-labels** zijn nu letterlijk uit het fase-7-plan; Sander herschrijft ze later in eigen woorden | later | Zoals in `src/i18n/nl.ts` → `hero.nodes`/`hero.nodesMobile`/`werkwijze` |
+| 10 | ~~Teksten Werkwijze en hero-labels~~ Vervallen (2026-12-11, fase 8): teksten zijn vastgesteld | — | — |
+| 11 | ~~Kernzin~~ Vastgesteld (11 dec 2026): titel + subtitel, staat als `kernzin` in `nl.ts` | — | — |
+| 12 | **Toestemming referentie lunchregistratie-app** (B3): vragen aan de opdrachtgever vóór livegang; anders `showReference` in `src/data/cases.ts` op `false` | livegang fase 8 | Anoniem opgenomen |
+| 13 | **Definitieve missie- en visietekst** (B6) | later | Werkteksten uit het businessplan |
+| 14 | **Auditprijs verrekenen bij implementatie** (B5) | later | Niet op de site |

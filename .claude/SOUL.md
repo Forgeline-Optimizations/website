@@ -1,13 +1,15 @@
 # Forgeline website — Soul
 
 ## Problem
-Nederlandse mkb-eigenaren (10–100 medewerkers) willen investeren in automatisering en AI, maar weten niet wie ze kunnen vertrouwen. De markt zit vol hype, demo's die nooit in productie komen en bureaus die alles automatiseren wat de klant vraagt, ook de chaos. Forgeline Optimizations (eenmanszaak van Sander Nales) verkoopt het tegenovergestelde: eerst een eerlijke diagnose, dan alleen bouwen wat zich terugverdient.
+Nederlandse mkb-eigenaren (kleine mkb-bedrijven) willen investeren in automatisering en AI, maar weten niet wie ze kunnen vertrouwen. De markt zit vol hype, demo's die nooit in productie komen en bureaus die alles automatiseren wat de klant vraagt, ook de chaos. Forgeline Optimizations (eenmanszaak van Sander Nales, gerund door een team van drie) verkoopt het tegenovergestelde: eerst een eerlijke diagnose, dan alleen bouwen wat zich terugverdient.
 
 ## Wie deze site leest
-Een eigenaar of kantoormanager van een productie-, handels- of dienstverlenend bedrijf, vaak niet technisch. Komt meestal via een doorverwijzing, een netwerkbijeenkomst of LinkedIn en googelt "Forgeline" om te checken of Sander serieus is. Leest op een laptop, soms op een telefoon. Heeft twee minuten. Mislukt bezoek = twijfel, geen contact.
+Een eigenaar of kantoormanager van een productie-, handels- of dienstverlenend bedrijf, vaak niet technisch. Komt meestal via een doorverwijzing, een netwerkbijeenkomst of LinkedIn en googelt "Forgeline" om te checken of het bedrijf serieus is. Leest op een laptop, soms op een telefoon. Heeft twee minuten. Mislukt bezoek = twijfel, geen contact.
 
 ## Wat de site moet doen
-Een visitekaartje dat in één oogopslag zegt: deze persoon is precies, eerlijk en kan het echt bouwen. Daarna één actie: contact opnemen via het formulier.
+Een visitekaartje dat in één oogopslag zegt: dit team is precies, eerlijk en kan het echt bouwen. Daarna één actie: contact opnemen via het formulier.
+
+De kernzin is: *Nieuwe technologie, betrouwbaar ingezet. Zodat je team meer aankan en de kwaliteit gewaarborgd blijft.* Elke tekst op de site moet daarmee kloppen.
 
 ## Architectuurgeest
 - **De site is zelf het bewijs.** Wie "production-grade" belooft, levert een snelle, toegankelijke, foutloze site. Lighthouse 95+ is geen wens maar een eis.
@@ -24,7 +26,8 @@ Een visitekaartje dat in één oogopslag zegt: deze persoon is precies, eerlijk 
 - Tekstcontrast ≥ 4,5:1 in beide thema's; focus altijd zichtbaar; betekenis nooit alleen via kleur.
 - Logo nooit uitrekken, draaien, nabouwen of een gloed geven; woordmerk nooit naschrijven in een lettertype.
 - Wettelijke bedrijfsgegevens (adres, KvK, btw, e-mail) altijd in de footer.
-- Verzonnen voorbeeldgetallen staan altijd gelabeld als *Voorbeeld*.
+- Geen voorbeeldprocessen of verzonnen getallen; visuals zijn abstract.
+- Geen eigendomstaal of functietitels voor teamleden (geen oprichters, eigenaren, partners, CEO/CCO/CTO).
 
 ## Wat dit nooit mag worden
 - Geen generieke "AI-bureau"-site met paars-blauwe gradiënten, robots, hersenen of hologrammen.
@@ -34,6 +37,6 @@ Een visitekaartje dat in één oogopslag zegt: deze persoon is precies, eerlijk 
 
 ## Documentatietoon
 - Code, commentaar, commits en ADR's: Engels is toegestaan voor code-identifiers; uitleg in docs en ADR's in het Nederlands.
-- Sitetekst: Nederlands, ik-vorm naar je, nuchter, concreet, geen hype-woorden, geen uitroeptekens, geen emoji.
+- Sitetekst: Nederlands, wij-vorm, je-vorm naar de bezoeker, nuchter, concreet, geen hype-woorden, geen uitroeptekens, geen emoji.
 - Commentaar legt *waarom* uit, niet *wat*.
 - Kort en direct. Een junior developer moet elk bestand begrijpen.
