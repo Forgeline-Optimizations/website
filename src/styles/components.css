@@ -619,45 +619,7 @@ textarea.fl-input {
   border-color: var(--forge);
 }
 
-/* ---------- ProfileCard ---------- */
-.fl-profile {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: var(--space-12);
-  align-items: start;
-}
-.fl-profile__photo {
-  position: relative;
-}
-.fl-profile__photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 40% 30%;
-  border-radius: var(--radius-0);
-  filter: grayscale(1) contrast(1.05);
-}
-.fl-profile__photo::after {
-  content: '';
-  position: absolute;
-  left: var(--space-4);
-  right: var(--space-4);
-  bottom: calc(-1 * var(--space-2));
-  height: var(--line-width);
-  background: var(--forge);
-}
-.fl-profile__name {
-  font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 600;
-  margin: 0 0 var(--space-1);
-}
-.fl-profile__role {
-  color: var(--ink-muted);
-  margin: 0 0 var(--space-6);
-}
+/* ---------- ProfileCard: alleen de feitenrij (Team, fase 8) ---------- */
 .fl-profile__facts {
   list-style: none;
   margin: var(--space-6) 0 0;
@@ -875,7 +837,6 @@ textarea.fl-input {
     height: 60px;
     padding: 0 var(--space-4);
   }
-  .fl-nav__chapters,
   .fl-nav .fl-nav__logo-full {
     display: none;
   }
@@ -1107,26 +1068,13 @@ html:not(.js) .fl-verdict__panel + .fl-verdict__panel {
   }
 }
 
-/* ---------- ProfileCard op de site (OverMij.dc.html) ---------- */
-.fl-profile {
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: var(--space-16);
+/* ---------- ProfileCard op de site ---------- */
+.fl-profile__facts {
+  margin-top: var(--space-8);
 }
-.fl-profile__text {
-  margin: 0 0 var(--space-4);
-  max-width: 600px;
-}
-.fl-profile__text:last-of-type {
-  margin-bottom: var(--space-6);
-}
-@media (max-width: 1199px) {
-  .fl-profile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-  .fl-profile__photo {
-    max-width: 280px;
-  }
+.fl-profile__facts li {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 899px) {
   .fl-profile__facts {
@@ -1187,7 +1135,7 @@ html.forge-js .fl-node {
   transition-property: border-color, box-shadow;
 }
 
-/* "Het licht gaat aan": verloop naar licht over de onderrand van Oordeel, boven aan Aanbod gehangen.
+/* "Het licht gaat aan": verloop naar licht over de onderrand van Werkwijze, boven aan Aanbod gehangen.
    Alleen met beweging zichtbaar; aanbod.ts scrubt de opacity. Zonder beweging: harde overgang (fase 2). */
 .fl-dawn {
   display: none;
@@ -1204,8 +1152,253 @@ html.forge-js .fl-dawn {
   pointer-events: none;
 }
 
-/* Oranje streep onder de foto: via een variabele, zodat over-mij.ts het pseudo-element kan laten groeien. */
-.fl-profile__photo::after {
-  transform: scaleX(var(--fl-stripe, 1));
-  transform-origin: left center;
+/* ======================================================================
+   Site-aanvullingen fase 8: snelmenu, Missie, Business cases, Team (ADR-016)
+   ====================================================================== */
+
+/* ---------- Snelmenu onder 1100px: <details>, werkt zonder JS ---------- */
+.fl-nav__chapters a {
+  white-space: nowrap;
+}
+.fl-nav__menu {
+  margin-left: auto;
+}
+@media (max-width: 1099px) {
+  .fl-nav {
+    gap: var(--space-4);
+  }
+  .fl-nav__chapters {
+    display: none;
+  }
+}
+@media (min-width: 1100px) {
+  .fl-nav__menu {
+    display: none;
+  }
+}
+.fl-nav__menu-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.fl-nav__menu-btn::-webkit-details-marker {
+  display: none;
+}
+.fl-nav__menu-icon {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+.fl-nav__menu-icon::before,
+.fl-nav__menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+.fl-nav__menu-icon::before {
+  top: 0;
+}
+.fl-nav__menu-icon::after {
+  bottom: 0;
+}
+.fl-nav__menu[open] .fl-nav__menu-icon {
+  background: none;
+}
+.fl-nav__menu[open] .fl-nav__menu-icon::before {
+  top: 6px;
+  transform: rotate(45deg);
+}
+.fl-nav__menu[open] .fl-nav__menu-icon::after {
+  bottom: 6px;
+  transform: rotate(-45deg);
+}
+/* Positie t.o.v. .fl-nav (relative): volle breedte onder de balk. */
+.fl-nav__menu-list {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.fl-nav__menu-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.fl-nav__menu-list a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--line-strong);
+}
+.fl-nav__menu-list a.is-done::before {
+  border-color: var(--forge);
+}
+.fl-nav__menu-list a[aria-current='step']::before {
+  background: var(--forge);
+  border-color: var(--forge);
+}
+@media (min-width: 900px) {
+  .fl-nav__menu-list {
+    padding-inline: var(--space-12);
+  }
+}
+
+/* ---------- Kaart ---------- */
+.fl-card {
+  position: relative;
+  padding: var(--space-6);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+/* Oranje haarlijn bovenaan, zelfde detail als de actieve ServiceCard. */
+.fl-card--line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  width: 24px;
+  height: var(--line-width);
+  background: var(--forge);
+}
+.fl-card--outline {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+
+/* ---------- Business cases ---------- */
+.fl-cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.fl-case {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.fl-case__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.fl-case__label {
+  margin: 0 0 var(--space-1);
+  color: var(--ink-muted);
+}
+.fl-case__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+}
+.fl-case__text--muted {
+  color: var(--ink-muted);
+}
+.fl-case__badge {
+  margin-top: auto;
+}
+.fl-reference {
+  display: grid;
+  gap: var(--space-4);
+}
+.fl-reference__meta {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+}
+@media (min-width: 900px) {
+  .fl-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .fl-case,
+  .fl-reference {
+    padding: var(--space-8);
+  }
+  .fl-reference {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-8);
+  }
+}
+
+/* ---------- Team ---------- */
+.fl-team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-12);
+}
+.fl-team__person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.fl-team__monogram,
+.fl-team__photo {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 4 / 5;
+}
+.fl-team__monogram {
+  display: grid;
+  place-items: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.fl-team__photo {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+.fl-team__name {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.fl-team__role {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+}
+.fl-team__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink-muted);
+}
+@media (min-width: 900px) {
+  .fl-team {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
 }

@@ -10,7 +10,7 @@
 - `legal/privacy.nl.md`, `legal/voorwaarden.nl.md` — juridische teksten van Sander, letterlijk overgenomen (koppen vanaf `##`; frontmatter `updated`, en `version` bij de voorwaarden). Te lang en te opgemaakt voor `nl.ts`; Claude schrijft hier geen juridische inhoud, alleen opmaak (links, `<e-mail>`-autolinks). Engels later als `*.en.md`.
 
 ## Ontwerpkeuzes
-- Geneste objecten per sectie (`hero`, `werkwijze`, …), zoals de sleutels in `docs/content-nl.md`. `werkwijze` is sinds fase 7 een lijst van vier stappen (`steps`, elk met zijn eigen velden) plus `verdict` (vier soorten werk); `inzicht`/`standaard`/`automatisch`/`oordeel` bestaan niet meer ([ADR-015](../../.claude/decisions/ADR-015-verhaal-inkorten.md)).
+- Geneste objecten per sectie (`hero`, `werkwijze`, …), zoals de sleutels in `docs/content-nl.md`. `kernzin` (fase 8) staat boven het object en is de enige bron voor h1, subtitel, meta-description en visitekaart-tagline. `werkwijze` is een lijst van vijf stappen (`steps`, elk met zijn eigen velden) plus `verdict` (vier soorten werk); `inzicht`/`standaard`/`automatisch`/`oordeel` bestaan niet meer ([ADR-015](../../.claude/decisions/ADR-015-verhaal-inkorten.md)).
 - `visitekaart` (los plan, `.claude/docs/visitekaart-implementation-plan.md`): tekst voor de verborgen kaart op `/visitekaart` — hoort niet bij een fase/hoofdstuk van de forge line, maar volgt verder dezelfde regel (geen tekst in componenten). Persoonlijke contactgegevens (naam, rol, telefoon) staan niet hier maar in `src/data/visitekaart.ts`.
 - Lijsten (nodes, stappen, beloftes) als arrays van objecten, niet als losse sleutels.
 - Tekst met een link (privacy-checkbox) als drie delen: `before`, `linkText`, `after`.

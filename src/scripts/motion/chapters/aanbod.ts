@@ -1,4 +1,4 @@
-// 06 · Aanbod: "het licht gaat aan" (desktop: lichte laag over de onderrand van Oordeel) en de drie
+// 04 · Aanbod: "het licht gaat aan" (desktop: lichte laag over de onderrand van Werkwijze) en de drie
 // kaarten komen binnen (fade + 16px omhoog). Mobiel: alleen de kaarten.
 import { gsap } from 'gsap';
 import type { MotionContext } from '../context';

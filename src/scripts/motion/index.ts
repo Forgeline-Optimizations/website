@@ -8,15 +8,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { setupForgeLine } from './forge-line';
 import { readTokens, type MotionContext, type Setup } from './context';
 import * as hero from './chapters/hero';
+import * as missie from './chapters/missie';
 import * as werkwijze from './chapters/werkwijze';
 import * as aanbod from './chapters/aanbod';
-import * as overMij from './chapters/over-mij';
+import * as cases from './chapters/cases';
+import * as team from './chapters/team';
 import * as contact from './chapters/contact';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Volgorde = volgorde op de pagina: pins moeten van boven naar beneden worden aangemaakt.
-const chapters: { setup: Setup }[] = [hero, werkwijze, aanbod, overMij, contact];
+// Volgorde = volgorde op de pagina: ScrollTriggers horen van boven naar beneden te worden aangemaakt.
+const chapters: { setup: Setup }[] = [hero, missie, werkwijze, aanbod, cases, team, contact];
 
 const mm = gsap.matchMedia();
 mm.add(

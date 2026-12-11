@@ -7,10 +7,10 @@ const step = (id: string) => `[data-verdict-step="${id}"]`;
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/#werkwijze');
-  // De kaart fadet in zodra stap "advies" in beeld komt (motion/chapters/werkwijze.ts): wachten tot
+  // De kaart fadet in zodra stap "oordeel" in beeld komt (motion/chapters/werkwijze.ts): wachten tot
   // motion geladen is en dan erheen scrollen, anders staat de knoppenrij nog op autoAlpha 0.
   await expect(page.locator('html')).toHaveClass(/forge-js/, { timeout: 10_000 });
-  await page.locator('[data-step="advies"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-step="oordeel"]').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
 });
 

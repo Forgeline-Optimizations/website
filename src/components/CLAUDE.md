@@ -14,11 +14,12 @@
 | `Icon.astro` | ui | Iconografie | `name: 'arrow' \| 'ai' \| 'pause' \| 'no' \| 'check' \| 'alert'` (`ai` sinds fase 7) | 2, 7 |
 | `Field.astro` | ui | ContactForm (veld) | `id`, `name`, `label`, `type?`, `required?`, `autocomplete?`, `hint?`, `placeholder?`, `textarea?: boolean`, `optionalLabel?`, `full?`; rendert `[data-field]` met een verborgen `[data-error]` (`{id}-error`) voor `contact-form.ts` | 3 ✓ |
 | `ServiceCard.astro` | ui | ServiceStep | `num`, `kicker`, `title`, `text`, `items: string[]`, `meta`, `entry?: boolean` (mobiel compact via CSS, geen prop) | 2 ✓ |
-| `NavBar.astro` | site | NavBar | `locale`, `showChapters?`; laadt `nav-progress.ts` | 1 ✓, 2 ✓ |
+| `CaseCard.astro` | ui | — | `title`, `problemLabel`, `problem`, `solutionLabel`, `solution`, `verdict?`, `verdictLabel?` | 8 ✓ |
+| `NavBar.astro` | site | NavBar | `locale`, `showChapters?`; laadt `nav-progress.ts`. Onder 1100px een `<details>`-menu (`data-nav-menu`) i.p.v. de labels | 1 ✓, 2 ✓, 8 ✓ |
 | `Footer.astro` | site | Footer | `locale` | 1 |
 | `ForgeLine.astro` | site | ForgeLine | `part: 'start' \| 'end' \| 'layer'`, `locale?`: begin (Hero), eindhaak (Contact) en de SVG-laag (eerste kind van `<main>` op `/`, alleen zichtbaar onder `html.forge-js`) | 2 ✓, 4 ✓ |
 | `MotionLoader.astro` | site | — | geen; laadt `src/scripts/motion` na `load` + idle. Gerenderd door `BaseLayout` als `motion` aan staat (alleen `/`) | 4 ✓ |
-| `Chapter.astro` | site | SectionHeader + raster | `id`, `num`, `theme`, `kicker`, `title`, `lead?`, `end?`; slot (default) = inhoud, slot `rail` = extra rail-markeringen voor een hoofdstuk met meerdere stappen (fase 7: Werkwijze's vier `fl-tick`s) | 2 ✓, 7 |
+| `Chapter.astro` | site | SectionHeader + raster | `id`, `num`, `theme`, `kicker`, `title`, `lead?`, `end?`; slot (default) = inhoud, slot `rail` = extra rail-markeringen voor een hoofdstuk met meerdere stappen (fase 7: Werkwijze's `fl-tick`s) | 2 ✓, 7 |
 | `NextSteps.astro` | site | ContactForm (zijblok) | `locale`, `id` (uniek per pagina), `level?: 2 \| 3` (kop: 3 in Contact, 2 op `/request-received`), `class?` | 3 ✓ |
 | `Analytics.astro` | site | — | geen; Plausible-snippet ongewijzigd, script-URL uit `site.plausibleScriptSrc`. `BaseLayout` rendert hem alleen als `import.meta.env.PROD` en de URL gevuld is | 6 ✓ (vervroegd) |
 | `StructuredData.astro` | site | — | geen; JSON-LD op `/` | 6 |

@@ -1,6 +1,6 @@
 ---
-// 02 · Werkwijze — vervangt Inzicht, Standaard, Automatisch en Oordeel (ADR-015).
-// Vier stappen langs de forge line, abstract: geen concreet bedrijfsvoorbeeld en geen verzonnen getallen.
+// 03 · Aanpak: de Automation Audit in vijf stappen langs de forge line (ADR-016). Abstract: geen voorbeeldproces
+// en geen verzonnen getallen; de visuals tonen wat we vastleggen en hoe we beoordelen.
 import Chapter from '../components/site/Chapter.astro';
 import ProcessNode from '../components/ui/ProcessNode.astro';
 import Badge from '../components/ui/Badge.astro';
@@ -15,15 +15,13 @@ interface Props {
 const { locale = 'nl' } = Astro.props;
 const d = t(locale).werkwijze;
 // `Dictionary` verbreedt elke tuple tot een unie van zijn elementtypes (src/i18n/types.ts), waardoor de
-// vier verschillend opgebouwde stappen hun eigen velden (nodes/lanes/tags) verliezen. De runtime-vorm is
-// identiek aan `nl`; dit is alleen een type-cast terug naar de letterlijke tuple.
+// verschillend opgebouwde stappen hun eigen velden verliezen. De runtime-vorm is identiek aan `nl`; dit is
+// alleen een type-cast terug naar de letterlijke tuple.
 const steps = d.steps as unknown as (typeof nl)['werkwijze']['steps'];
-const [kaart, standaard, automatisch, advies] = steps;
-// Drie knelpunten boven de verbindingen 1–2, 2–3 en 4–5 (knelpunt-tag per gap-index; leeg = geen tag).
-const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
+const [verkennen, kaart, score, oordeel, advies] = steps;
 ---
 
-<Chapter id="werkwijze" num="02" theme="dark" kicker={d.kicker} title={d.title} lead={d.lead}>
+<Chapter id="werkwijze" num="03" theme="dark" kicker={d.kicker} title={d.title} lead={d.lead}>
   <Fragment slot="rail">
     {d.steps.map((step) => (
       <span class="fl-tick wk-tick" data-forge-tick={step.id} aria-hidden="true"></span>
@@ -31,7 +29,41 @@ const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
   </Fragment>
 
   <ol class="fl-steps">
-    <!-- 01 · In kaart -->
+    <!-- 01 · Verkennen -->
+    <li class="fl-step" data-step="verkennen" data-motion="step-verkennen">
+      <div class="fl-step__head">
+        <p class="fl-label fl-step__label">
+          {verkennen.num} · {verkennen.label}
+        </p>
+        <h3 class="fl-step__title">{verkennen.title}</h3>
+        <p class="fl-step__text">{verkennen.text}</p>
+      </div>
+      <div class="fl-step__visual wk-intake">
+        <ul class="wk-intake__entries">
+          {verkennen.entries.map((entry) => (
+            <li class="fl-chip">{entry}</li>
+          ))}
+        </ul>
+        <svg class="wk-intake__merge" width="100" height="94" viewBox="0 0 100 94" aria-hidden="true">
+          <path class="fl-wire fl-wire--chaos" d="M0 17 C 40 17, 25 47, 60 47"></path>
+          <path class="fl-wire fl-wire--chaos" d="M0 77 C 40 77, 25 47, 60 47"></path>
+          <path class="fl-wire fl-wire--ink" d="M60 47 H 100"></path>
+        </svg>
+        <div class="fl-card wk-intake__panel">
+          <p class="fl-label wk-card-label">{verkennen.checklistLabel}</p>
+          <ul class="wk-intake__list">
+            {verkennen.checklist.map((item) => (
+              <li>
+                <span class="wk-intake__box" data-filled aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
+
+    <!-- 02 · In kaart -->
     <li class="fl-step" data-step="kaart" data-motion="step-kaart">
       <div class="fl-step__head">
         <p class="fl-label fl-step__label">
@@ -40,108 +72,78 @@ const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
         <h3 class="fl-step__title">{kaart.title}</h3>
         <p class="fl-step__text">{kaart.text}</p>
       </div>
-      <div class="fl-step__visual wk-map">
-        <ol class="wk-map__row" tabindex="0">
-          {kaart.nodes.map((name, i) => (
-            <li class="wk-map__item">
-              <ProcessNode class="wk-map__node" state="mapped" name={name} port />
-              {i < kaart.nodes.length - 1 && (
-                <div class="wk-map__link">
-                  {kaartGaps[i] && <p class="fl-tag wk-map__pain">{kaartGaps[i]}</p>}
-                </div>
-              )}
-            </li>
+      <div class="fl-step__visual wk-record">
+        <div class="wk-record__row" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span class="wk-record__node" data-marked={i === 2 ? '' : undefined} />
           ))}
-        </ol>
-      </div>
-    </li>
-
-    <!-- 02 · Standaardiseren -->
-    <li class="fl-step" data-step="standaard" data-motion="step-standaard">
-      <div class="fl-step__head">
-        <p class="fl-label fl-step__label">
-          {standaard.num} · {standaard.label}
-        </p>
-        <h3 class="fl-step__title">{standaard.title}</h3>
-        <p class="fl-step__text">{standaard.text}</p>
-      </div>
-      <div class="fl-step__visual wk-std" tabindex="0">
-        <ul class="wk-std__lanes">
-          {standaard.lanes.map((lane) => (
-            <li class="wk-std__lane">
-              <span class="fl-label wk-std__lane-label">{lane.who}</span>
-              {lane.chips.map((chip) => (
-                <span
-                  class="fl-chip"
-                  data-deviation={
-                    standaard.lanes.every((l) => (l.chips as readonly string[]).includes(chip))
-                      ? undefined
-                      : ''
-                  }
-                >
-                  {chip}
-                </span>
-              ))}
-            </li>
-          ))}
-        </ul>
-        <svg class="wk-std__merge" width="140" height="200" viewBox="0 0 140 200" aria-hidden="true">
-          <path class="fl-wire fl-wire--chaos" d="M0 40 C 50 40, 30 100, 80 100"></path>
-          <path class="fl-wire fl-wire--chaos" d="M0 100 H 80"></path>
-          <path class="fl-wire fl-wire--chaos" d="M0 160 C 50 160, 30 100, 80 100"></path>
-          <path class="fl-wire fl-wire--ink" d="M80 100 H 140"></path>
-        </svg>
-        <div class="wk-std__result">
-          <p class="fl-tag wk-std__result-label">{standaard.standardLabel}</p>
-          <ol class="wk-std__nodes">
-            {standaard.standard.map((name) => (
+        </div>
+        <span class="wk-record__link" aria-hidden="true"></span>
+        <div class="fl-card">
+          <p class="fl-label wk-card-label">{kaart.cardLabel}</p>
+          <ul class="wk-record__fields">
+            {kaart.fields.map((field) => (
               <li>
-                <ProcessNode state="standard" name={name} />
+                <span>{field}</span>
+                <span class="wk-record__bar" aria-hidden="true" />
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </li>
 
-    <!-- 03 · Automatiseren -->
-    <li class="fl-step" data-step="automatisch" data-motion="step-automatisch">
+    <!-- 03 · Scoren -->
+    <li class="fl-step" data-step="score" data-motion="step-score">
       <div class="fl-step__head">
         <p class="fl-label fl-step__label">
-          {automatisch.num} · {automatisch.label}
+          {score.num} · {score.label}
         </p>
-        <h3 class="fl-step__title">{automatisch.title}</h3>
-        <p class="fl-step__text">{automatisch.text}</p>
+        <h3 class="fl-step__title">{score.title}</h3>
+        <p class="fl-step__text">{score.text}</p>
       </div>
-      <div class="fl-step__visual wk-auto">
-        <span class="wk-auto__line" aria-hidden="true">
-          <span class="wk-auto__flow"></span>
-          <span class="wk-auto__end"></span>
-        </span>
-        <ol class="wk-auto__nodes" tabindex="0">
-          {automatisch.nodes.map((node) => (
-            <li class="wk-auto__item" data-mode={node.mode}>
-              <ProcessNode
-                class="wk-auto__node"
-                state={node.mode === 'auto' ? 'automated' : 'standard'}
-                index={automatisch.modeLabels[node.mode]}
-                name={node.name}
-                port
-              />
-            </li>
-          ))}
-        </ol>
+      <div class="fl-step__visual wk-score">
+        <table class="wk-score__table">
+          <caption class="fl-sr">{score.tableCaption}</caption>
+          <thead>
+            <tr>
+              <th class="fl-label" scope="col">
+                {score.columns.criterion}
+              </th>
+              <th class="fl-label" scope="col">
+                {score.columns.weight}
+              </th>
+              <td aria-hidden="true"></td>
+            </tr>
+          </thead>
+          <tbody>
+            {score.criteria.map((c) => (
+              <tr>
+                <th scope="row">{c.name}</th>
+                <td>{c.text}</td>
+                <!-- Een schaal, geen score: de vakjes blijven altijd leeg. -->
+                <td class="wk-score__scale" aria-hidden="true">
+                  <span class="wk-score__boxes">
+                    {[1, 2, 3, 4, 5].map(() => (
+                      <i />
+                    ))}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </li>
 
-    <!-- 04 · Eerlijk advies -->
-    <li class="fl-step" data-step="advies" data-motion="step-advies">
+    <!-- 04 · Oordeel -->
+    <li class="fl-step" data-step="oordeel" data-motion="step-oordeel">
       <div class="fl-step__head">
         <p class="fl-label fl-step__label">
-          {advies.num} · {advies.label}
+          {oordeel.num} · {oordeel.label}
         </p>
-        <h3 class="fl-step__title">{advies.title}</h3>
-        <p class="fl-step__text">{advies.text}</p>
+        <h3 class="fl-step__title">{oordeel.title}</h3>
+        <p class="fl-step__text">{oordeel.text}</p>
       </div>
       <div class="fl-step__visual wk-verdict">
         <div class="fl-verdict" data-verdict-root>
@@ -179,6 +181,29 @@ const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
         </div>
       </div>
     </li>
+
+    <!-- 05 · Advies -->
+    <li class="fl-step" data-step="advies" data-motion="step-advies">
+      <div class="fl-step__head">
+        <p class="fl-label fl-step__label">
+          {advies.num} · {advies.label}
+        </p>
+        <h3 class="fl-step__title">{advies.title}</h3>
+        <p class="fl-step__text">{advies.text}</p>
+      </div>
+      <div class="fl-step__visual wk-report">
+        <span class="wk-report__line" aria-hidden="true">
+          <span class="wk-report__flow"></span>
+        </span>
+        <ol class="wk-report__nodes">
+          {advies.deliverables.map((name) => (
+            <li>
+              <ProcessNode state="automated" index={advies.deliverableIndex} name={name} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </li>
   </ol>
 </Chapter>
 
@@ -187,7 +212,7 @@ const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
 </script>
 
 <style>
-  /* Vier stappen onder elkaar, mobiel en smal: tekst boven, visual eronder. */
+  /* Vijf stappen onder elkaar, mobiel en smal: tekst boven, visual eronder. */
   .fl-steps {
     list-style: none;
     margin: 0;
@@ -219,7 +244,7 @@ const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
   }
 
   /* Ticks op de rail: onzichtbaar zonder beweging (dan telt alleen de doorlopende lijn),
-     licht op wanneer werkwijze.ts ze passeert (fase 8). */
+     licht op wanneer werkwijze.ts ze passeert; die zet ook hun hoogte, gelijk met het stap-label. */
   .wk-tick {
     display: none;
   }
@@ -236,283 +261,279 @@ const kaartGaps = [kaart.tags[0], kaart.tags[1], '', kaart.tags[2]];
     }
   }
 
-  @media (min-width: 900px) {
+  /* Pas vanaf 1100px naast elkaar: daaronder is de kolom te smal voor de tabel en de verdict-kaart. */
+  @media (min-width: 1100px) {
     .fl-step {
       display: grid;
       grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
       column-gap: var(--space-12);
       align-items: center;
-      min-height: 60vh;
-      padding-block: var(--space-16);
+      min-height: 50vh;
     }
     .fl-step__text {
       max-width: 340px;
     }
   }
 
-  /* 01 · In kaart */
-  .wk-map__row {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .wk-map__item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .wk-map__link {
-    display: flex;
-    align-items: center;
-    min-height: var(--space-8);
-    margin-left: var(--space-6);
-    padding: var(--space-2) 0 var(--space-2) var(--space-4);
-    border-left: 1.5px solid var(--line-strong);
-  }
-  .wk-map__pain {
-    margin: 0;
-  }
-  @media (min-width: 1100px) {
-    .wk-map__row {
-      flex-direction: row;
-      align-items: center;
-      /* De kolom naast de kop is smaller dan de volle inhoudskolom; scrollt lokaal i.p.v. de pagina
-         breder te maken als vijf nodes niet allemaal passen. */
-      overflow-x: auto;
-      padding-bottom: var(--space-2);
-    }
-    .wk-map__item {
-      flex: 1 1 auto;
-      flex-direction: row;
-      align-items: center;
-    }
-    .wk-map__item:last-child {
-      flex: 0 0 auto;
-    }
-    .wk-map__item :global(.wk-map__node) {
-      min-width: 132px;
-      white-space: nowrap;
-    }
-    .wk-map__link {
-      position: relative;
-      flex: 1 0 var(--space-6);
-      min-height: 0;
-      margin: 0;
-      padding: 0;
-      border-left: 0;
-      border-top: 1.5px solid var(--line-strong);
-    }
-    .wk-map__pain {
-      position: absolute;
-      left: calc(-1 * var(--space-4));
-      bottom: var(--space-6);
-      white-space: nowrap;
-    }
-  }
-
-  /* 02 · Standaardiseren */
-  .wk-std {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-  .wk-std__lanes {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-  .wk-std__lane {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  .wk-std__lane-label {
-    width: 100%;
+  .wk-card-label {
+    margin: 0 0 var(--space-4);
     color: var(--ink-muted);
   }
-  .wk-std__merge {
-    display: none;
+
+  /* 01 · Verkennen: twee soorten vragen komen samen in één intake. */
+  .wk-intake {
+    display: grid;
+    gap: var(--space-6);
   }
-  .wk-std__result-label {
-    margin: 0 0 var(--space-4);
-  }
-  .wk-std__nodes {
-    position: relative;
+  .wk-intake__entries {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-8);
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
-  .wk-std__nodes::before {
-    content: '';
-    position: absolute;
-    left: var(--space-6);
-    top: 0;
-    bottom: 0;
-    width: 1.5px;
-    background: var(--ink);
+  .wk-intake__merge {
+    display: none;
   }
-  .wk-std__nodes li {
-    position: relative;
+  .wk-intake__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
   }
-  .wk-std__result {
-    position: relative;
-    padding-top: var(--space-8);
+  .wk-intake__list li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: 15px;
+    line-height: 23px;
   }
-  .wk-std__result::before {
-    content: '';
-    position: absolute;
-    left: var(--space-6);
-    top: calc(-1 * var(--space-8));
-    height: var(--space-12);
-    width: 1.5px;
-    background: var(--ink);
+  .wk-intake__box {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--line-strong);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
   }
-  @media (min-width: 1100px) {
-    .wk-std {
-      display: grid;
-      grid-template-columns: max-content 140px max-content;
+  .wk-intake__box[data-filled] {
+    background: var(--forge);
+    border-color: var(--forge);
+  }
+  @media (min-width: 1200px) {
+    .wk-intake {
+      grid-template-columns: max-content 100px minmax(0, 1fr);
       align-items: center;
       gap: 0;
-      max-width: 100%;
-      overflow-x: auto;
-      padding-bottom: var(--space-2);
     }
-    .wk-std__lanes {
-      gap: var(--space-8);
-    }
-    .wk-std__lane {
+    /* Chips van 34px met 26px ertussen: hun middens (17 en 77) zijn de beginpunten van de curves. */
+    .wk-intake__entries {
+      flex-direction: column;
       flex-wrap: nowrap;
+      gap: 26px;
     }
-    .wk-std__lane-label {
-      width: 96px;
-    }
-    .wk-std__merge {
-      display: block;
-    }
-    .wk-std__result {
-      padding-top: 0;
-    }
-    .wk-std__result::before {
-      display: none;
-    }
-    .wk-std__result-label {
-      position: absolute;
-      top: calc(-1 * var(--space-8));
-      margin: 0;
+    .wk-intake__entries li {
+      height: 34px;
       white-space: nowrap;
     }
-    .wk-std__nodes {
-      align-items: stretch;
-      gap: var(--space-8);
-    }
-    .wk-std__nodes::before {
-      left: 50%;
-    }
-    .wk-std__nodes li {
-      display: flex;
-    }
-    .wk-std__nodes :global(.fl-node) {
-      flex: 1;
+    .wk-intake__merge {
+      display: block;
     }
   }
 
-  /* 03 · Automatiseren */
-  .wk-auto {
-    --node-center: 34px;
-    position: relative;
-    padding-bottom: var(--space-8);
+  /* 02 · In kaart: één stap uit de rij wordt vastgelegd. Balken zijn even lang: geen waarden. */
+  .wk-record {
+    --node: 28px;
+    max-width: 520px;
   }
-  .wk-auto__nodes {
+  .wk-record__row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+  }
+  .wk-record__row::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 1.5px solid var(--line-strong);
+  }
+  .wk-record__node {
+    position: relative;
+    width: var(--node);
+    height: var(--node);
+    background: var(--surface-raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    transition:
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  .wk-record__node::before,
+  .wk-record__node::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+  }
+  .wk-record__node::before {
+    left: -4px;
+  }
+  .wk-record__node::after {
+    right: -4px;
+  }
+  .wk-record__node[data-marked] {
+    border-color: var(--forge);
+    box-shadow: var(--glow-forge);
+  }
+  .wk-record__link {
+    display: block;
+    width: var(--line-width);
+    height: var(--space-8);
+    margin-inline: auto;
+    background: var(--forge);
+  }
+  .wk-record__fields {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+    display: grid;
+    gap: var(--space-3);
   }
-  .wk-auto__item {
+  .wk-record__fields li {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .wk-record__bar {
+    height: 6px;
+    background: var(--line);
+  }
+
+  /* 03 · Scoren: een echte tabel; op mobiel blokken onder elkaar. */
+  .wk-score__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .wk-score__table th,
+  .wk-score__table td {
+    padding: var(--space-4) var(--space-4);
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .wk-score__table thead th {
+    padding-block: 0 var(--space-3);
+    color: var(--ink-muted);
+  }
+  .wk-score__table tbody th {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .wk-score__table tbody td {
+    color: var(--ink-muted);
+  }
+  .wk-score__table tbody tr {
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+  .wk-score__table tr[data-active] {
+    background: var(--surface-raised);
+    box-shadow: inset 2px 0 0 var(--forge);
+  }
+  .wk-score__boxes {
+    display: flex;
+    gap: var(--space-1);
+    padding-top: 7px;
+  }
+  .wk-score__boxes i {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--line-strong);
+  }
+  @media (max-width: 899px) {
+    .wk-score__table,
+    .wk-score__table tbody,
+    .wk-score__table tr,
+    .wk-score__table tbody th,
+    .wk-score__table tbody td {
+      display: block;
+    }
+    .wk-score__table thead,
+    .wk-score__table tbody td.wk-score__scale {
+      display: none;
+    }
+    .wk-score__table tbody tr {
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--line);
+    }
+    .wk-score__table tbody th,
+    .wk-score__table tbody td {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  /* 05 · Advies: de oplevering als verticale stapel; de lijn loopt onderaan door richting Aanbod. */
+  .wk-report {
+    position: relative;
+  }
+  .wk-report__nodes {
     position: relative;
     z-index: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    max-width: 340px;
   }
-  .wk-auto__item :global(.wk-auto__node) {
-    white-space: nowrap;
+  .wk-report__nodes li {
+    display: grid;
   }
-  .wk-auto__line {
+  /* "Opgeleverd" pas tonen als de lijn de oplevering bereikt heeft. */
+  .wk-report__nodes :global([data-state='standard'] .fl-node__index) {
+    visibility: hidden;
+  }
+  .wk-report__line {
     position: absolute;
     left: var(--space-6);
-    top: var(--node-center);
-    bottom: 0;
+    top: var(--space-6);
+    bottom: calc(-1 * var(--space-12));
     width: var(--line-width);
     background: var(--forge);
+    transform-origin: center top;
   }
-  .wk-auto__flow {
+  .wk-report__flow {
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(180deg, var(--ink) 0 8px, transparent 8px 80px);
-    animation: wk-auto-flow-y var(--dur-flow) linear infinite;
+    animation: wk-report-flow var(--dur-flow) linear infinite;
   }
-  .wk-auto__end {
-    position: absolute;
-    left: -5px;
-    bottom: 0;
-    width: 12px;
-    height: 12px;
-    background: var(--forge);
-    box-shadow: var(--glow-forge);
-  }
-  @keyframes wk-auto-flow-y {
+  @keyframes wk-report-flow {
     to {
       background-position: 0 80px;
     }
   }
-  @keyframes wk-auto-flow-x {
-    to {
-      background-position: 80px 0;
-    }
-  }
-  @media (min-width: 1100px) {
-    .wk-auto__nodes {
-      flex-direction: row;
-      gap: var(--space-6);
-      overflow-x: auto;
-      padding-bottom: var(--space-2);
-    }
-    .wk-auto__line {
-      left: var(--space-6);
-      right: 0;
-      top: calc(var(--node-center) - 1px);
-      bottom: auto;
-      width: auto;
-      height: var(--line-width);
-    }
-    .wk-auto__flow {
-      background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 80px);
-      animation-name: wk-auto-flow-x;
-    }
-    .wk-auto__end {
-      left: auto;
-      right: 0;
-      top: -5px;
-      bottom: auto;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .wk-auto__flow {
+    .wk-report__flow {
       animation: none;
     }
   }
 
-  /* 04 · Eerlijk advies */
+  /* 04 · Oordeel */
   .wk-verdict .fl-verdict {
     /* Een smalle kolom (label + visual naast elkaar) kan de grid-tracks van VerdictCard op hun eigen
        intrinsieke breedte laten rekenen zonder dat dat zichtbaar wordt; dat mag niet de paginabreedte

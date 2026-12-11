@@ -1,10 +1,23 @@
 // 01 · Chaos: de nodes zweven licht en de gestippelde lijnen lopen langzaam in elkaar (storyboard, bij laden).
-// Alleen desktop; mobiel staat het veld stil.
+// Alleen desktop; mobiel staat het veld stil. De strook "Wat we doen" fadet op beide eenmalig in.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { MotionContext } from '../context';
 
 export function setup(c: MotionContext): void {
+  // ScrollTrigger in plaats van direct afspelen: op mobiel staat de strook onder de vouw.
+  const services = document.querySelector<HTMLElement>('[data-motion="hero-services"]');
+  if (services) {
+    gsap.from(services.children, {
+      autoAlpha: 0,
+      y: 12,
+      stagger: 0.08,
+      duration: c.tokens.durSlow,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: services, start: 'top 95%', once: true },
+    });
+  }
+
   const root = document.querySelector<HTMLElement>('[data-motion="hero-chaos"]');
   if (!c.desktop || !root) return;
 

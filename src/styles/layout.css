@@ -131,3 +131,13 @@ html.forge-js .chapter__tick {
   bottom: -6px;
   margin-left: -6px;
 }
+
+/* Missie, Business cases en Team (ADR-016): minder lucht, zodat ze rond één schermhoogte blijven. */
+@media (min-width: 900px) {
+  .chapter--compact {
+    --chapter-pad: var(--space-24);
+  }
+  .chapter--compact .chapter__visual {
+    margin-top: var(--space-12);
+  }
+}

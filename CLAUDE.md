@@ -2,7 +2,7 @@
 
 > Waarom dit bestaat en wat nooit mag: [`.claude/SOUL.md`](.claude/SOUL.md).
 
-Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal langs **de forge line**, één doorlopende lijn die een klantproces van chaos naar automatisering volgt, in acht hoofdstukken. Statische Astro-site op GitHub Pages, domein bij TransIP. Huidige fase: **Fase 5 — Kwaliteit** (zie `.claude/docs/`).
+Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal langs **de forge line**, één doorlopende lijn van chaos naar automatisering, in zeven hoofdstukken. Statische Astro-site op GitHub Pages, domein bij TransIP. Huidige fase: **Fase 8 — Herpositionering** (zie `.claude/docs/`).
 
 ## Start van elke sessie
 
@@ -42,9 +42,9 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 
 ## Architectuur
 
-- **Eén pagina, vijf secties** in `src/sections/`, samengesteld in `src/pages/index.astro`. Volgorde en anker-id's: `#chaos` (hero), `#werkwijze`, `#aanbod`, `#over-mij`, `#contact`. Sinds fase 7 ([ADR-015](.claude/decisions/ADR-015-verhaal-inkorten.md)) vervangt `#werkwijze` de vier losse hoofdstukken Inzicht, Standaard, Automatisch en Oordeel: één abstract hoofdstuk met vier stappen langs de forge line (In kaart → Standaardiseren → Automatiseren → Eerlijk advies).
+- **Eén pagina, zeven secties** in `src/sections/`, samengesteld in `src/pages/index.astro`. Volgorde en anker-id's: `#chaos` (hero), `#missie`, `#werkwijze` (menu: Aanpak), `#aanbod`, `#cases`, `#team`, `#contact`. `#werkwijze` volgt sinds fase 8 ([ADR-016](.claude/decisions/ADR-016-herpositionering-team.md)) de Automation Audit in vijf stappen (Verkennen → In kaart → Scoren → Oordeel → Advies).
 - **Losse pagina's:** `/request-received`, `/privacy`, `/voorwaarden`, `404`.
-- **Tekst staat nooit in componenten.** Secties lezen uit `src/i18n/nl.ts` via `t()`; bedrijfsgegevens uit `src/data/site.ts`; verdict-voorbeelden uit `src/data/verdicts.ts`.
+- **Tekst staat nooit in componenten.** Secties lezen uit `src/i18n/nl.ts` via `t()`; bedrijfsgegevens uit `src/data/site.ts`; volgorde en publicatie van verdicts, cases en team uit `src/data/`.
 - **Tokens:** `scripts/sync-tokens.mjs` genereert `src/styles/tokens.css` uit `design/design-system/tokens.json` (draait vóór `dev` en `build`). Nooit `tokens.css` met de hand bewerken.
 - **Thema per sectie:** donker is de standaard; `#aanbod` en het formulierdeel van `#contact` krijgen `data-theme="light"`. Kleuren schakelen puur via CSS-variabelen.
 - **De forge line** is één SVG-laag (`src/components/site/ForgeLine.astro`) die per sectie een segment tekent; `src/scripts/motion/` stuurt hem aan met ScrollTrigger. Zonder JS staat de lijn volledig getekend.
@@ -60,23 +60,28 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 | 2 | `.claude/docs/fase-2-statische-pagina.md` | Alle 8 secties statisch, met echte tekst, desktop + mobiel | ✓ |
 | 3 | `.claude/docs/fase-3-interactie-en-formulier.md` | Verdict-interactie, contactformulier, losse pagina's | ✓ |
 | 4 | `.claude/docs/fase-4-beweging.md` | Forge line + scroll-animaties per hoofdstuk | ✓ |
-| 5 | `.claude/docs/fase-5-kwaliteit.md` | Mobiel, toegankelijkheid, prestaties, Lighthouse-gate | 🔨 Huidig |
+| 5 | `.claude/docs/fase-5-kwaliteit.md` | Mobiel, toegankelijkheid, prestaties, Lighthouse-gate | 🔨 Deels open |
 | 6 | `.claude/docs/fase-6-lancering.md` | SEO, OG, Plausible, DNS, livegang | ⏳ |
+| 8 | `.claude/docs/fase-8-herpositionering.md` | Team, wij-vorm, kernzin, snelmenu; Missie, Business cases en Team; Werkwijze volgt de audit | 🔨 Huidig (gebouwd, wacht op merge) |
 | 7 | `.claude/docs/fase-7-verhaal-inkorten.md` | Verhaal inkorten: vier hoofdstukken (Inzicht/Standaard/Automatisch/Oordeel) samen tot één hoofdstuk Werkwijze; acht naar vijf hoofdstukken | ✓ |
 
 Overzicht en volgorde: `.claude/docs/README.md`.
 
-## Huidige fase: Fase 5 — Kwaliteit
-**Doel:** de site klopt op elk scherm, is bruikbaar met toetsenbord en screenreader, en haalt aantoonbaar Lighthouse ≥ 95 op alle vier categorieën, bewaakt in CI (ADR-010).
-**Taken:** zie `.claude/docs/fase-5-kwaliteit.md`, stap 1 t/m 5. Branch: `fase-5-kwaliteit`.
+## Huidige fase: Fase 8 — Herpositionering
+**Doel:** de site volgt het businessplan van 9 december 2026 (ADR-016). Plan: `.claude/docs/fase-8-herpositionering.md`.
+- [x] Stap 1–12: teksten, navigatie, secties, beweging, tests, documentatie
+- [ ] Sander: branch nalopen en mergen; B2, B3, B5 en B6 beslissen (`docs/README.md`)
+
+### Nog open uit fase 5
+Plan: `.claude/docs/fase-5-kwaliteit.md`.
 - [ ] Stap 1: mobiele afwerking (audit alle secties; ook 900–1280px, zie session-log fase 2)
 - [ ] Stap 2: toegankelijkheid (audit + fixes)
 - [ ] Stap 3: prestaties (afbeeldingen, fonts, scripts; motion-chunk is 122 KB ongecomprimeerd)
 - [ ] Stap 4: `lighthouserc.json` + gate in CI
 - [ ] Stap 5 (optioneel): Lenis
-**Blokkades:** geen.
 
 ## Mijlpalen
+- Fase 8 — Herpositionering: kernzin, wij-vorm, zeven secties (Missie, Business cases en Team nieuw), Werkwijze als audit in vijf stappen, snelmenu (2026-12-11, branch `fase-8-herpositionering`).
 - Fase 7 — Verhaal inkorten: acht hoofdstukken naar vijf; Inzicht/Standaard/Automatisch/Oordeel vervangen door één hoofdstuk Werkwijze met vier stappen en een verdict over soorten werk (met/zonder AI) (2026-10-19). ✓
 - Fase 0 — Ontwerp vastgelegd: design system, storyboard, geheugen-workspace. ✓
 - Fase 1 — Fundament: Astro 7, tokens, fonts, layout, nav, footer, tests, CI + deploy naar GitHub Pages (2026-10-12). ✓
@@ -91,9 +96,9 @@ Overzicht en volgorde: `.claude/docs/README.md`.
 | `src/styles/` | Tokens, Tailwind-koppeling, componentstijlen | 1–2 | ✓ |
 | `src/layouts/` | `BaseLayout.astro` (head, meta, fonts, nav, footer), `LegalLayout.astro` | 1–3 | ✓ |
 | `src/components/` | UI-bouwstenen (`ui/`) en site-chrome (`site/`) | 1–4 | ✓ |
-| `src/sections/` | De vijf hoofdstukken (sinds fase 7: Chaos, Werkwijze, Aanbod, Over mij, Contact) | 2–3, 7 | ✓ |
+| `src/sections/` | De zeven hoofdstukken (Chaos, Missie, Werkwijze, Aanbod, Cases, Team, Contact) | 2–3, 7–8 | ✓ |
 | `src/i18n/` | Alle teksten, `t()`-helper | 1–2 | ✓ (`nl.ts` is nu de bron) |
-| `src/data/` | Bedrijfsgegevens, verdict-voorbeelden | 1–2 | ✓ |
+| `src/data/` | Bedrijfsgegevens, verdicts, business cases, team | 1–2, 8 | ✓ |
 | `src/scripts/` | Verdict-interactie, formulier, motion | 2–4 | ✓ |
 | `src/pages/` | Routes | 1–3 | ✓ |
 | `tests/` | Playwright, Vitest | 1–5 | 🔨 (tests fase 1–4; Lighthouse in fase 5) |
@@ -102,11 +107,11 @@ Elke map onder `src/` heeft een eigen `CLAUDE.md`, behalve `src/pages/`: daar he
 
 ## Conventies
 
-**Bestanden:** componenten `PascalCase.astro`; scripts `kebab-case.ts`; secties heten naar hun anker (`Inzicht.astro` ↔ `#inzicht`).
+**Bestanden:** componenten `PascalCase.astro`; scripts `kebab-case.ts`; secties heten naar hun anker (`Team.astro` ↔ `#team`).
 **Klassen:** componentklassen houden het `fl-`-prefix en de BEM-namen uit het design system (`fl-node__name`). Tailwind-utilities voor layout en spacing; kleuren alleen via token-utilities (`bg-surface`, `text-ink-muted`), nooit hex of Tailwind-standaardkleuren.
 **Tekst:** alleen in `src/i18n/nl.ts`; de juridische teksten (van Sander) als Markdown in `src/i18n/legal/*.nl.md`. Typografische tekens: `–` (bereik), `·` (scheiding), `±`, `→`, `×`.
 **Toegankelijkheid:** echte `<button>`/`<a>`; `aria-hidden="true"` op decoratieve SVG; één `<h1>` per pagina; koppen in volgorde.
-**Testen:** elke fase eindigt groen op `npm run check` (astro check + lint), `npm run test` (Vitest) en `npm run test:e2e` (Playwright + axe). Vanaf fase 5 ook `npm run lhci` (≥ 0,95 op alle vier categorieën).
+**Testen:** elke fase eindigt groen op `npm run check` (astro check + lint), `npm run test` (Vitest) en `npm run test:e2e` (Playwright + axe). Zodra fase 5, stap 4 gebouwd is ook `npm run lhci` (≥ 0,95 op alle vier categorieën).
 **Commits:** Conventional Commits in het Engels (`feat(sections): add inzicht chapter`). Eén logische wijziging per commit. Nooit direct op `main` als een fase half af is: branch `fase-N-*`, merge als de fase groen is.
 **Afhankelijkheden:** alleen toevoegen als een plan het noemt; anders eerst een ADR.
 
@@ -126,6 +131,7 @@ Elke map onder `src/` heeft een eigen `CLAUDE.md`, behalve `src/pages/`: daar he
 - **ADR-013 Logo ≥ 140px breed:** horizontaal logo 140 × 42 in nav en footer, ook al tekent het board 34px hoog.
 - **ADR-014 Mobiel hoofdstukraster:** lijn op x = 16, inhoud op x = 40 (zoals het storyboard); nummer boven de kop.
 - **ADR-015 Verhaal inkorten:** vijf hoofdstukken i.p.v. acht; Inzicht/Standaard/Automatisch/Oordeel samen in één abstract hoofdstuk Werkwijze (vier stappen, verdict over soorten werk met/zonder AI), geen pinning meer in dat hoofdstuk.
+- **ADR-016 Herpositionering:** kernzin als h1 + subtitel (één bron: `kernzin` in `nl.ts`), wij-vorm, zeven secties, Werkwijze volgt de audit in vijf stappen, snelmenu onder 1100px; juridisch blijft het de eenmanszaak van Sander, geen eigendomstaal of titels op de site.
 
 ## Wat NIET te doen
 - Geen teksten, kleuren of maten hard-coded in componenten.

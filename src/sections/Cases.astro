@@ -1,0 +1,72 @@
+---
+// 05 · Business cases (ADR-016): de vragen uit het businessplan, algemeen beschreven, plus één echte referentie.
+// Volgorde en publicatie: src/data/cases.ts.
+import Chapter from '../components/site/Chapter.astro';
+import CaseCard from '../components/ui/CaseCard.astro';
+import Button from '../components/ui/Button.astro';
+import { t, type Locale } from '../i18n';
+import { cases, showReference } from '../data/cases';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'nl' } = Astro.props;
+const d = t(locale).cases;
+const labels = t(locale).werkwijze.verdict.labels;
+const published = cases.filter((c) => c.published);
+---
+
+<Chapter
+  id="cases"
+  class="chapter--compact"
+  num="05"
+  theme="dark"
+  kicker={d.kicker}
+  title={d.title}
+  lead={d.lead}
+>
+  <div class="chapter__visual cases" data-motion="cases">
+    <ul class="fl-cases">
+      {published.map((c) => (
+        <li data-motion-item>
+          <CaseCard
+            {...d.items[c.id]}
+            problemLabel={d.problemLabel}
+            solutionLabel={d.solutionLabel}
+            verdict={c.verdict}
+            verdictLabel={c.verdict && labels[c.verdict]}
+          />
+        </li>
+      ))}
+    </ul>
+    {showReference && (
+      <article class="fl-card fl-card--outline fl-reference" data-motion-item>
+        <div>
+          <p class="fl-label fl-case__label">{d.reference.label}</p>
+          <h3 class="fl-case__title">{d.reference.title}</h3>
+        </div>
+        <div>
+          <p class="fl-case__text">{d.reference.text}</p>
+          <p class="fl-label fl-reference__meta">{d.reference.meta}</p>
+        </div>
+      </article>
+    )}
+    <Button variant="link" href="#contact" arrow>
+      {d.cta}
+    </Button>
+  </div>
+</Chapter>
+
+<style>
+  .cases {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .cases > ul,
+  .cases > article {
+    width: 100%;
+  }
+</style>

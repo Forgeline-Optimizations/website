@@ -9,13 +9,21 @@ async function blockingViolations(page: import('@playwright/test').Page) {
     .map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`);
 }
 
-for (const id of ['chaos', 'werkwijze', 'aanbod', 'contact']) {
+for (const id of ['chaos', 'missie', 'werkwijze', 'aanbod', 'cases', 'team', 'contact']) {
   test(`no serious or critical axe violations with #${id} in view`, async ({ page }) => {
     await page.goto(`/#${id}`);
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     expect(await blockingViolations(page)).toEqual([]);
   });
 }
+
+test('no serious or critical axe violations with the mobile menu open', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'menu alleen onder 1100px');
+  await page.goto('/');
+  await page.locator('[data-nav-menu] summary').click();
+  await expect(page.locator('.fl-nav__menu-list')).toBeVisible();
+  expect(await blockingViolations(page)).toEqual([]);
+});
 
 test('no serious or critical axe violations with form errors shown', async ({ page }) => {
   await page.route('https://api.web3forms.com/**', (route) => route.abort());

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../../src/i18n/nl';
 import { verdicts, defaultVerdict } from '../../src/data/verdicts';
+import { cases } from '../../src/data/cases';
+import { team } from '../../src/data/team';
 import { chaosNodes, chaosNodesMobile } from '../../src/data/hero-chaos';
 
 /** Alle strings in een genest object, met hun pad. */
@@ -29,6 +31,29 @@ describe('nl dictionary', () => {
       }
     }
     expect(verdicts.map((v) => v.id)).toContain(defaultVerdict);
+  });
+
+  it('kernzin', () => {
+    expect(nl.kernzin.zin).toBe(
+      'Nieuwe technologie, betrouwbaar ingezet, zodat je team meer aankan en de kwaliteit gewaarborgd blijft.',
+    );
+    expect(nl.kernzin.titel).not.toContain(':');
+  });
+
+  it('every published case has text', () => {
+    for (const { id } of cases.filter((c) => c.published)) {
+      for (const key of ['title', 'problem', 'solution'] as const) {
+        expect(nl.cases.items[id][key], `${id}.${key}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('every team member has text', () => {
+    for (const { id } of team) {
+      for (const key of ['name', 'role', 'text'] as const) {
+        expect(nl.team.people[id][key], `${id}.${key}`).toBeTruthy();
+      }
+    }
   });
 
   it('chaos nodes match', () => {
