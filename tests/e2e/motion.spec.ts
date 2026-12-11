@@ -24,11 +24,10 @@ const litLength = (page: Page) =>
 
 async function expectEndState(page: Page) {
   await expect(page.locator('html')).not.toHaveClass(/forge-js/);
-  const nodes = page.locator('#werkwijze [data-step="automatisch"] .fl-node');
-  await expect(nodes.nth(0)).toHaveAttribute('data-state', 'automated');
-  await expect(nodes.nth(1)).toHaveAttribute('data-state', 'automated');
-  await expect(nodes.nth(2)).toHaveAttribute('data-state', 'standard'); // "Mens"-node
-  await expect(nodes.nth(3)).toHaveAttribute('data-state', 'automated');
+  const nodes = page.locator('#werkwijze [data-step="advies"] .fl-node');
+  await expect(nodes).toHaveCount(5);
+  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'automated');
+  await expect(page.locator('[data-step="verkennen"] .wk-intake__box[data-filled]')).toHaveCount(4);
   await expect(page.locator('[data-forge-svg]')).toBeHidden();
   const rail = await page
     .locator('#werkwijze .chapter__rail')
@@ -83,15 +82,17 @@ test('line ends at the submit button', async ({ page }) => {
 });
 
 test('anchors still land', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'mobiel heeft geen hoofdstuklinks in de nav');
+  test.skip(testInfo.project.name !== 'desktop', 'mobiel: zie mobile menu in herpositionering.spec.ts');
   await motionReady(page);
-  await page.locator('nav.fl-nav').getByRole('link', { name: 'Aanbod' }).click();
-  await expect
-    .poll(() => page.locator('#aanbod').evaluate((el) => Math.round(el.getBoundingClientRect().top)))
-    .toBeLessThanOrEqual(80);
-  expect(
-    await page.locator('#aanbod').evaluate((el) => el.getBoundingClientRect().top),
-  ).toBeGreaterThanOrEqual(-1);
+  for (const [name, id] of [
+    ['Aanpak', 'werkwijze'],
+    ['Team', 'team'],
+  ]) {
+    await page.locator('nav.fl-nav').getByRole('link', { name, exact: true }).click();
+    const top = () => page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    await expect.poll(top).toBeLessThanOrEqual(80);
+    expect(await top()).toBeGreaterThanOrEqual(-1);
+  }
 });
 
 test('no layout shift from motion', async ({ page }) => {
@@ -116,29 +117,33 @@ test('no layout shift from motion', async ({ page }) => {
   expect(cls).toBeLessThan(0.05);
 });
 
-test('automatisch switches on', async ({ page }, testInfo) => {
+test('advies switches on', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'mobiel: geen node-choreografie');
   await motionReady(page);
-  const step = page.locator('#werkwijze [data-step="automatisch"]');
+  const step = page.locator('#werkwijze [data-step="advies"]');
   const nodes = step.locator('.fl-node');
-  const stepTop = (s: Page) =>
-    s.evaluate(
-      () => document.querySelector('[data-step="automatisch"]')!.getBoundingClientRect().top + scrollY,
-    );
+  const top = await step.evaluate((el) => el.getBoundingClientRect().top + scrollY);
 
-  await scrollToY(page, (await stepTop(page)) - 800);
-  await expect(nodes.nth(0)).toHaveAttribute('data-state', 'standard');
-  await expect(nodes.nth(1)).toHaveAttribute('data-state', 'standard');
-  await expect(nodes.nth(3)).toHaveAttribute('data-state', 'standard');
+  await scrollToY(page, top - 800);
+  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'standard');
+  await scrollToY(page, top + 100);
+  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'automated');
+  await scrollToY(page, top - 800);
+  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'standard');
+});
 
-  await scrollToY(page, (await stepTop(page)) + 100);
-  await expect(nodes.nth(0)).toHaveAttribute('data-state', 'automated');
-  await expect(nodes.nth(1)).toHaveAttribute('data-state', 'automated');
-  await expect(nodes.nth(3)).toHaveAttribute('data-state', 'automated');
-  await expect(nodes.nth(2)).toHaveAttribute('data-state', 'standard'); // "Mens"-node blijft mensenwerk
-
-  await scrollToY(page, (await stepTop(page)) - 800);
-  await expect(nodes.nth(0)).toHaveAttribute('data-state', 'standard');
+test('rail ticks sit next to their step label', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'ticks alleen op desktop');
+  await motionReady(page);
+  const offsets = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('[data-forge-tick]')].map((tick) => {
+      const label = document.querySelector(`[data-step="${tick.dataset.forgeTick}"] .fl-step__label`)!;
+      const mid = (r: DOMRect) => r.top + r.height / 2;
+      return Math.abs(mid(tick.getBoundingClientRect()) - mid(label.getBoundingClientRect()));
+    }),
+  );
+  expect(offsets).toHaveLength(5);
+  for (const offset of offsets) expect(offset).toBeLessThanOrEqual(2);
 });
 
 test('gsap only on home', async ({ page }) => {

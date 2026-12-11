@@ -3,11 +3,13 @@ import { nl } from '../../src/i18n/nl';
 import { site } from '../../src/data/site';
 import { verdicts, defaultVerdict } from '../../src/data/verdicts';
 
-const order = ['chaos', 'werkwijze', 'aanbod', 'over-mij', 'contact'];
+const order = ['chaos', 'missie', 'werkwijze', 'aanbod', 'cases', 'team', 'contact'];
 const titles: Record<string, string> = {
+  missie: nl.missie.title,
   werkwijze: nl.werkwijze.title,
   aanbod: nl.aanbod.title,
-  'over-mij': nl.overMij.title,
+  cases: nl.cases.title,
+  team: nl.team.title,
   contact: nl.contact.title,
 };
 
@@ -47,9 +49,9 @@ test('no JS shows all verdicts', async ({ browser }) => {
 
 test('with JS one verdict panel is open', async ({ page }) => {
   await page.goto('/');
-  // De kaart fadet in zodra stap "advies" in beeld komt (motion/chapters/werkwijze.ts).
+  // De kaart fadet in zodra stap "oordeel" in beeld komt (motion/chapters/werkwijze.ts).
   await expect(page.locator('html')).toHaveClass(/forge-js/, { timeout: 10_000 });
-  await page.locator('[data-step="advies"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-step="oordeel"]').scrollIntoViewIfNeeded();
   await expect(page.locator('.fl-verdict__panel:visible')).toHaveCount(1);
   await expect(page.locator(`#verdict-${defaultVerdict}`)).toBeVisible();
 });
@@ -79,7 +81,7 @@ test('nav follows scroll', async ({ page }, testInfo) => {
   await expect(nav).toHaveAttribute('data-theme', 'light');
   if (testInfo.project.name === 'desktop') {
     await expect(nav.getByRole('link', { name: 'Aanbod' })).toHaveAttribute('aria-current', 'step');
-    await expect(nav.getByRole('link', { name: 'Werkwijze' })).toHaveClass(/is-done/);
+    await expect(nav.getByRole('link', { name: 'Aanpak' })).toHaveClass(/is-done/);
   }
 
   await page.evaluate(() => {
@@ -88,9 +90,11 @@ test('nav follows scroll', async ({ page }, testInfo) => {
   });
   await expect(nav).toHaveAttribute('data-theme', 'light');
   if (testInfo.project.name === 'desktop') {
-    // Contact heeft geen eigen navlabel (zoals Over mij hiervoor): dan staan alle gelabelde hoofdstukken
+    // Contact heeft geen eigen navlabel (net als de hero): dan staan alle gelabelde hoofdstukken
     // op is-done.
-    await expect(nav.locator('[data-nav-chapter].is-done')).toHaveCount(nl.nav.chapters.length);
+    await expect(nav.locator('.fl-nav__chapters [data-nav-chapter].is-done')).toHaveCount(
+      nl.nav.chapters.length,
+    );
   }
 });
 
@@ -100,7 +104,7 @@ test('mobile layout', async ({ page }, testInfo) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await expect(page.locator('#chaos .fl-node:visible')).toHaveCount(3);
   await expect(page.locator('html')).toHaveClass(/forge-js/, { timeout: 10_000 });
-  await page.locator('[data-step="advies"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-step="oordeel"]').scrollIntoViewIfNeeded();
   const steps = page.locator('.fl-verdict__step:visible');
   await expect(steps).toHaveCount(verdicts.length);
   const tops = await steps.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
@@ -109,7 +113,7 @@ test('mobile layout', async ({ page }, testInfo) => {
 
 test('no horizontal scroll at in-between widths', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'breedtes los van het apparaat');
-  for (const width of [900, 1024, 1199, 1200, 1279, 1280]) {
+  for (const width of [900, 1024, 1099, 1100, 1199, 1200, 1279, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../sections/Hero.astro';
+import Missie from '../sections/Missie.astro';
 import Werkwijze from '../sections/Werkwijze.astro';
 import Aanbod from '../sections/Aanbod.astro';
-import OverMij from '../sections/OverMij.astro';
+import Cases from '../sections/Cases.astro';
+import Team from '../sections/Team.astro';
 import Contact from '../sections/Contact.astro';
 import ForgeLine from '../components/site/ForgeLine.astro';
 import { t } from '../i18n';
@@ -15,8 +17,10 @@ const d = t(locale);
 <BaseLayout title={d.meta.title} description={d.meta.description} locale={locale} showChapters motion>
   <ForgeLine part="layer" />
   <Hero locale={locale} />
+  <Missie locale={locale} />
   <Werkwijze locale={locale} />
   <Aanbod locale={locale} />
-  <OverMij locale={locale} />
+  <Cases locale={locale} />
+  <Team locale={locale} />
   <Contact locale={locale} />
 </BaseLayout>

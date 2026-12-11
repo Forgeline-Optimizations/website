@@ -1,0 +1,34 @@
+---
+// Business case: titel, probleem, wat we bouwen, en optioneel het oordeel-label uit de aanpak.
+import Badge from './Badge.astro';
+import type { Verdict } from '../../data/verdicts';
+
+interface Props {
+  title: string;
+  problemLabel: string;
+  problem: string;
+  solutionLabel: string;
+  solution: string;
+  verdict?: Verdict;
+  verdictLabel?: string;
+}
+
+const { title, problemLabel, problem, solutionLabel, solution, verdict, verdictLabel } = Astro.props;
+---
+
+<article class="fl-card fl-case">
+  <h3 class="fl-case__title">{title}</h3>
+  <div>
+    <p class="fl-label fl-case__label">{problemLabel}</p>
+    <p class="fl-case__text fl-case__text--muted">{problem}</p>
+  </div>
+  <div>
+    <p class="fl-label fl-case__label">{solutionLabel}</p>
+    <p class="fl-case__text">{solution}</p>
+  </div>
+  {verdict && verdictLabel && (
+    <div class="fl-case__badge">
+      <Badge verdict={verdict} label={verdictLabel} />
+    </div>
+  )}
+</article>

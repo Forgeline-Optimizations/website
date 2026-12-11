@@ -7,7 +7,7 @@
 
 | Route | Bestand | Fase | Noindex? |
 |---|---|---|---|
-| `/` | `index.astro` — de vijf secties in volgorde | 1 (leeg), 2 (vol), 7 (vijf i.p.v. acht) | nee |
+| `/` | `index.astro` — de zeven secties in volgorde | 1 (leeg), 2 (vol), 7–8 | nee |
 | `/request-received` | `request-received.astro` | 3 | ja |
 | `/privacy` | `privacy.astro` | 3 | nee |
 | `/voorwaarden` | `voorwaarden.astro` | 3 | nee |

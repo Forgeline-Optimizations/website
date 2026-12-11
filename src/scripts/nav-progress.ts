@@ -8,16 +8,16 @@ export function initNavProgress(doc: Document = document): void {
   if (!nav || sections.length === 0) return;
 
   const order = sections.map((s) => s.id);
-  const links = new Map(
-    [...nav.querySelectorAll<HTMLAnchorElement>('[data-nav-chapter]')].map((a) => [a.dataset.navChapter!, a]),
-  );
+  // Elk hoofdstuk heeft twee links: in de balk en in het menu voor smalle schermen.
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-nav-chapter]')];
 
   function setActive(id: string) {
     const idx = order.indexOf(id);
-    links.forEach((a, key) => {
+    links.forEach((a) => {
+      const key = a.dataset.navChapter!;
       if (key === id) a.setAttribute('aria-current', 'step');
       else a.removeAttribute('aria-current');
-      // Over mij en Contact hebben geen label: dan staan alle zes op is-done.
+      // Hero en Contact hebben geen label: bij Contact staan alle links op is-done.
       a.classList.toggle('is-done', order.indexOf(key) < idx);
     });
     nav!.setAttribute('data-theme', doc.getElementById(id)?.dataset.theme ?? 'dark');

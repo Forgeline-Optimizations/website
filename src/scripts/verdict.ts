@@ -1,6 +1,6 @@
 /**
  * Koppelt de stapknoppen aan de panelen van één verdict-blok.
- * Contract met de markup (Werkwijze.astro, stap "advies"): [data-verdict-root] > [data-verdict-step=id] + [data-verdict-panel=id].
+ * Contract met de markup (Werkwijze.astro, stap "oordeel"): [data-verdict-root] > [data-verdict-step=id] + [data-verdict-panel=id].
  * Zichtbaarheid via data-active: CSS toont met JS alleen het actieve paneel (`hidden` werkt niet, want
  * .fl-verdict__panel heeft display: flex). Zonder JS staan alle panelen open.
  */

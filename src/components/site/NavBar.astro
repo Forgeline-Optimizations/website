@@ -44,6 +44,23 @@ const d = t(locale);
         ))}
       </ol>
     )}
+    {showChapters && (
+      <details class="fl-nav__menu" data-nav-menu>
+        <summary class="fl-label fl-nav__menu-btn">
+          <span class="fl-nav__menu-icon" aria-hidden="true" />
+          {d.nav.menu}
+        </summary>
+        <ol class="fl-nav__menu-list">
+          {d.nav.chapters.map((c) => (
+            <li>
+              <a href={`#${c.id}`} data-nav-chapter={c.id}>
+                {c.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
     <Button variant="primary" size="sm" href={showChapters ? '#contact' : '/#contact'}>
       {d.nav.cta}
     </Button>
@@ -54,4 +71,18 @@ const d = t(locale);
 <script>
   import { initNavProgress } from '../../scripts/nav-progress';
   initNavProgress();
+
+  // Het menu zelf is een <details> en werkt zonder JS; dit sluit het weer.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-nav-menu]');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      const target = e.target as Element;
+      if (!menu.contains(target) || target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
 </script>

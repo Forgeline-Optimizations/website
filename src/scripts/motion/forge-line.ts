@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { MotionContext } from './context';
 import { lengthAtY, makePath, partial, toD, type ForgePath, type Pt } from './forge-path';
 
-/** Hoe ver onder de bovenkant van het eerste hoofdstuk (Werkwijze) de lijn naar links buigt. */
+/** Hoe ver onder de bovenkant van het eerste hoofdstuk (Missie) de lijn naar links buigt. */
 const BEND_BELOW_FIRST_CHAPTER = 80;
 /** Het kopje (12 × 12) stopt met zijn rechterrand tegen de knop. */
 const HEAD = 12;

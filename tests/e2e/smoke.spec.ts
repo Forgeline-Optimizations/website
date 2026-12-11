@@ -28,10 +28,18 @@ test('nav works', async ({ page }, testInfo) => {
   const chapters = nav.locator('.fl-nav__chapters');
   if (isMobile(testInfo.project.name)) {
     await expect(chapters).toBeHidden();
+    await expect(nav.locator('[data-nav-menu]')).toBeVisible();
     await expect(nav.locator('.fl-nav__icon.fl-only-dark')).toBeVisible();
   } else {
     await expect(chapters).toBeVisible();
-    await expect(chapters.getByRole('link')).toHaveCount(nl.nav.chapters.length);
+    await expect(chapters.getByRole('link')).toHaveText([
+      'Missie',
+      'Aanpak',
+      'Aanbod',
+      'Business cases',
+      'Team',
+    ]);
+    await expect(nav.locator('[data-nav-menu]')).toBeHidden();
     await expect(nav.locator('.fl-nav__logo-full.fl-only-dark')).toBeVisible();
   }
 });

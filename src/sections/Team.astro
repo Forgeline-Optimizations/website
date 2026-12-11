@@ -1,0 +1,67 @@
+---
+// 06 · Team (ADR-016), vervangt Over mij. Functieomschrijvingen, geen titels of eigendomstaal.
+// Volgorde en foto-schakelaar: src/data/team.ts.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Chapter from '../components/site/Chapter.astro';
+import { t, type Locale } from '../i18n';
+import { team, usePhotos } from '../data/team';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'nl' } = Astro.props;
+const d = t(locale).team;
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/images/team-*.jpg', { eager: true });
+const photoOf = (id: string) => photos[`../assets/images/team-${id}.jpg`]?.default;
+---
+
+<Chapter
+  id="team"
+  class="chapter--compact"
+  num="06"
+  theme="dark"
+  kicker={d.kicker}
+  title={d.title}
+  lead={d.lead}
+>
+  <div class="chapter__visual team" data-motion="team">
+    <ul class="fl-team">
+      {team.map(({ id, initials }) => {
+        const person = d.people[id];
+        const photo = usePhotos ? photoOf(id) : undefined;
+        return (
+          <li class="fl-team__person" data-motion-item>
+            {photo ? (
+              <Image
+                class="fl-team__photo"
+                src={photo}
+                alt={`${person.name}, ${person.role}`}
+                widths={[240, 480]}
+                sizes="240px"
+              />
+            ) : (
+              <div class="fl-team__monogram" aria-hidden="true">
+                {initials}
+              </div>
+            )}
+            <div>
+              <h3 class="fl-team__name">{person.name}</h3>
+              <p class="fl-label fl-team__role">{person.role}</p>
+              <p class="fl-team__text">{person.text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <ul class="fl-profile__facts" data-motion-item>
+      {d.facts.map((f) => (
+        <li>
+          <span class="fl-label">{f.label}</span>
+          <span>{f.value}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Chapter>

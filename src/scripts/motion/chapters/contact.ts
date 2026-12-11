@@ -1,4 +1,4 @@
-// 08 · Contact: zodra de lijn de verzendknop bereikt, gloeit hij één keer kort op. Daarna niets meer.
+// 07 · Contact: zodra de lijn de verzendknop bereikt, gloeit hij één keer kort op. Daarna niets meer.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { MotionContext } from '../context';
