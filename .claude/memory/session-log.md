@@ -4,6 +4,22 @@
 
 ---
 
+## Fase 8 — Herpositionering
+**Datum:** 2026-12-11
+**Doel:** `.claude/docs/fase-8-herpositionering.md` volledig uitvoeren.
+**Branch:** `fase-8-herpositionering` (van `origin/main`, `362a77c`). De lokale `main` loopt achter op `origin/main`.
+**Stap 0 — afwijkingen van het plan:** `--space-5` en `.fl-card` bestonden niet; `npm run lhci` bestaat nog niet (fase 5, stap 4). De `wk-tick`s op de rail hadden nooit een `top` en stonden allemaal bovenaan; `werkwijze.ts` zet nu hun hoogte.
+**Gedaan:** alle stappen; zie [ADR-016](../decisions/ADR-016-herpositionering-team.md), ook voor de afwijkingen. De kolomkoppen van de scoretabel stonden niet in het plan en zijn toegevoegd als `werkwijze.steps[2].columns`.
+**Tests:** check groen · Vitest 27 · Playwright 176 groen, 8 bewust overgeslagen. Lighthouse lokaal: desktop 0,99; mobiel 0,82–0,98 (wisselt door TBT), `main` op dezelfde machine 0,85–0,88; toegankelijkheid, best practices en SEO 1,00.
+**Niet af:**
+- Lengte: ± 10,4 schermen op 1440 × 900 (doel ± 8,5); Business cases ± 1,5 scherm (doel ± 1).
+- `src/data/visitekaart.ts` noemt Sander nog "Oprichter" op `/visitekaart` (buiten scope van het plan).
+- Lighthouse-gate in CI (fase 5); de mobiele score is nog niet stabiel ≥ 0,95.
+- Sander: toestemming referentie (B3) vóór livegang; B2, B5 en B6 (`docs/README.md`).
+**Niet gepusht of gemerged.** Let op: pushen naar `main` deployt direct.
+
+---
+
 ## Digitale visitekaart — `/visitekaart`
 **Datum:** 2026-10-19
 **Doel:** `.claude/docs/visitekaart-implementation-plan.md` volledig uitvoeren: verborgen pagina voor een digitale visitekaart, gedeeld via NFC-tik of QR, buiten de forge-line-pagina om.
