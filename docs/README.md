@@ -29,6 +29,6 @@ Alle teksten staan in `src/i18n/nl.ts`. Pas de tekst tussen de aanhalingstekens 
 | 9 | **Engelse versie** | later | i18n is ingericht, `en.ts` bestaat nog niet |
 | 10 | ~~Teksten Werkwijze en hero-labels~~ Vervallen (2026-12-11, fase 8): teksten zijn vastgesteld | — | — |
 | 11 | ~~Kernzin~~ Vastgesteld (11 dec 2026): titel + subtitel, staat als `kernzin` in `nl.ts` | — | — |
-| 12 | **Toestemming referentie lunchregistratie-app** (B3): vragen aan de opdrachtgever vóór livegang; anders `showReference` in `src/data/cases.ts` op `false` | livegang fase 8 | Anoniem opgenomen |
+| 12 | **Toestemming referentie lunchregistratie-app** (B3): vragen aan de opdrachtgever; met akkoord `showReference` in `src/data/cases.ts` op `true` | terugplaatsen referentie | Verborgen (11 dec 2026) |
 | 13 | **Definitieve missie- en visietekst** (B6) | later | Werkteksten uit het businessplan |
 | 14 | **Auditprijs verrekenen bij implementatie** (B5) | later | Niet op de site |

@@ -9,4 +9,4 @@ export const cases = [
   { id: 'tokens', verdict: undefined, published: true }, // B4: op false zetten om te verbergen
 ] as const satisfies readonly { id: string; verdict: Verdict | undefined; published: boolean }[];
 
-export const showReference = true; // B3: alleen true met toestemming van de opdrachtgever
+export const showReference: boolean = false; // B3: pas op true met toestemming van de opdrachtgever
