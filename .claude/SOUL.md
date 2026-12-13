@@ -27,7 +27,8 @@ De kernzin is: *Nieuwe technologie, betrouwbaar ingezet. Zodat je team meer aank
 - Logo nooit uitrekken, draaien, nabouwen of een gloed geven; woordmerk nooit naschrijven in een lettertype.
 - Wettelijke bedrijfsgegevens (adres, KvK, btw, e-mail) altijd in de footer.
 - Geen voorbeeldprocessen of verzonnen getallen; visuals zijn abstract.
-- Geen eigendomstaal of functietitels voor teamleden (geen oprichters, eigenaren, partners, CEO/CCO/CTO).
+- Geen eigendomstaal of functietitels voor teamleden (geen oprichters, eigenaren, partners, CEO/CCO/CTO); uitzondering: de persoonlijke sectie Over mij (ADR-017).
+- Knoppen radius 5px, hero-tegels 16px, markeringen (opsomming, menu, scroll-lijn) rond. Kaarten en panelen blijven 4px.
 
 ## Wat dit nooit mag worden
 - Geen generieke "AI-bureau"-site met paars-blauwe gradiënten, robots, hersenen of hologrammen.
@@ -37,6 +38,6 @@ De kernzin is: *Nieuwe technologie, betrouwbaar ingezet. Zodat je team meer aank
 
 ## Documentatietoon
 - Code, commentaar, commits en ADR's: Engels is toegestaan voor code-identifiers; uitleg in docs en ADR's in het Nederlands.
-- Sitetekst: Nederlands, wij-vorm, je-vorm naar de bezoeker, nuchter, concreet, geen hype-woorden, geen uitroeptekens, geen emoji.
+- Sitetekst: Nederlands, wij-vorm (alleen Over mij staat in de ik-vorm), je-vorm naar de bezoeker, nuchter, concreet, geen hype-woorden, geen uitroeptekens, geen emoji.
 - Commentaar legt *waarom* uit, niet *wat*.
 - Kort en direct. Een junior developer moet elk bestand begrijpen.
