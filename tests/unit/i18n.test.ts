@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../../src/i18n/nl';
-import { verdicts, defaultVerdict } from '../../src/data/verdicts';
 import { cases } from '../../src/data/cases';
-import { team } from '../../src/data/team';
 import { chaosNodes, chaosNodesMobile } from '../../src/data/hero-chaos';
 
 /** Alle strings in een genest object, met hun pad. */
@@ -23,14 +21,19 @@ describe('nl dictionary', () => {
     expect(all.filter(([, s]) => /TODO/.test(s)).map(([p]) => p)).toEqual([]);
   });
 
-  it('every verdict has text', () => {
-    for (const { id } of verdicts) {
-      const item = nl.werkwijze.verdict.items[id];
-      for (const key of ['title', 'shortTitle', 'reason'] as const) {
-        expect(item[key], `${id}.${key}`).toBeTruthy();
-      }
+  it('every verdict has a label', () => {
+    for (const v of ['rules', 'ai', 'wait', 'no'] as const)
+      expect(nl.werkwijze.verdict.labels[v], v).toBeTruthy();
+  });
+
+  it('every chapter has a name', () => {
+    for (const key of ['missie', 'werkwijze', 'aanbod', 'cases', 'overMij', 'contact'] as const) {
+      expect(nl[key].name.trim(), key).not.toBe('');
     }
-    expect(verdicts.map((v) => v.id)).toContain(defaultVerdict);
+  });
+
+  it('werkwijze has three tiles', () => {
+    expect(nl.werkwijze.tiles.map((t) => t.id)).toEqual(['analyse', 'beoordeling', 'advies']);
   });
 
   it('kernzin', () => {
@@ -44,14 +47,6 @@ describe('nl dictionary', () => {
     for (const { id } of cases.filter((c) => c.published)) {
       for (const key of ['title', 'problem', 'solution'] as const) {
         expect(nl.cases.items[id][key], `${id}.${key}`).toBeTruthy();
-      }
-    }
-  });
-
-  it('every team member has text', () => {
-    for (const { id } of team) {
-      for (const key of ['name', 'role', 'text'] as const) {
-        expect(nl.team.people[id][key], `${id}.${key}`).toBeTruthy();
       }
     }
   });

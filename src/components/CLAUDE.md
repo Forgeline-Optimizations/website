@@ -8,7 +8,7 @@
 | Component | Map | Design-system-bron | Props | Fase |
 |---|---|---|---|---|
 | `Button.astro` | ui | Button | `variant: 'primary' \| 'secondary' \| 'link'`, `size?: 'sm'`, `href?`, `type?`, `arrow?: boolean` | 1 |
-| `SectionHeader.astro` | ui | SectionHeader | `kicker`, `title`, `lead?`, `titleId`, `level?: 2 \| 1` (het nummer staat in `Chapter`) | 2 ✓ |
+| `SectionHeader.astro` | ui | SectionHeader | `kicker?`, `title`, `lead?`, `titleId`, `level?: 2 \| 1` (in hoofdstukken geen kicker: de naam staat in `Chapter`, ADR-017) | 2 ✓, 9 |
 | `ProcessNode.astro` | ui | ProcessNode | `name`, `index?`, `state: 'chaos' \| 'mapped' \| 'standard' \| 'automated'`, `port?: boolean`, `rotate?: number` | 2 |
 | `Badge.astro` | ui | VerdictCard (badge) | `verdict: 'rules' \| 'ai' \| 'wait' \| 'no'` (fase 7: `go` → `rules` + nieuw `ai`, voor het onderscheid automatiseren met/zonder AI, [ADR-015](../../.claude/decisions/ADR-015-verhaal-inkorten.md)) | 2, 7 |
 | `Icon.astro` | ui | Iconografie | `name: 'arrow' \| 'ai' \| 'pause' \| 'no' \| 'check' \| 'alert'` (`ai` sinds fase 7) | 2, 7 |
@@ -19,7 +19,7 @@
 | `Footer.astro` | site | Footer | `locale` | 1 |
 | `ForgeLine.astro` | site | ForgeLine | `part: 'start' \| 'end' \| 'layer'`, `locale?`: begin (Hero), eindhaak (Contact) en de SVG-laag (eerste kind van `<main>` op `/`, alleen zichtbaar onder `html.forge-js`) | 2 ✓, 4 ✓ |
 | `MotionLoader.astro` | site | — | geen; laadt `src/scripts/motion` na `load` + idle. Gerenderd door `BaseLayout` als `motion` aan staat (alleen `/`) | 4 ✓ |
-| `Chapter.astro` | site | SectionHeader + raster | `id`, `num`, `theme`, `kicker`, `title`, `lead?`, `end?`; slot (default) = inhoud, slot `rail` = extra rail-markeringen voor een hoofdstuk met meerdere stappen (fase 7: Werkwijze's `fl-tick`s) | 2 ✓, 7 |
+| `Chapter.astro` | site | SectionHeader + raster | `id`, `num` (alleen `data-chapter`), `theme`, `name` (hoofdstuknaam in kolom 2, fase 9), `title`, `lead?`, `end?`; slot (default) = inhoud, slot `rail` = extra rail-markeringen voor een hoofdstuk met meerdere stappen (Werkwijze's drie `fl-tick`s) | 2 ✓, 7, 9 |
 | `NextSteps.astro` | site | ContactForm (zijblok) | `locale`, `id` (uniek per pagina), `level?: 2 \| 3` (kop: 3 in Contact, 2 op `/request-received`), `class?` | 3 ✓ |
 | `Analytics.astro` | site | — | geen; Plausible-snippet ongewijzigd, script-URL uit `site.plausibleScriptSrc`. `BaseLayout` rendert hem alleen als `import.meta.env.PROD` en de URL gevuld is | 6 ✓ (vervroegd) |
 | `StructuredData.astro` | site | — | geen; JSON-LD op `/` | 6 |

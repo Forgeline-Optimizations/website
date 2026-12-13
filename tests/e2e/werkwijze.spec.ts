@@ -1,12 +1,20 @@
 import { expect, test } from './fixtures';
 
-test('five steps in order', async ({ page }) => {
+// Oude uitleg per oordeel (fase 7–8); die staat niet meer op de site.
+const oldReasons = [
+  'Vaste stappen en vaste regels',
+  'snellere chaos',
+  'Hier helpt AI echt',
+  'Klanten willen een mens',
+];
+
+test('three tiles in order', async ({ page }) => {
   await page.goto('/#werkwijze');
-  const steps = page.locator('#werkwijze .fl-step');
-  await expect(steps).toHaveCount(5);
-  const ids = await steps.evaluateAll((els) => els.map((e) => e.getAttribute('data-step')));
-  expect(ids).toEqual(['verkennen', 'kaart', 'score', 'oordeel', 'advies']);
-  for (const step of await steps.all()) await expect(step.locator('h3')).toHaveCount(1);
+  const tiles = page.locator('#werkwijze .wk-tile[data-step]');
+  await expect(tiles).toHaveCount(3);
+  const ids = await tiles.evaluateAll((els) => els.map((e) => e.getAttribute('data-step')));
+  expect(ids).toEqual(['analyse', 'beoordeling', 'advies']);
+  for (const tile of await tiles.all()) await expect(tile.locator('h3')).toHaveCount(1);
 });
 
 test('core message', async ({ page }) => {
@@ -15,19 +23,59 @@ test('core message', async ({ page }) => {
   await expect(page.locator('#werkwijze')).toContainText('niet alles heeft AI nodig');
 });
 
-test('ai vs rules distinct', async ({ page }) => {
+/** Links/boven van tekst en beeld per kaart, gemeten zonder animatie-offsets (JS uit). */
+async function boxes(browser: import('@playwright/test').Browser, width: number, height: number) {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height } });
+  const page = await context.newPage();
+  await page.goto('/');
+  const result = await page.locator('#werkwijze .wk-tile').evaluateAll((els) =>
+    els.map((el) => {
+      const text = el.querySelector('.wk-tile__text')!.getBoundingClientRect();
+      const media = el.querySelector('.wk-tile__media')!.getBoundingClientRect();
+      return { id: el.getAttribute('data-step'), text, media };
+    }),
+  );
+  await context.close();
+  return result;
+}
+
+test('beoordeling is mirrored on desktop', async ({ browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'alleen desktop');
+  for (const { id, text, media } of await boxes(browser, 1440, 900)) {
+    if (id === 'beoordeling') expect(media.left, id).toBeLessThan(text.left);
+    else expect(text.left, id!).toBeLessThan(media.left);
+  }
+});
+
+test('same order on mobile', async ({ browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'alleen mobiel');
+  for (const { id, text, media } of await boxes(browser, 390, 844)) {
+    expect(text.bottom, id!).toBeLessThanOrEqual(media.top + 1);
+  }
+});
+
+test('each tile has an illustration', async ({ page }) => {
   await page.goto('/#werkwijze');
-  await expect(page.locator('html')).toHaveClass(/forge-js/, { timeout: 10_000 });
-  await page.locator('[data-step="oordeel"]').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(150);
-  const badge = (id: string) => page.locator(`#verdict-${id} .fl-badge`);
-  await page.locator('[data-verdict-step="overtypen"]').click();
-  const rulesText = (await badge('overtypen').textContent())!.trim();
-  await page.locator('[data-verdict-step="documenten"]').click();
-  const aiText = (await badge('documenten').textContent())!.trim();
-  expect(aiText).not.toEqual(rulesText);
-  const iconOf = (id: string) => badge(id).locator('svg').innerHTML();
-  expect(await iconOf('overtypen')).not.toEqual(await iconOf('documenten'));
+  const imgs = page.locator('#werkwijze .wk-tile__media img');
+  await expect(imgs).toHaveCount(3);
+  for (const img of await imgs.all()) {
+    await expect(img).toHaveAttribute('alt', '');
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
+  }
+});
+
+test('no old reasons', async ({ page }) => {
+  await page.goto('/#werkwijze');
+  const text = await page.locator('#werkwijze').innerText();
+  for (const reason of oldReasons) expect(text).not.toContain(reason);
+});
+
+test('rail has three ticks', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#werkwijze .chapter__rail .wk-tick')).toHaveCount(3);
 });
 
 test('no example process', async ({ page }) => {
@@ -42,16 +90,10 @@ test('no concrete numbers', async ({ page }) => {
   expect(text).not.toMatch(/\d+\s?(min|uur|×\s?\d)/);
 });
 
-test('score is a real table', async ({ page }) => {
-  await page.goto('/#werkwijze');
-  const table = page.locator('[data-step="score"] table');
-  await expect(table.locator('caption')).toHaveCount(1);
-  await expect(table.locator('tbody tr')).toHaveCount(5);
-});
-
 for (const [from, to] of [
   ['oordeel', 'werkwijze'],
-  ['over-mij', 'team'],
+  ['verkennen', 'werkwijze'],
+  ['team', 'over-mij'],
 ]) {
   test(`old anchor #${from} redirects to #${to}`, async ({ page }) => {
     await page.goto(`/#${from}`);

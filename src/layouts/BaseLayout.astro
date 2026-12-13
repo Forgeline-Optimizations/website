@@ -80,7 +80,12 @@ const analytics = import.meta.env.PROD && Boolean(site.plausibleScriptSrc);
           standaard: 'werkwijze',
           automatisch: 'werkwijze',
           oordeel: 'werkwijze',
-          'over-mij': 'team',
+          // Fase 8-stappen van Aanpak (ADR-017: nu drie kaarten in hetzelfde hoofdstuk).
+          verkennen: 'werkwijze',
+          kaart: 'werkwijze',
+          score: 'werkwijze',
+          advies: 'werkwijze',
+          team: 'over-mij',
         };
         var target = moved[location.hash.slice(1)];
         if (!target) return;

@@ -4,6 +4,24 @@
 
 ---
 
+## Fase 9 — Canvas-ronde
+**Datum:** 2026-12-13
+**Doel:** `.claude/docs/fase-9-canvas-ronde.md` volledig uitvoeren; besluiten in [ADR-017](../decisions/ADR-017-canvas-ronde.md).
+**Branch:** `fase-9-canvas-ronde` (van `main`, `4ac5142`).
+**Stap 0 — afwijkingen van het plan:** de snapshot stond als map (niet als zip) in `.claude/docs/canvas-fase-9/`; verplaatst naar `design/canvas-fase-9/`. `npm run lhci` bestaat nog steeds niet (fase 5, stap 4), dus Lighthouse is niet gedraaid.
+**Gedaan:** alle stappen. Kleine keuzes buiten het plan:
+- `.chapter__name` zet alleen `margin-top: 0`; de onderkant komt van `.chapter__num` (mobiel ruimte tot de kop, zoals het canvas; met `margin: 0` plakte de naam tegen de kop).
+- De fase-8-regel `.fl-profile__facts { margin-top: space-8 }` is weg, zodat Over mij weer de `space-6` van het canvas heeft.
+- `.fl-verdict*`, `.fl-team*` en `@keyframes fl-fade-in` zijn uit `components.css` (nergens meer gebruikt); `.fl-badge` staat nu onder een eigen kopje.
+- `design/design-system/README.md` (alleen-lezen snapshot) zegt nog "nooit groter dan 4px"; `design/README.md` verwijst daarvoor naar ADR-017.
+- ADR-016 heeft de status "deels vervangen door ADR-017".
+**Tests:** check groen · Vitest 29 · Playwright 180 groen, 8 bewust overgeslagen. Visueel vergeleken met `design/canvas-fase-9/referentie/` op 1440 en 390 breed (JS uit).
+**Niet af:**
+- Lighthouse-gate (fase 5).
+- Sander: branch nalopen en mergen; fase 8 B3, B5, B6; Analyse-beeld en portret zijn placeholders (`docs/README.md`, punt 15–16).
+
+---
+
 ## Fase 8 — Herpositionering
 **Datum:** 2026-12-11
 **Doel:** `.claude/docs/fase-8-herpositionering.md` volledig uitvoeren.

@@ -22,7 +22,7 @@ const fromName = new URL(site.url).hostname;
 const messages = JSON.stringify({ ...d.errors, sending: d.sending });
 ---
 
-<Chapter id="contact" num="07" theme="light" kicker={d.kicker} title={d.title} lead={d.lead} end>
+<Chapter id="contact" num="07" theme="light" name={d.name} title={d.title} lead={d.lead} end>
   <div class="chapter__visual contact" data-motion="contact">
     <form
       class="fl-form"

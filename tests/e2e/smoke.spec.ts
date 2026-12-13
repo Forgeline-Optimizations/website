@@ -37,7 +37,7 @@ test('nav works', async ({ page }, testInfo) => {
       'Aanpak',
       'Aanbod',
       'Business cases',
-      'Team',
+      'Over mij',
     ]);
     await expect(nav.locator('[data-nav-menu]')).toBeHidden();
     await expect(nav.locator('.fl-nav__logo-full.fl-only-dark')).toBeVisible();

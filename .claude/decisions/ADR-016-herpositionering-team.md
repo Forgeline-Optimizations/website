@@ -2,7 +2,7 @@
 
 **Datum:** 2026-12-11
 **Fase:** 8
-**Status:** Geaccepteerd
+**Status:** Geaccepteerd; Team-sectie, eigendomstaal binnen `#over-mij` en de stappen van Werkwijze vervangen door [ADR-017](ADR-017-canvas-ronde.md)
 
 ## Context
 Het *General Business Plan* van 9 december 2026 is de nieuwe bron van waarheid voor de inhoud en Forgeline werkt sinds december 2026 met een team van drie. Feedback op de site: de bovenkant zegt niet direct wat het bedrijf doet, en de voorbeelden maken de site minder professioneel.

@@ -27,7 +27,7 @@ export const nl = {
       { id: 'werkwijze', label: 'Aanpak' },
       { id: 'aanbod', label: 'Aanbod' },
       { id: 'cases', label: 'Business cases' },
-      { id: 'team', label: 'Team' },
+      { id: 'over-mij', label: 'Over mij' },
     ],
   },
   common: {
@@ -79,7 +79,7 @@ export const nl = {
 
   // 02 · Missie
   missie: {
-    kicker: 'Missie',
+    name: 'Missie',
     title: 'Technologie waar het iets oplevert, niet overal',
     lead: 'We helpen organisaties meer te bereiken met dezelfde mensen en middelen: we zoeken de kansen en maken ze waar met de juiste inzet van technologie.',
     vision: {
@@ -111,122 +111,45 @@ export const nl = {
     ],
   },
 
-  // 03 · Aanpak: de Automation Audit in vijf stappen (ADR-016)
+  // 03 · Aanpak: de Automation Audit in drie kaarten (ADR-017)
   werkwijze: {
-    kicker: 'Aanpak',
+    name: 'Aanpak',
     title: 'Eerst een eerlijke diagnose',
     lead: 'Elk traject begint met een Automation Audit. In drie tot vier weken brengen we in kaart waar tijd verloren gaat en geven we per processtap een eerlijk oordeel. Daarna weet je wat automatiseren oplevert, en wat niet.',
-    steps: [
+    tiles: [
       {
-        id: 'verkennen',
-        num: '01',
-        label: 'Verkennen',
-        title: 'De vraag achter de vraag',
-        text: 'Wil je iets doen met AI, of wil je efficiënter werken maar weet je niet waar? Allebei een goed begin. We starten bij de beslisser: wat wil je bereiken, en waar gaat het bedrijf naartoe? Vooraf kijken we welke systemen je gebruikt en of die te koppelen zijn, zodat er geen tijd gaat naar wat niet kan.',
-        entries: ['Iets doen met AI', 'Efficiënter werken, maar waar?'],
-        checklistLabel: 'Vooraf in beeld',
-        checklist: [
-          'Doelen en toekomstplannen',
-          'Organisatie en rollen',
-          'Systemen en koppelingen',
-          'Volumes en rapportages',
-        ],
+        id: 'analyse',
+        label: 'Analyse',
+        title: 'Een brede analyse van je bedrijf',
+        text: 'We beginnen bij de beslisser: wat wil je bereiken, en waar gaat het bedrijf naartoe? Daarna brengen we samen met het management en de mensen die het werk doen alle processen en systemen in kaart, uitzonderingen inbegrepen.',
       },
       {
-        id: 'kaart',
-        num: '02',
-        label: 'In kaart',
-        title: 'Meelopen met wie het werk doet',
-        text: 'Samen met het management zetten we de processen op papier. Daarna lopen we mee met de mensen die het werk doen. We vragen naar de laatste keer, niet naar hoe het zou moeten, en noteren ook de uitzonderingen.',
-        cardLabel: 'Per processtap',
-        fields: [
-          'Wat er gebeurt',
-          'Hoe vaak',
-          'Hoe lang',
-          'In welk systeem',
-          'Wie het doet',
-          'Uitzonderingen',
-        ],
-      },
-      {
-        id: 'score',
-        num: '03',
-        label: 'Scoren',
-        title: 'Elke stap krijgt een score',
-        text: 'Per processtap wegen we vijf dingen. Zo zie je in één overzicht waar de meeste tijd, fouten en risico zitten, en wat technisch haalbaar is.',
-        columns: { criterion: 'Criterium', weight: 'Wat we wegen' },
-        tableCaption: 'Waarop we elke processtap scoren',
-        criteria: [
-          { name: 'Tijd', text: 'Hoe vaak × hoe lang, in uren per maand' },
-          { name: 'Foutgevoeligheid', text: 'Hoe vaak het misgaat, en wat dat kost' },
-          { name: 'Afhankelijkheid', text: 'Of het werk op één persoon draait' },
-          { name: 'Impact op de klant', text: 'Of je klant het merkt als het misgaat of traag is' },
-          { name: 'Automatiseerbaarheid', text: 'Of er een koppeling is en de invoer digitaal binnenkomt' },
-        ],
-      },
-      {
-        id: 'oordeel',
-        num: '04',
-        label: 'Oordeel',
+        id: 'beoordeling',
+        label: 'Beoordeling',
         title: 'Niet alles moet automatisch. En niet alles heeft AI nodig.',
-        text: 'Elke stap krijgt een van vier uitkomsten. Of een stap helemaal kan verdwijnen, beslis jij; wij stellen die vraag wel. Klik op een soort werk en zie hoe we het beoordelen.',
+        text: 'Per processtap wegen we tijd, foutgevoeligheid, afhankelijkheid, impact op de klant en automatiseerbaarheid. Daarna krijgt elke stap een van vier uitkomsten.',
       },
       {
         id: 'advies',
-        num: '05',
         label: 'Advies',
         title: 'Een plan dat je kunt uitvoeren',
-        text: 'Je krijgt de kansen op volgorde van wat ze opleveren, een quick win om mee te beginnen en een roadmap, met een indicatie van de implementatiekosten. We presenteren de uitkomsten in een sessie van ongeveer een uur, met een managementsamenvatting.',
-        deliverableIndex: 'Opgeleverd',
-        deliverables: [
-          'Proces- en systeemoverzicht',
-          'Scoretabel per probleem',
-          'Kansen met kosten en baten',
-          'Quick-win-voorstel',
-          'Roadmap',
-        ],
+        text: 'Je krijgt de kansen op volgorde van opbrengst, een quick win om mee te beginnen en een roadmap, gepresenteerd in een sessie van ongeveer een uur.',
       },
     ],
+    // Labels van de oordelen; Business cases gebruikt ze in de badges.
     verdict: {
-      stepsLabel: 'Soorten werk',
       labels: {
         rules: 'Automatiseren · zonder AI',
         ai: 'Automatiseren · met AI',
         wait: 'Eerst standaardiseren',
         no: 'Niet automatiseren',
       },
-      items: {
-        overtypen: {
-          title: 'Gegevens overtypen tussen systemen',
-          shortTitle: 'Overtypen',
-          reason:
-            'Vaste stappen en vaste regels. Een eenvoudige koppeling doet dit foutloos; AI zou hier alleen kosten en onzekerheid toevoegen.',
-        },
-        rommelig: {
-          title: 'Een proces dat iedereen anders doet',
-          shortTitle: 'Rommelig proces',
-          reason:
-            'Eerst samen één werkwijze afspreken. Wie chaos automatiseert, krijgt alleen snellere chaos.',
-        },
-        documenten: {
-          title: 'Wisselende documenten en e-mails lezen',
-          shortTitle: 'Documenten lezen',
-          reason:
-            'Hier helpt AI echt: informatie uit tekst halen die steeds anders is opgebouwd. Altijd met een moment waarop een mens meekijkt.',
-        },
-        persoonlijk: {
-          title: 'Persoonlijk contact en afwegingen',
-          shortTitle: 'Persoonlijk contact',
-          reason:
-            'Klanten willen een mens spreken, en afwegingen horen bij jou. Wij maken de informatie overzichtelijk; de beslissing blijft van jou.',
-        },
-      },
     },
   },
 
   // 04 · Aanbod (licht)
   aanbod: {
-    kicker: 'Aanbod',
+    name: 'Aanbod',
     title: 'Van diagnose tot draaiende oplossing',
     lead: 'We beginnen met een audit tegen een vaste prijs. De beste kans daaruit bouwen we, en daarna houden we hem draaiend.',
     services: [
@@ -266,7 +189,7 @@ export const nl = {
 
   // 05 · Business cases; volgorde en publicatie in src/data/cases.ts
   cases: {
-    kicker: 'Business cases',
+    name: 'Business cases',
     title: 'Waar we bedrijven mee helpen',
     lead: 'De vragen waar we het vaakst mee aan de slag gaan. Of en hoe het bij jou past, blijkt uit de audit.',
     problemLabel: 'Het probleem',
@@ -305,38 +228,25 @@ export const nl = {
     cta: 'Herken je dit? Plan een kennismaking',
   },
 
-  // 06 · Team; volgorde in src/data/team.ts
-  team: {
-    kicker: 'Team',
-    title: 'Eén team, van analyse tot code',
-    lead: 'Bedrijfskunde, klantcontact en techniek in één team. Wie je oplossing bouwt, blijft ook je vaste aanspreekpunt.',
-    people: {
-      stan: {
-        name: 'Stan Lageman',
-        role: 'Bedrijfsanalyse & strategie',
-        text: 'Brengt de organisatie in kaart voordat er iets gebouwd wordt: processen, rollen en waar de waarde zit.',
-      },
-      sten: {
-        name: 'Sten Poetskoke',
-        role: 'Klantrelaties & marketing',
-        text: 'Je eerste aanspreekpunt, van kennismaking tot een samenwerking die goed blijft lopen.',
-      },
-      sander: {
-        name: 'Sander Nales',
-        role: 'Techniek & implementatie',
-        text: 'Werktuigbouwkundige en software-engineer (TU Delft). Leidt de technische analyse en bouwt de oplossingen.',
-      },
-    },
+  // 06 · Over mij: persoonlijke sectie, bewust in de ik-vorm (ADR-017)
+  overMij: {
+    name: 'Over mij',
+    title: 'Eén aanspreekpunt, van kaart tot code',
+    personName: 'Sander Nales',
+    role: 'Oprichter · procesautomatisering & AI',
+    p1: 'Ik ben opgeleid als werktuigbouwkundige en software-engineer. Daardoor kijk ik eerst naar het proces op de werkvloer en pas daarna naar de software.',
+    p2: 'Je hebt één aanspreekpunt: ik doe de audit, bouw de oplossing en onderhoud hem. Wat ik bouw, test en documenteer ik, zodat het blijft werken als ik de deur uit ben.',
     facts: [
-      { label: 'Aanpak', value: 'Eerst analyse, dan bouwen' },
-      { label: 'Prijzen', value: 'Vaste prijs, vaste scope' },
-      { label: 'Contact', value: 'info@forgelineoptimizations.nl' },
+      { label: 'Achtergrond', value: 'Werktuigbouwkunde' },
+      { label: 'Studie', value: 'CSE · TU Delft' },
+      { label: 'Werkwijze', value: 'Vaste prijs, vaste scope' },
     ],
+    photoAlt: 'Sander Nales, oprichter van Forgeline Optimizations',
   },
 
   // 07 · Contact (formulierdeel licht)
   contact: {
-    kicker: 'Contact',
+    name: 'Contact',
     title: 'Welk proces kost jou te veel tijd?',
     lead: 'Vertel het in een paar zinnen.',
     fields: {

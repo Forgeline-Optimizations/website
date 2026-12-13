@@ -93,9 +93,9 @@ test('menu without JS', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await page.locator('[data-nav-menu] summary').click();
-  await page.locator('[data-nav-menu]').getByRole('link', { name: 'Team' }).click();
-  await expect(page).toHaveURL(/#team$/);
-  await expect(page.locator('#team')).toBeInViewport();
+  await page.locator('[data-nav-menu]').getByRole('link', { name: 'Over mij' }).click();
+  await expect(page).toHaveURL(/#over-mij$/);
+  await expect(page.locator('#over-mij')).toBeInViewport();
   await context.close();
 });
 
@@ -104,6 +104,7 @@ test('we-form', async ({ page }) => {
   const text = await page.locator('#main').evaluate((el) => {
     const copy = el.cloneNode(true) as HTMLElement;
     copy.querySelector('[data-field="privacy"]')!.remove(); // daar spreekt de bezoeker
+    copy.querySelector('#over-mij')!.remove(); // persoonlijke sectie, bewust in de ik-vorm (ADR-017)
     copy.querySelectorAll('script, style').forEach((s) => s.remove());
     return copy.textContent!;
   });
@@ -112,9 +113,14 @@ test('we-form', async ({ page }) => {
 
 test('no ownership language', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('body').innerText()).not.toMatch(
-    /oprichter|eigenaar|vennoot|\bCEO\b|\bCCO\b|\bCTO\b/i,
-  );
+  // Over mij is de uitzondering (ADR-017): daar staat "Oprichter".
+  const text = await page.locator('body').evaluate((el) => {
+    const copy = el.cloneNode(true) as HTMLElement;
+    copy.querySelector('#over-mij')!.remove();
+    copy.querySelectorAll('script, style').forEach((s) => s.remove());
+    return copy.textContent!;
+  });
+  expect(text).not.toMatch(/oprichter|eigenaar|vennoot|\bCEO\b|\bCCO\b|\bCTO\b/i);
 });
 
 test('legal unchanged', async ({ page }) => {
@@ -122,11 +128,6 @@ test('legal unchanged', async ({ page }) => {
   for (const text of [site.kvk, site.vat, site.address.street, site.address.postalCode]) {
     await expect(page.locator('footer')).toContainText(text);
   }
-});
-
-test('team of three', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#team h3')).toHaveText(Object.values(nl.team.people).map((p) => p.name));
 });
 
 test('cases respect data', async ({ page }) => {

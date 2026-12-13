@@ -19,7 +19,7 @@ const { part, locale = 'nl' } = Astro.props;
   <svg class="fl-forge" aria-hidden="true" focusable="false" data-forge-svg>
     <path class="fl-forge__track" data-forge-track />
     <path class="fl-forge__lit" data-forge-lit />
-    <rect class="fl-forge__head" data-forge-head width="12" height="12" />
+    <rect class="fl-forge__head" data-forge-head width="12" height="12" rx="6" ry="6" />
   </svg>
 ) : part === 'start' ? (
   <div class="fl-forge-start">

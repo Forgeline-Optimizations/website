@@ -24,10 +24,9 @@ const litLength = (page: Page) =>
 
 async function expectEndState(page: Page) {
   await expect(page.locator('html')).not.toHaveClass(/forge-js/);
-  const nodes = page.locator('#werkwijze [data-step="advies"] .fl-node');
-  await expect(nodes).toHaveCount(5);
-  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'automated');
-  await expect(page.locator('[data-step="verkennen"] .wk-intake__box[data-filled]')).toHaveCount(4);
+  const tiles = page.locator('#werkwijze .wk-tile');
+  await expect(tiles).toHaveCount(3);
+  for (const tile of await tiles.all()) await expect(tile).toHaveCSS('opacity', '1');
   await expect(page.locator('[data-forge-svg]')).toBeHidden();
   const rail = await page
     .locator('#werkwijze .chapter__rail')
@@ -86,7 +85,7 @@ test('anchors still land', async ({ page }, testInfo) => {
   await motionReady(page);
   for (const [name, id] of [
     ['Aanpak', 'werkwijze'],
-    ['Team', 'team'],
+    ['Over mij', 'over-mij'],
   ]) {
     await page.locator('nav.fl-nav').getByRole('link', { name, exact: true }).click();
     const top = () => page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top));
@@ -132,17 +131,17 @@ test('advies switches on', async ({ page }, testInfo) => {
   for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'standard');
 });
 
-test('rail ticks sit next to their step label', async ({ page }, testInfo) => {
+test('rail ticks sit next to their tile label', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'ticks alleen op desktop');
   await motionReady(page);
   const offsets = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('[data-forge-tick]')].map((tick) => {
-      const label = document.querySelector(`[data-step="${tick.dataset.forgeTick}"] .fl-step__label`)!;
+      const label = document.querySelector(`[data-step="${tick.dataset.forgeTick}"] .wk-tile__label`)!;
       const mid = (r: DOMRect) => r.top + r.height / 2;
       return Math.abs(mid(tick.getBoundingClientRect()) - mid(label.getBoundingClientRect()));
     }),
   );
-  expect(offsets).toHaveLength(5);
+  expect(offsets).toHaveLength(3);
   for (const offset of offsets) expect(offset).toBeLessThanOrEqual(2);
 });
 
