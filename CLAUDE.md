@@ -2,7 +2,7 @@
 
 > Waarom dit bestaat en wat nooit mag: [`.claude/SOUL.md`](.claude/SOUL.md).
 
-Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal langs **de forge line**, één doorlopende lijn van chaos naar automatisering, in zeven hoofdstukken. Statische Astro-site op GitHub Pages, domein bij TransIP. Huidige fase: **Fase 8 — Herpositionering** (zie `.claude/docs/`).
+Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal langs **de forge line**, één doorlopende lijn van chaos naar automatisering, in zeven hoofdstukken. Statische Astro-site op GitHub Pages, domein bij TransIP. Huidige fase: **Fase 9 — Canvas-ronde** (zie `.claude/docs/`).
 
 ## Start van elke sessie
 
@@ -16,6 +16,7 @@ Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal lan
 
 | Wat | Waar | Rol |
 |---|---|---|
+| Canvas fase 9 | `design/canvas-fase-9/` (beelden in `referentie/`) | Visuele bron sinds fase 9: hoofdstuknamen, Aanpak, Over mij, rondere vormen. Gaat vóór het storyboard waar ze verschillen. |
 | Storyboard (vastgelegd) | `design/storyboard/` · live: https://claude.ai/artifact/KrJVBy6i4DRLV83pWunzfN (versie `1791838245-b376`) | Layout, inhoud en beweging per hoofdstuk. **Desktop-artboards zijn leidend**; mobiel volgt de desktoptekst. |
 | Design system | `design/design-system/` · live: https://claude.ai/artifact/8PAneU9PBmjifEr2sNGg92 (versie `1791835914-59ed`) | Tokens (`tokens.json`), componentstijlen (`components/bundle.css`), regels (`README.md`). |
 | Teksten | `docs/content-nl.md` → geïmplementeerd in `src/i18n/nl.ts` | Na fase 2 is `nl.ts` leidend; `content-nl.md` wordt dan niet meer bijgewerkt. |
@@ -42,13 +43,13 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 
 ## Architectuur
 
-- **Eén pagina, zeven secties** in `src/sections/`, samengesteld in `src/pages/index.astro`. Volgorde en anker-id's: `#chaos` (hero), `#missie`, `#werkwijze` (menu: Aanpak), `#aanbod`, `#cases`, `#team`, `#contact`. `#werkwijze` volgt sinds fase 8 ([ADR-016](.claude/decisions/ADR-016-herpositionering-team.md)) de Automation Audit in vijf stappen (Verkennen → In kaart → Scoren → Oordeel → Advies).
+- **Eén pagina, zeven secties** in `src/sections/`, samengesteld in `src/pages/index.astro`. Volgorde en anker-id's: `#chaos` (hero), `#missie`, `#werkwijze` (menu: Aanpak), `#aanbod`, `#cases`, `#over-mij`, `#contact`. Kolom 2 van elk hoofdstuk toont de hoofdstuknaam (geen nummer, geen kicker). `#werkwijze` volgt sinds fase 9 ([ADR-017](.claude/decisions/ADR-017-canvas-ronde.md)) de Automation Audit in drie kaarten (Analyse → Beoordeling → Advies).
 - **Losse pagina's:** `/request-received`, `/privacy`, `/voorwaarden`, `404`.
-- **Tekst staat nooit in componenten.** Secties lezen uit `src/i18n/nl.ts` via `t()`; bedrijfsgegevens uit `src/data/site.ts`; volgorde en publicatie van verdicts, cases en team uit `src/data/`.
+- **Tekst staat nooit in componenten.** Secties lezen uit `src/i18n/nl.ts` via `t()`; bedrijfsgegevens uit `src/data/site.ts`; volgorde en publicatie van verdicts en cases uit `src/data/`.
 - **Tokens:** `scripts/sync-tokens.mjs` genereert `src/styles/tokens.css` uit `design/design-system/tokens.json` (draait vóór `dev` en `build`). Nooit `tokens.css` met de hand bewerken.
 - **Thema per sectie:** donker is de standaard; `#aanbod` en het formulierdeel van `#contact` krijgen `data-theme="light"`. Kleuren schakelen puur via CSS-variabelen.
 - **De forge line** is één SVG-laag (`src/components/site/ForgeLine.astro`) die per sectie een segment tekent; `src/scripts/motion/` stuurt hem aan met ScrollTrigger. Zonder JS staat de lijn volledig getekend.
-- **Progressive enhancement:** HTML werkt zonder JS (formulier post direct naar Web3Forms, verdict toont de eerste stap open en de rest als lijst). JS voegt toe, verwijdert nooit inhoud.
+- **Progressive enhancement:** HTML werkt zonder JS (formulier post direct naar Web3Forms, de oordelen in Aanpak zijn een statische lijst). JS voegt toe, verwijdert nooit inhoud.
 - **Motion-gates:** alle animatie zit in `gsap.matchMedia()` met `(prefers-reduced-motion: no-preference)`; onder 900px een vereenvoudigde set.
 - **`/visitekaart`** (los plan: `.claude/docs/visitekaart-implementation-plan.md`) is een verborgen digitale visitekaart, gedeeld via NFC-tik of QR. Eigen minimale `CardLayout.astro` (geen nav, geen forge line, geen GSAP), `noindex, nofollow`, nergens vanaf de site gelinkt. Zie `src/pages/_CLAUDE.md` en `docs/visitekaart/README.md`.
 
@@ -62,15 +63,16 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 | 4 | `.claude/docs/fase-4-beweging.md` | Forge line + scroll-animaties per hoofdstuk | ✓ |
 | 5 | `.claude/docs/fase-5-kwaliteit.md` | Mobiel, toegankelijkheid, prestaties, Lighthouse-gate | 🔨 Deels open |
 | 6 | `.claude/docs/fase-6-lancering.md` | SEO, OG, Plausible, DNS, livegang | ⏳ |
-| 8 | `.claude/docs/fase-8-herpositionering.md` | Team, wij-vorm, kernzin, snelmenu; Missie, Business cases en Team; Werkwijze volgt de audit | 🔨 Huidig (gebouwd, wacht op merge) |
+| 8 | `.claude/docs/fase-8-herpositionering.md` | Team, wij-vorm, kernzin, snelmenu; Missie, Business cases en Team; Werkwijze volgt de audit | ✓ |
+| 9 | `.claude/docs/fase-9-canvas-ronde.md` | Hoofdstuknamen, Aanpak in drie kaarten, Over mij terug, rondere vormen | 🔨 Huidig (gebouwd, wacht op merge) |
 | 7 | `.claude/docs/fase-7-verhaal-inkorten.md` | Verhaal inkorten: vier hoofdstukken (Inzicht/Standaard/Automatisch/Oordeel) samen tot één hoofdstuk Werkwijze; acht naar vijf hoofdstukken | ✓ |
 
 Overzicht en volgorde: `.claude/docs/README.md`.
 
-## Huidige fase: Fase 8 — Herpositionering
-**Doel:** de site volgt het businessplan van 9 december 2026 (ADR-016). Plan: `.claude/docs/fase-8-herpositionering.md`.
-- [x] Stap 1–12: teksten, navigatie, secties, beweging, tests, documentatie
-- [ ] Sander: branch nalopen en mergen; B2, B3, B5 en B6 beslissen (`docs/README.md`)
+## Huidige fase: Fase 9 — Canvas-ronde
+**Doel:** de site volgt het canvas van 11–13 december 2026 (ADR-017). Plan: `.claude/docs/fase-9-canvas-ronde.md`.
+- [x] Stap 0–6: snapshot, ADR-017, tokens, rondere vormen, hoofdstuknamen, Aanpak in drie kaarten, Over mij terug, documentatie, tests
+- [ ] Sander: branch `fase-9-canvas-ronde` nalopen en mergen; fase 8 B3, B5 en B6 staan nog open (`docs/README.md`)
 
 ### Nog open uit fase 5
 Plan: `.claude/docs/fase-5-kwaliteit.md`.
@@ -81,6 +83,7 @@ Plan: `.claude/docs/fase-5-kwaliteit.md`.
 - [ ] Stap 5 (optioneel): Lenis
 
 ## Mijlpalen
+- Fase 9 — Canvas-ronde: hoofdstuknamen i.p.v. nummers, Aanpak in drie kaarten, Over mij terug (Team weg), knoppen 5px, hero-tegels 16px, ronde markeringen (2026-12-13, branch `fase-9-canvas-ronde`).
 - Fase 8 — Herpositionering: kernzin, wij-vorm, zeven secties (Missie, Business cases en Team nieuw), Werkwijze als audit in vijf stappen, snelmenu (2026-12-11, branch `fase-8-herpositionering`).
 - Fase 7 — Verhaal inkorten: acht hoofdstukken naar vijf; Inzicht/Standaard/Automatisch/Oordeel vervangen door één hoofdstuk Werkwijze met vier stappen en een verdict over soorten werk (met/zonder AI) (2026-10-19). ✓
 - Fase 0 — Ontwerp vastgelegd: design system, storyboard, geheugen-workspace. ✓
@@ -96,10 +99,10 @@ Plan: `.claude/docs/fase-5-kwaliteit.md`.
 | `src/styles/` | Tokens, Tailwind-koppeling, componentstijlen | 1–2 | ✓ |
 | `src/layouts/` | `BaseLayout.astro` (head, meta, fonts, nav, footer), `LegalLayout.astro` | 1–3 | ✓ |
 | `src/components/` | UI-bouwstenen (`ui/`) en site-chrome (`site/`) | 1–4 | ✓ |
-| `src/sections/` | De zeven hoofdstukken (Chaos, Missie, Werkwijze, Aanbod, Cases, Team, Contact) | 2–3, 7–8 | ✓ |
+| `src/sections/` | De zeven hoofdstukken (Chaos, Missie, Werkwijze, Aanbod, Cases, OverMij, Contact) | 2–3, 7–9 | ✓ |
 | `src/i18n/` | Alle teksten, `t()`-helper | 1–2 | ✓ (`nl.ts` is nu de bron) |
-| `src/data/` | Bedrijfsgegevens, verdicts, business cases, team | 1–2, 8 | ✓ |
-| `src/scripts/` | Verdict-interactie, formulier, motion | 2–4 | ✓ |
+| `src/data/` | Bedrijfsgegevens, verdicts, business cases | 1–2, 8 | ✓ |
+| `src/scripts/` | Formulier, navigatievoortgang, motion (`verdict.ts` vervallen in fase 9; `over-mij.ts` terug) | 2–4, 9 | ✓ |
 | `src/pages/` | Routes | 1–3 | ✓ |
 | `tests/` | Playwright, Vitest | 1–5 | 🔨 (tests fase 1–4; Lighthouse in fase 5) |
 
@@ -107,7 +110,7 @@ Elke map onder `src/` heeft een eigen `CLAUDE.md`, behalve `src/pages/`: daar he
 
 ## Conventies
 
-**Bestanden:** componenten `PascalCase.astro`; scripts `kebab-case.ts`; secties heten naar hun anker (`Team.astro` ↔ `#team`).
+**Bestanden:** componenten `PascalCase.astro`; scripts `kebab-case.ts`; secties heten naar hun anker (`OverMij.astro` ↔ `#over-mij`).
 **Klassen:** componentklassen houden het `fl-`-prefix en de BEM-namen uit het design system (`fl-node__name`). Tailwind-utilities voor layout en spacing; kleuren alleen via token-utilities (`bg-surface`, `text-ink-muted`), nooit hex of Tailwind-standaardkleuren.
 **Tekst:** alleen in `src/i18n/nl.ts`; de juridische teksten (van Sander) als Markdown in `src/i18n/legal/*.nl.md`. Typografische tekens: `–` (bereik), `·` (scheiding), `±`, `→`, `×`.
 **Toegankelijkheid:** echte `<button>`/`<a>`; `aria-hidden="true"` op decoratieve SVG; één `<h1>` per pagina; koppen in volgorde.
@@ -132,6 +135,7 @@ Elke map onder `src/` heeft een eigen `CLAUDE.md`, behalve `src/pages/`: daar he
 - **ADR-014 Mobiel hoofdstukraster:** lijn op x = 16, inhoud op x = 40 (zoals het storyboard); nummer boven de kop.
 - **ADR-015 Verhaal inkorten:** vijf hoofdstukken i.p.v. acht; Inzicht/Standaard/Automatisch/Oordeel samen in één abstract hoofdstuk Werkwijze (vier stappen, verdict over soorten werk met/zonder AI), geen pinning meer in dat hoofdstuk.
 - **ADR-016 Herpositionering:** kernzin als h1 + subtitel (één bron: `kernzin` in `nl.ts`), wij-vorm, zeven secties, Werkwijze volgt de audit in vijf stappen, snelmenu onder 1100px; juridisch blijft het de eenmanszaak van Sander, geen eigendomstaal of titels op de site.
+- **ADR-017 Canvas-ronde:** hoofdstuknaam in kolom 2 i.p.v. nummer en kicker; Aanpak in drie kaarten (Analyse, Beoordeling, Advies) met een statische oordelenlijst; Over mij terug in de ik-vorm (enige uitzondering op wij-vorm en eigendomstaal); knoppen 5px, hero-tegels 16px, markeringen rond, kaarten blijven 4px.
 
 ## Wat NIET te doen
 - Geen teksten, kleuren of maten hard-coded in componenten.

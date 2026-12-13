@@ -23,7 +23,7 @@ Alle teksten staan in `src/i18n/nl.ts`. Pas de tekst tussen de aanhalingstekens 
 | 3 | ~~GitHub-gebruikersnaam~~ Opgelost: de repo staat in de organisatie `Forgeline-Optimizations`, dus `www` CNAME → `forgeline-optimizations.github.io.` | fase 1, stap 12 | — |
 | 4 | ~~Privacyverklaring~~ Opgelost (2026-10-13): `src/i18n/legal/privacy.nl.md` | fase 3 | — |
 | 5 | ~~Algemene voorwaarden~~ Opgelost (2026-10-13): eigen voorwaarden (geen NLdigital), `src/i18n/legal/voorwaarden.nl.md`, versie 1.0 | fase 3 | — |
-| 6 | **Teamfoto's** (B2): nu monogrammen. Zet `src/assets/images/team-stan.jpg`, `team-sten.jpg` en `team-sander.jpg` neer en `usePhotos` in `src/data/team.ts` op `true`. | later | Monogram-tegels |
+| 6 | ~~Teamfoto's~~ Vervallen (2026-12-13, fase 9): Team is vervangen door Over mij ([ADR-017](../.claude/decisions/ADR-017-canvas-ronde.md)) | — | — |
 | 7 | ~~Doelgroepgrootte~~ Opgelost (2026-12-11): "kleine mkb-bedrijven", geen aantal medewerkers | — | — |
 | 8 | ~~Voorbeeldgetallen in 04 en 05~~ Vervallen (2026-10-19, fase 7): die hoofdstukken bestaan niet meer, Werkwijze is abstract en heeft geen verzonnen getallen ([ADR-015](../.claude/decisions/ADR-015-verhaal-inkorten.md)). | — | — |
 | 9 | **Engelse versie** | later | i18n is ingericht, `en.ts` bestaat nog niet |
@@ -32,3 +32,5 @@ Alle teksten staan in `src/i18n/nl.ts`. Pas de tekst tussen de aanhalingstekens 
 | 12 | **Toestemming referentie lunchregistratie-app** (B3): vragen aan de opdrachtgever; met akkoord `showReference` in `src/data/cases.ts` op `true` | terugplaatsen referentie | Verborgen (11 dec 2026) |
 | 13 | **Definitieve missie- en visietekst** (B6) | later | Werkteksten uit het businessplan |
 | 14 | **Auditprijs verrekenen bij implementatie** (B5) | later | Niet op de site |
+| 15 | **Analyse-beeld in Aanpak is een placeholder**; vervangen door een eigen foto als die er is (`src/assets/images/aanpak-analyse.svg`) | later | Abstracte illustratie uit het canvas |
+| 16 | **Over mij gebruikt een tijdelijk portret** (`src/assets/images/sander-portrait-tijdelijk.jpg`) | later | Tijdelijk portret |
