@@ -6,6 +6,9 @@ Snapshots van de ontwerpartifacts op het moment dat het ontwerp is vastgelegd (2
 |---|---|---|
 | `storyboard/` | https://claude.ai/artifact/KrJVBy6i4DRLV83pWunzfN | `1791838245-b376` |
 | `design-system/` | https://claude.ai/artifact/8PAneU9PBmjifEr2sNGg92 | `1791835914-59ed` |
+| `canvas-fase-9/` | https://claude.ai/artifact/6zDgSpEHMFzkRL6cqH8e1x | `1797165082-d070` |
+
+`canvas-fase-9/`: momentopname van het canvas waaruit fase 9 is gebouwd (13 dec 2026); bron van waarheid voor fase 9. Zie `canvas-fase-9/README.md`. De vormregel in `design-system/README.md` ("nooit groter dan 4px") is sinds [ADR-017](../.claude/decisions/ADR-017-canvas-ronde.md) vervangen door de radius-tokens in `design-system/tokens.json`.
 
 ## storyboard/
 - `canvas.json` — indeling van het canvas, titels per artboard en de oranje notities (scroll-beweging).

@@ -1,0 +1,2 @@
+/* Toegevoegd aan de site-CSS in het canvas (ronde markeringen, 13 dec 2026) */
+.fl-service__list li:before,.fl-nav__chapters a:before,.fl-nav__menu-list a:before,.fl-tag:before,.fl-tick{border-radius:50%}
