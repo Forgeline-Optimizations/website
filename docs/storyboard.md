@@ -3,6 +3,7 @@
 Vastgelegd op storyboard-versie `1791838245-b376` (live: https://claude.ai/artifact/KrJVBy6i4DRLV83pWunzfN, snapshot: `design/storyboard/`). Dit document is de uitgeschreven versie van het board: layout, inhoud per hoofdstuk en de scroll-beweging (de oranje notities op het board). Teksten staan in `docs/content-nl.md`.
 
 **Sinds fase 9 ([ADR-017](../.claude/decisions/ADR-017-canvas-ronde.md)): hoofdstuknamen, Aanpak in drie kaarten, Over mij terug; visuele bron: `design/canvas-fase-9/`.**
+**Sinds fase 10 ([ADR-018](../.claude/decisions/ADR-018-hero-brein-en-overgangen.md)): breinbeeld in de hero, raster komt op in Missie, zachte overgangen licht ↔ donker; visuele bron: `design/canvas-fase-10/`.**
 
 **Sinds fase 8 ([ADR-016](../.claude/decisions/ADR-016-herpositionering-team.md)): zeven secties; Werkwijze volgt de audit in vijf stappen; Missie, Business cases en Team zijn nieuw.**
 
@@ -58,8 +59,8 @@ Logo horizontaal wit (licht thema: zwart), vijf hoofdstuklabels (Missie · Aanpa
 
 ### 01 · Chaos (hero) — `Main.dc.html`
 - **Links** (x 120, y 176, b 680): kicker, `display`-kop (72/76, 2–4 regels), lead (max 560), primaire knop + tekstlink (linkt naar `#werkwijze`).
-- **Fase 8:** h1 = kernzin-titel, daaronder de subtitel; onder de twee kolommen, over de volle breedte, de strook "Wat we doen" met vier onderdelen. Alles past boven de vouw op 1440 × 900 en 1280 × 800. Het chaos-veld staat op schaal 0,8 (0,7 onder 1300px).
-- **Rechts** (x 800, y 150, 600 × 580): zeven `ProcessNode`s in `chaos`-staat, elk met eigen rotatie (−6° … +5°), verbonden door tien gestippelde curves (`sb-wire--chaos`). Exacte posities en paden: kopieer de getallen uit het artboard naar `src/data/hero-chaos.ts`. Labels zijn abstract (fase 7): geen concreet proces, zie `t().hero.nodes`.
+- **Fase 8:** h1 = kernzin-titel, daaronder de subtitel; onder de twee kolommen, over de volle breedte, de strook "Wat we doen" met vier onderdelen. Alles past boven de vouw op 1440 × 900 en 1280 × 800.
+- **Rechts:** het breinbeeld als achtergrondlaag (ADR-018), wegvloeiend naar links en onder; geen raster in de hero.
 - **Onderaan** (x 720, y 806): het beginpunt van de forge line: vierkant van 12px met `glow-forge`, label "Scroll · volg de lijn".
 - **Geen rail links** in de hero; de lijn begint pas onderaan het midden.
 
@@ -90,10 +91,23 @@ Links het portret (4:5, grijswaarden, oranje streep eronder), rechts naam, rol, 
 - De forge line loopt links langs het hele hoofdstuk en buigt onderaan (y 740) met een rechte hoek naar rechts, richting de verzendknop.
 - Donkere footer eronder over de volle breedte.
 
+## Overgangen (fase 10)
+
+Tussen donker en licht geen harde rand maar een verloop van 2 × `--chapter-pad`, half in elke sectie; statische CSS, dus ook zonder JS en op mobiel. De hero heeft geen raster; in Missie komt het op.
+
+| Sectie | Thema | Props op `Chapter` |
+|---|---|---|
+| Missie | donker | `gridFadeIn` |
+| Werkwijze (Aanpak) | donker | `edgeBottom="to-light"` |
+| Aanbod | licht | `edgeTop="from-dark" edgeBottom="to-dark"` |
+| Business cases | donker | `edgeTop="from-light"` |
+| Over mij | donker | `edgeBottom="to-light"` |
+| Contact | licht | `edgeTop="from-dark" edgeBottom="to-footer"` (hele overgang, de footer is te laag) |
+
 ## Mobiel (< 900px) — `Mobiel*.dc.html`
 - Navigatie 60px: het icoon (32px), de menuknop en "Kennismaken"; voortgang als 2px oranje balk onder de navigatie (breedte = scrollvoortgang).
 - De forge line is een dunne verticale lijn op x = 16 langs alle hoofdstukken; inhoud begint op x = 40.
-- Hero: `display` 44/48, drie chaos-nodes onder de tekst (`hero.nodesMobile`, los van de zeven desktoplabels).
+- Hero: `display` 44/48, breinbeeld als stille achtergrond rechtsboven (40%).
 - Werkwijze: vijf stappen onder elkaar (tekst boven, visual eronder); stap "Oordeel" toont alle vier chips (`shortTitle`) in een horizontaal scrollbare rij, geen verborgen chip meer (fase 7: geen `verdictsMobile`-filter).
 - Aanbod: kaarten onder elkaar, zonder opsommingen; korte prijsregel.
 - Hoofdstukken zonder mobiel artboard (Missie, Business cases, Contact; voor Werkwijze en Over mij zie `design/canvas-fase-9/referentie/`): één kolom; rijen van nodes worden verticale stapels; formulier één kolom.
@@ -104,14 +118,13 @@ Regels: één bewegend idee per scherm; alles in `gsap.matchMedia()`; met reduce
 
 | # | Trigger | Wat beweegt |
 |---|---|---|
-| 01 | bij laden | Nodes "zweven" licht (±2–3px, langzaam, willekeurige fase); gestippelde lijnen lopen in elkaar (`stroke-dashoffset` langzaam). Beginpunt van de lijn pulseert niet, maar gloeit. |
+| 01 | — | Het breinbeeld staat stil (fase 10). Beginpunt van de lijn pulseert niet, maar gloeit. |
 | 01→02 | eerste scroll | De forge line tekent zich vanaf het beginpunt naar beneden en buigt naar de rail-positie links (in hoofdstuk 02, Missie). |
 | 01 | bij laden | De strook "Wat we doen" fadet eenmalig in, gestaffeld. |
 | 02, 05 | in beeld | Blokken en kaarten faden eenmalig in (`fade-items.ts`). Geen scrub. |
 | 06 | in beeld | Foto en tekst faden eenmalig in; de oranje streep onder de foto groeit aan. |
 | 03 · kaarten | `top 80%`, eenmalig | Elke kaart fadet in (16px omhoog). Geen pin. |
 | 03 → rail | per kaart | Een `fl-tick` ter hoogte van het kaartlabel licht op. |
-| 03→04 | overgang | "Het licht gaat aan": verloop naar licht over de onderrand van #werkwijze. |
 | 04 | in beeld | De kaarten komen binnen (fade + 16px omhoog). |
 | 07 | in beeld | De lijn loopt naar de verzendknop, die één keer kort opgloeit. |
 | nav | doorlopend | Voortgangspunten volgen de actieve sectie (IntersectionObserver, ook zonder GSAP). Mobiel: breedte van de 2px-balk = scrollvoortgang. |

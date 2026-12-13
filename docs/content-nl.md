@@ -29,10 +29,8 @@ Toon: ik-vorm naar je, nuchter, concreet. Geen hype-woorden, geen uitroeptekens,
 | `hero.lead` | Voor productie-, handels- en dienstverlenende bedrijven met 10 tot 100 mensen. Eerst je processen in kaart, dan pas de software. |
 | `hero.ctaPrimary` | Plan een kennismaking → (naar `#contact`) |
 | `hero.ctaSecondary` | Hoe ik werk (naar `#inzicht`) |
-| `hero.nodes` | Order uit e-mail · Offerte in Word · Planning in Excel · Overtypen in ERP · Voorraad nabellen · Factuur handmatig · Welke versie klopt? |
-| `hero.nodeIndex` | Stap ? |
 
-Mobiel: kicker kort ("Procesautomatisering & AI", sleutel `hero.kickerShort`); het chaos-veld toont alleen drie nodes: Order uit e-mail · Overtypen in ERP · Planning in Excel. **De kop en lead zijn dezelfde als desktop** (het mobiele artboard heeft nog de oude kop en "10 tot 50").
+Mobiel: kicker kort ("Procesautomatisering & AI", sleutel `hero.kickerShort`). **De kop en lead zijn dezelfde als desktop** (het mobiele artboard heeft nog de oude kop en "10 tot 50").
 
 ## 02 · Inzicht — `#inzicht`
 
