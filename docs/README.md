@@ -32,5 +32,5 @@ Alle teksten staan in `src/i18n/nl.ts`. Pas de tekst tussen de aanhalingstekens 
 | 12 | **Toestemming referentie lunchregistratie-app** (B3): vragen aan de opdrachtgever; met akkoord `showReference` in `src/data/cases.ts` op `true` | terugplaatsen referentie | Verborgen (11 dec 2026) |
 | 13 | **Definitieve missie- en visietekst** (B6) | later | Werkteksten uit het businessplan |
 | 14 | **Auditprijs verrekenen bij implementatie** (B5) | later | Niet op de site |
-| 15 | **Analyse-beeld in Aanpak is een placeholder**; vervangen door een eigen foto als die er is (`src/assets/images/aanpak-analyse.svg`) | later | Abstracte illustratie uit het canvas |
+| 15 | ~~**Analyse-beeld in Aanpak is een placeholder**~~ — opgelost 13 dec 2026: drie eigen illustraties (`src/assets/images/aanpak-*.png`) | — | — |
 | 16 | **Over mij gebruikt een tijdelijk portret** (`src/assets/images/sander-portrait-tijdelijk.jpg`) | later | Tijdelijk portret |

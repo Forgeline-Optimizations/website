@@ -24,9 +24,9 @@ const litLength = (page: Page) =>
 
 async function expectEndState(page: Page) {
   await expect(page.locator('html')).not.toHaveClass(/forge-js/);
-  const nodes = page.locator('#werkwijze [data-step="advies"] .fl-node');
-  await expect(nodes).toHaveCount(5);
-  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'automated');
+  const tiles = page.locator('#werkwijze .wk-tile');
+  await expect(tiles).toHaveCount(3);
+  for (const tile of await tiles.all()) await expect(tile).toHaveCSS('opacity', '1');
   await expect(page.locator('[data-forge-svg]')).toBeHidden();
   const rail = await page
     .locator('#werkwijze .chapter__rail')

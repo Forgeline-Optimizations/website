@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures';
 
-// Oude uitleg per oordeel (fase 7–8); Beoordeling toont sinds fase 9 alleen de situatie en het oordeel.
+// Oude uitleg per oordeel (fase 7–8); die staat niet meer op de site.
 const oldReasons = [
   'Vaste stappen en vaste regels',
   'snellere chaos',
@@ -54,21 +54,21 @@ test('same order on mobile', async ({ browser }, testInfo) => {
   }
 });
 
-test('advies line stops at roadmap', async ({ page }) => {
+test('each tile has an illustration', async ({ page }) => {
   await page.goto('/#werkwijze');
-  const advies = page.locator('#werkwijze [data-step="advies"]');
-  await advies.scrollIntoViewIfNeeded();
-  const [line, last] = await Promise.all([
-    advies.locator('.wk-report__line').boundingBox(),
-    advies.locator('.fl-node').last().boundingBox(),
-  ]);
-  expect(line!.y + line!.height).toBeLessThanOrEqual(last!.y + last!.height);
+  const imgs = page.locator('#werkwijze .wk-tile__media img');
+  await expect(imgs).toHaveCount(3);
+  for (const img of await imgs.all()) {
+    await expect(img).toHaveAttribute('alt', '');
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
+  }
 });
 
-test('four outcomes, no explanations', async ({ page }) => {
+test('no old reasons', async ({ page }) => {
   await page.goto('/#werkwijze');
-  const items = page.locator('#werkwijze .wk-verdicts__item');
-  await expect(items).toHaveCount(4);
   const text = await page.locator('#werkwijze').innerText();
   for (const reason of oldReasons) expect(text).not.toContain(reason);
 });

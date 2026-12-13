@@ -134,28 +134,15 @@ export const nl = {
         label: 'Advies',
         title: 'Een plan dat je kunt uitvoeren',
         text: 'Je krijgt de kansen op volgorde van opbrengst, een quick win om mee te beginnen en een roadmap, gepresenteerd in een sessie van ongeveer een uur.',
-        deliverableIndex: 'Opgeleverd',
-        deliverables: [
-          'Proces- en systeemoverzicht',
-          'Scoretabel per probleem',
-          'Kansen met kosten en baten',
-          'Quick-win-voorstel',
-          'Roadmap',
-        ],
       },
     ],
+    // Labels van de oordelen; Business cases gebruikt ze in de badges.
     verdict: {
       labels: {
         rules: 'Automatiseren · zonder AI',
         ai: 'Automatiseren · met AI',
         wait: 'Eerst standaardiseren',
         no: 'Niet automatiseren',
-      },
-      items: {
-        overtypen: { title: 'Gegevens overtypen tussen systemen' },
-        rommelig: { title: 'Een proces dat iedereen anders doet' },
-        documenten: { title: 'Wisselende documenten en e-mails lezen' },
-        persoonlijk: { title: 'Persoonlijk contact en afwegingen' },
       },
     },
   },

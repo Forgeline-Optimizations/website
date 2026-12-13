@@ -19,7 +19,7 @@
 
 ### Werkwijze.astro
 
-Drie kaarten (`wk-tiles` > `fl-card fl-card--line wk-tile[data-step]`): `analyse`, `beoordeling`, `advies` ([ADR-017](../../.claude/decisions/ADR-017-canvas-ronde.md)). Elke kaart is `.wk-tile__text` + `.wk-tile__media`; vanaf 900px naast elkaar, `beoordeling` gespiegeld (`.wk-tile--flip`). Beoordeling is een statische lijst (`.wk-verdicts`) met een `Badge` per soort werk; er is geen klikkaart meer. `Chapter.astro`'s `rail`-slot bevat drie `fl-tick`s (`data-forge-tick`), alleen zichtbaar onder `html.forge-js`; `werkwijze.ts` zet hun hoogte en `[data-lit]`. De markup staat in de eindtoestand (`automated`); `werkwijze.ts` draait Advies terug en weer op.
+Drie kaarten (`wk-tiles` > `fl-card fl-card--line wk-tile[data-step]`): `analyse`, `beoordeling`, `advies` ([ADR-017](../../.claude/decisions/ADR-017-canvas-ronde.md)). Elke kaart is `.wk-tile__text` + `.wk-tile__media`; vanaf 900px naast elkaar, `beoordeling` gespiegeld (`.wk-tile--flip`). Elke kaart toont een illustratie (`src/assets/images/aanpak-{analyse,beoordeling,advies}.png`, via `<Image>`, `alt=""`: decoratief, de tekst draagt de inhoud); de oordelenlijst en de opleveringenstapel zijn daarvoor vervallen (ADR-017, aanvulling). `Chapter.astro`'s `rail`-slot bevat drie `fl-tick`s (`data-forge-tick`), alleen zichtbaar onder `html.forge-js`; `werkwijze.ts` zet hun hoogte en `[data-lit]`.
 
 ### OverMij.astro
 
@@ -61,7 +61,7 @@ Deze structuur zit in **`src/components/site/Chapter.astro`** (props `id`, `num`
 - **Sectiespecifieke layout** staat in een scoped `<style>` in de sectie; gedeelde patronen (`.fl-columns`, badge, profiel, `.fl-next`) in `components.css`.
 - **Hero:** chaos-veld is een vaste doos van 600 × 580 met `scale()` per breekpunt (0,62 / 0,7 / 0,8); geen container-query-deling (Firefox kan geen lengte door lengte delen). Mobiel: drie nodes in een doos van 334 × 200, labels uit `hero.nodesMobile` (eigen, kortere lijst, niet een subset van `hero.nodes`).
 - **Forge line:** `ForgeLine part="start"` in de Hero (vierkant + scroll-cue, lijn naar de onderrand), `part="end"` in Contact (L-vormige haak naar de verzendknop; `Chapter end` knipt hem af met `overflow: clip` en verbergt de eigen rail).
-- **Werkwijze, Beoordeling:** statische lijst van vier soorten werk met hun oordeel, met en zonder JS gelijk (fase 9; de klikkaart en `verdict.ts` bestaan niet meer).
+- **Werkwijze:** drie kaarten met tekst en illustratie, met en zonder JS gelijk (fase 9; de klikkaart, `verdict.ts` en de oordelenlijst bestaan niet meer).
 - **Tekst met inline link** (privacy-checkbox): op één regel houden met `<!-- prettier-ignore -->`, anders komt er een spatie vóór de punt.
 
 ## Afhankelijkheden

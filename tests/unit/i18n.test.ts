@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../../src/i18n/nl';
-import { verdicts } from '../../src/data/verdicts';
 import { cases } from '../../src/data/cases';
 import { chaosNodes, chaosNodesMobile } from '../../src/data/hero-chaos';
 
@@ -22,10 +21,9 @@ describe('nl dictionary', () => {
     expect(all.filter(([, s]) => /TODO/.test(s)).map(([p]) => p)).toEqual([]);
   });
 
-  it('every verdict has text', () => {
-    for (const { id } of verdicts) {
-      expect(nl.werkwijze.verdict.items[id].title, `${id}.title`).toBeTruthy();
-    }
+  it('every verdict has a label', () => {
+    for (const v of ['rules', 'ai', 'wait', 'no'] as const)
+      expect(nl.werkwijze.verdict.labels[v], v).toBeTruthy();
   });
 
   it('every chapter has a name', () => {

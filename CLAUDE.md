@@ -49,7 +49,7 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 - **Tokens:** `scripts/sync-tokens.mjs` genereert `src/styles/tokens.css` uit `design/design-system/tokens.json` (draait vóór `dev` en `build`). Nooit `tokens.css` met de hand bewerken.
 - **Thema per sectie:** donker is de standaard; `#aanbod` en het formulierdeel van `#contact` krijgen `data-theme="light"`. Kleuren schakelen puur via CSS-variabelen.
 - **De forge line** is één SVG-laag (`src/components/site/ForgeLine.astro`) die per sectie een segment tekent; `src/scripts/motion/` stuurt hem aan met ScrollTrigger. Zonder JS staat de lijn volledig getekend.
-- **Progressive enhancement:** HTML werkt zonder JS (formulier post direct naar Web3Forms, de oordelen in Aanpak zijn een statische lijst). JS voegt toe, verwijdert nooit inhoud.
+- **Progressive enhancement:** HTML werkt zonder JS (formulier post direct naar Web3Forms, Aanpak is tekst plus illustraties). JS voegt toe, verwijdert nooit inhoud.
 - **Motion-gates:** alle animatie zit in `gsap.matchMedia()` met `(prefers-reduced-motion: no-preference)`; onder 900px een vereenvoudigde set.
 - **`/visitekaart`** (los plan: `.claude/docs/visitekaart-implementation-plan.md`) is een verborgen digitale visitekaart, gedeeld via NFC-tik of QR. Eigen minimale `CardLayout.astro` (geen nav, geen forge line, geen GSAP), `noindex, nofollow`, nergens vanaf de site gelinkt. Zie `src/pages/_CLAUDE.md` en `docs/visitekaart/README.md`.
 
@@ -135,7 +135,7 @@ Elke map onder `src/` heeft een eigen `CLAUDE.md`, behalve `src/pages/`: daar he
 - **ADR-014 Mobiel hoofdstukraster:** lijn op x = 16, inhoud op x = 40 (zoals het storyboard); nummer boven de kop.
 - **ADR-015 Verhaal inkorten:** vijf hoofdstukken i.p.v. acht; Inzicht/Standaard/Automatisch/Oordeel samen in één abstract hoofdstuk Werkwijze (vier stappen, verdict over soorten werk met/zonder AI), geen pinning meer in dat hoofdstuk.
 - **ADR-016 Herpositionering:** kernzin als h1 + subtitel (één bron: `kernzin` in `nl.ts`), wij-vorm, zeven secties, Werkwijze volgt de audit in vijf stappen, snelmenu onder 1100px; juridisch blijft het de eenmanszaak van Sander, geen eigendomstaal of titels op de site.
-- **ADR-017 Canvas-ronde:** hoofdstuknaam in kolom 2 i.p.v. nummer en kicker; Aanpak in drie kaarten (Analyse, Beoordeling, Advies) met een statische oordelenlijst; Over mij terug in de ik-vorm (enige uitzondering op wij-vorm en eigendomstaal); knoppen 5px, hero-tegels 16px, markeringen rond, kaarten blijven 4px.
+- **ADR-017 Canvas-ronde:** hoofdstuknaam in kolom 2 i.p.v. nummer en kicker; Aanpak in drie kaarten (Analyse, Beoordeling, Advies), elk met een illustratie van Sander; Over mij terug in de ik-vorm (enige uitzondering op wij-vorm en eigendomstaal); knoppen 5px, hero-tegels 16px, markeringen rond, kaarten blijven 4px.
 
 ## Wat NIET te doen
 - Geen teksten, kleuren of maten hard-coded in componenten.

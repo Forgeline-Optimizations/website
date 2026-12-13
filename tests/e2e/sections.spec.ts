@@ -1,7 +1,6 @@
 import { expect, test } from './fixtures';
 import { nl } from '../../src/i18n/nl';
 import { site } from '../../src/data/site';
-import { verdicts } from '../../src/data/verdicts';
 
 const order = ['chaos', 'missie', 'werkwijze', 'aanbod', 'cases', 'over-mij', 'contact'];
 const titles: Record<string, string> = {
@@ -35,18 +34,6 @@ test('themes', async ({ page }) => {
     await expect(page.locator(`#${id}`)).toHaveAttribute('data-theme', theme);
   }
 });
-
-for (const js of [false, true]) {
-  test(`verdict list shows four outcomes ${js ? 'with' : 'without'} JS`, async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: js });
-    const page = await context.newPage();
-    await page.goto('/#werkwijze');
-    const items = page.locator('#werkwijze .wk-verdicts__item');
-    await expect(items).toHaveCount(verdicts.length);
-    for (const item of await items.all()) await expect(item.locator('.fl-badge')).toHaveCount(1);
-    await context.close();
-  });
-}
 
 test('form posts to Web3Forms', async ({ page }) => {
   await page.goto('/');

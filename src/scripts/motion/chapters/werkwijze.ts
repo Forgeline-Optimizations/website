@@ -1,7 +1,6 @@
-// 03 · Aanpak: drie kaarten (ADR-017), geen pin. Elke kaart fadet eenmalig in; in Beoordeling komen de vier
-// oordelen gestaffeld binnen; in Advies tekent de lijn zich en gaan de opleveringen één voor één aan (gescrubd,
-// dus ook weer terug). Rail-ticks per kaart lichten op zodra hun kaart bereikt is.
-// Mobiel: alleen fades per kaart; de flow in "Advies" loopt via CSS, los van JS.
+// 03 · Aanpak: drie kaarten (ADR-017), geen pin. Elke kaart fadet eenmalig in.
+// Rail-ticks per kaart lichten op zodra hun kaart bereikt is.
+// Mobiel: alleen fades per kaart.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { MotionContext } from '../context';
@@ -66,32 +65,7 @@ export function setup(c: MotionContext): void | (() => void) {
       },
     });
     tl.from(tile, { autoAlpha: 0, y: 16 });
-    if (id === 'beoordeling') {
-      tl.from(all(tile, '.wk-verdicts__item'), { autoAlpha: 0, y: 8, stagger: 0.08 }, '-=0.3');
-    }
   });
-
-  // Advies — de lijn tekent zich omlaag; de opleveringen gaan één voor één aan (ook weer terug).
-  const advies = tileOf('advies');
-  if (advies) {
-    const nodes = all(advies, '.fl-node');
-    const light = (p: number) =>
-      nodes.forEach((n, i) => (n.dataset.state = p >= (i + 0.5) / nodes.length ? 'automated' : 'standard'));
-    light(0);
-    gsap
-      .timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: advies,
-          start: 'top 80%',
-          end: 'center 50%',
-          scrub: 0.6,
-          onUpdate: (self) => light(self.progress),
-        },
-      })
-      .fromTo(advies.querySelector('.wk-report__line'), { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
-    cleanups.push(() => light(1));
-  }
 
   return () => cleanups.forEach((fn) => fn());
 }

@@ -69,9 +69,11 @@ De missie is de lead. Links twee tekstblokken (visie, ambitie), rechts vier prin
 ### 03 · Werkwijze / Aanpak (fase 9, [ADR-017](../.claude/decisions/ADR-017-canvas-ronde.md))
 De Automation Audit in drie brede kaarten (`.wk-tile`), in de stijl van de Missie-kaarten: half tekst, half beeld, met de oranje haarlijn boven de tekst. Vanaf 900px tekst en beeld naast elkaar; de middelste kaart is gespiegeld (beeld links). Mobiel: overal tekst boven, beeld eronder. Geen voorbeeldproces, geen verzonnen getallen.
 
-1. **Analyse** (Verkennen + In kaart) — rechts een abstracte illustratie (`src/assets/images/aanpak-analyse.svg`, placeholder): vijf nodes, de middelste verbonden met een kaart.
-2. **Beoordeling** (Scoren + Oordeel) — links een statische lijst van vier soorten werk, elk met zijn oordeel-badge. Geen klikkaart, geen uitleg.
-3. **Advies** — vijf opleveringen als verticale stapel; de oranje lijn stopt bij Roadmap.
+1. **Analyse** (Verkennen + In kaart) — rechts een illustratie: een hand die een processchema tekent (`src/assets/images/aanpak-analyse.png`).
+2. **Beoordeling** (Scoren + Oordeel) — links een illustratie: een loep op één processtap, met de mens erin (`aanpak-beoordeling.png`).
+3. **Advies** — rechts een illustratie: een hand die het startpunt van een route prikt (`aanpak-advies.png`).
+
+De illustraties zijn van Sander en vervangen de oordelenlijst en de opleveringenstapel van het canvas (13 dec 2026).
 
 ### 04 · Aanbod — `Aanbod.dc.html` (licht)
 - Drie `ServiceStep`-kaarten naast elkaar; alleen de Audit krijgt de oranje bovenrand.
@@ -107,15 +109,14 @@ Regels: één bewegend idee per scherm; alles in `gsap.matchMedia()`; met reduce
 | 01 | bij laden | De strook "Wat we doen" fadet eenmalig in, gestaffeld. |
 | 02, 05 | in beeld | Blokken en kaarten faden eenmalig in (`fade-items.ts`). Geen scrub. |
 | 06 | in beeld | Foto en tekst faden eenmalig in; de oranje streep onder de foto groeit aan. |
-| 03 · kaarten | `top 80%`, eenmalig | Elke kaart fadet in (16px omhoog); in Beoordeling komen de vier oordelen gestaffeld binnen. Geen pin. |
-| 03 · Advies | `top 80%` → `center 50%`, scrub | De lijn tekent zich omlaag; de opleveringen gaan één voor één aan (ook terug). |
+| 03 · kaarten | `top 80%`, eenmalig | Elke kaart fadet in (16px omhoog). Geen pin. |
 | 03 → rail | per kaart | Een `fl-tick` ter hoogte van het kaartlabel licht op. |
 | 03→04 | overgang | "Het licht gaat aan": verloop naar licht over de onderrand van #werkwijze. |
 | 04 | in beeld | De kaarten komen binnen (fade + 16px omhoog). |
 | 07 | in beeld | De lijn loopt naar de verzendknop, die één keer kort opgloeit. |
 | nav | doorlopend | Voortgangspunten volgen de actieve sectie (IntersectionObserver, ook zonder GSAP). Mobiel: breedte van de 2px-balk = scrollvoortgang. |
 
-Mobiel: alleen de lijn (tekent mee met scrollen), fades per stap/sectie, en de flow in Advies van Werkwijze. Geen pinning, geen node-choreografie — ook niet meer in Werkwijze (fase 7, ADR-015: pins verlengen de scrollafstand, en de pagina moest juist korter).
+Mobiel: alleen de lijn (tekent mee met scrollen), en fades per stap/sectie. Geen pinning, geen node-choreografie — ook niet meer in Werkwijze (fase 7, ADR-015: pins verlengen de scrollafstand, en de pagina moest juist korter).
 
 ## Na verzenden
 Redirect naar `/request-received`: zelfde stijl (donker), kop + lead, de drie vervolgstappen, link terug. De forge line staat er volledig getekend in de rail, met een oranje eindvierkant.

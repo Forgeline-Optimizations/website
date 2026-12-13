@@ -1,15 +1,14 @@
 ---
 // 03 · Aanpak: de Automation Audit in drie kaarten (ADR-017), in de stijl van de Missie-kaarten: half tekst,
 // half beeld; de middelste op desktop gespiegeld. Abstract: geen voorbeeldproces en geen verzonnen getallen.
-// Het beeld bij "Analyse" (src/assets/images/aanpak-analyse.svg) is een neutrale placeholder in de huisstijl;
-// Sander vervangt het later door een eigen foto (docs/README.md, open punten).
+// De drie illustraties (src/assets/images/aanpak-*.png) zijn van Sander; ze zijn decoratief (alt=""), de
+// kaarttekst draagt de inhoud.
+import { Image } from 'astro:assets';
 import Chapter from '../components/site/Chapter.astro';
-import ProcessNode from '../components/ui/ProcessNode.astro';
-import Badge from '../components/ui/Badge.astro';
 import { t, type Locale } from '../i18n';
-import type { nl } from '../i18n/nl';
-import { verdicts } from '../data/verdicts';
-import analyseImg from '../assets/images/aanpak-analyse.svg';
+import analyseImg from '../assets/images/aanpak-analyse.png';
+import beoordelingImg from '../assets/images/aanpak-beoordeling.png';
+import adviesImg from '../assets/images/aanpak-advies.png';
 
 interface Props {
   locale?: Locale;
@@ -17,75 +16,40 @@ interface Props {
 
 const { locale = 'nl' } = Astro.props;
 const d = t(locale).werkwijze;
-// `Dictionary` verbreedt elke tuple tot een unie van zijn elementtypes (src/i18n/types.ts), waardoor de
-// verschillend opgebouwde kaarten hun eigen velden verliezen. De runtime-vorm is identiek aan `nl`; dit is
-// alleen een type-cast terug naar de letterlijke tuple.
-const tiles = d.tiles as unknown as (typeof nl)['werkwijze']['tiles'];
-const [analyse, beoordeling, advies] = tiles;
+const images = { analyse: analyseImg, beoordeling: beoordelingImg, advies: adviesImg } as const;
 ---
 
 <Chapter id="werkwijze" num="03" name={d.name} theme="dark" title={d.title} lead={d.lead}>
   <Fragment slot="rail">
-    {tiles.map((tile) => (
+    {d.tiles.map((tile) => (
       <span class="fl-tick wk-tick" data-forge-tick={tile.id} aria-hidden="true" />
     ))}
   </Fragment>
 
   <ol class="wk-tiles">
-    <li class="fl-card fl-card--line wk-tile" data-step="analyse" data-motion="step-analyse">
-      <div class="wk-tile__text">
-        <p class="fl-label wk-tile__label">{analyse.label}</p>
-        <h3 class="wk-tile__title">{analyse.title}</h3>
-        <p class="wk-tile__body">{analyse.text}</p>
-      </div>
-      <div class="wk-tile__media">
-        <img src={analyseImg.src} alt="" width="640" height="400" loading="lazy" decoding="async" />
-      </div>
-    </li>
-
-    <li
-      class="fl-card fl-card--line wk-tile wk-tile--flip"
-      data-step="beoordeling"
-      data-motion="step-beoordeling"
-    >
-      <div class="wk-tile__text">
-        <p class="fl-label wk-tile__label">{beoordeling.label}</p>
-        <h3 class="wk-tile__title">{beoordeling.title}</h3>
-        <p class="wk-tile__body">{beoordeling.text}</p>
-      </div>
-      <div class="wk-tile__media wk-tile__media--panel">
-        <ul class="wk-verdicts">
-          {verdicts.map((v) => (
-            <li class="wk-verdicts__item">
-              <span class="wk-verdicts__title">{d.verdict.items[v.id].title}</span>
-              <Badge verdict={v.verdict} label={d.verdict.labels[v.verdict]} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
-
-    <li class="fl-card fl-card--line wk-tile" data-step="advies" data-motion="step-advies">
-      <div class="wk-tile__text">
-        <p class="fl-label wk-tile__label">{advies.label}</p>
-        <h3 class="wk-tile__title">{advies.title}</h3>
-        <p class="wk-tile__body">{advies.text}</p>
-      </div>
-      <div class="wk-tile__media wk-tile__media--panel">
-        <div class="wk-report">
-          <span class="wk-report__line" aria-hidden="true">
-            <span class="wk-report__flow"></span>
-          </span>
-          <ol class="wk-report__nodes">
-            {advies.deliverables.map((name) => (
-              <li>
-                <ProcessNode state="automated" index={advies.deliverableIndex} name={name} />
-              </li>
-            ))}
-          </ol>
+    {d.tiles.map((tile, i) => (
+      <li
+        class:list={['fl-card fl-card--line wk-tile', { 'wk-tile--flip': i === 1 }]}
+        data-step={tile.id}
+        data-motion={`step-${tile.id}`}
+      >
+        <div class="wk-tile__text">
+          <p class="fl-label wk-tile__label">{tile.label}</p>
+          <h3 class="wk-tile__title">{tile.title}</h3>
+          <p class="wk-tile__body">{tile.text}</p>
         </div>
-      </div>
-    </li>
+        <div class="wk-tile__media">
+          <Image
+            src={images[tile.id as keyof typeof images]}
+            alt=""
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 900px) 50vw, 100vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </li>
+    ))}
   </ol>
 </Chapter>
 
@@ -139,14 +103,6 @@ const [analyse, beoordeling, advies] = tiles;
     height: 100%;
     object-fit: cover;
   }
-  .wk-tile__media--panel {
-    aspect-ratio: auto;
-    padding: var(--space-8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface-sunken);
-  }
 
   @media (min-width: 900px) {
     .wk-tile {
@@ -181,81 +137,6 @@ const [analyse, beoordeling, advies] = tiles;
     }
     html.forge-js .wk-tick[data-lit] {
       opacity: 1;
-    }
-  }
-
-  /* Beoordeling: per regel de situatie, met het oordeel eronder. */
-  .wk-verdicts {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    border-top: 1px solid var(--line);
-  }
-  .wk-verdicts__item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .wk-verdicts__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    line-height: 22px;
-    color: var(--ink);
-  }
-  .wk-verdicts__item :global(.fl-badge) {
-    white-space: nowrap;
-  }
-
-  /* Advies: de oplevering als verticale stapel; de lijn stopt bij de laatste stap (Roadmap). */
-  .wk-report {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-  }
-  .wk-report__nodes {
-    position: relative;
-    z-index: 1;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-4);
-  }
-  .wk-report__nodes li {
-    display: grid;
-  }
-  /* "Opgeleverd" pas tonen als de lijn de oplevering bereikt heeft. */
-  .wk-report__nodes :global([data-state='standard'] .fl-node__index) {
-    visibility: hidden;
-  }
-  .wk-report__line {
-    position: absolute;
-    left: var(--space-6);
-    top: var(--space-6);
-    bottom: var(--space-6);
-    width: var(--line-width);
-    background: var(--forge);
-    transform-origin: center top;
-  }
-  .wk-report__flow {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(180deg, var(--ink) 0 8px, transparent 8px 80px);
-    animation: wk-report-flow var(--dur-flow) linear infinite;
-  }
-  @keyframes wk-report-flow {
-    to {
-      background-position: 0 80px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .wk-report__flow {
-      animation: none;
     }
   }
 </style>

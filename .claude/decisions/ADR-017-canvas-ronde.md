@@ -21,6 +21,9 @@ Beslispunten uit het plan, op hun default:
 - **B5:** procesnodes in Advies houden radius 2.
 - **B6:** de achtergrond van Aanpak verandert niet.
 
+## Aanvulling (13 dec 2026)
+Sander leverde drie illustraties voor Aanpak, één per kaart. Ze vervangen de beeldhelft van elke kaart: de Analyse-placeholder, de oordelenlijst in Beoordeling (B3) en de opleveringenstapel in Advies (dus ook B5 vervalt). De vier oordeel-labels blijven bestaan voor de badges in Business cases. De illustraties zijn decoratief (`alt=""`); de kaarttekst draagt de inhoud.
+
 ## Onderbouwing
 Het canvas is wat Sander heeft goedgekeurd. Namen in plaats van nummers maken de kolom leesbaar zonder kicker; drie kaarten maken Aanpak korter dan vijf stappen; een statische lijst zegt hetzelfde als de klikkaart zonder interactie die uitleg nodig heeft.
 
