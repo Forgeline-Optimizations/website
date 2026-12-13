@@ -62,19 +62,6 @@ export const nl = {
         text: 'Geen overtypen meer, en bedrijfsdata die vindbaar is.',
       },
     ],
-    nodeIndex: 'Stap ?',
-    // Volgorde hoort bij de posities in src/data/hero-chaos.ts.
-    nodes: [
-      'Handmatige stap',
-      'Kopiëren en plakken',
-      'Welke versie klopt?',
-      'Overtypen',
-      'Wachten op antwoord',
-      'Losse lijstjes',
-      'Dubbel werk',
-    ],
-    // Mobiel: drie labels, in de volgorde van src/data/hero-chaos.ts → chaosNodesMobile.
-    nodesMobile: ['Handmatige stap', 'Overtypen', 'Welke versie klopt?'],
   },
 
   // 02 · Missie

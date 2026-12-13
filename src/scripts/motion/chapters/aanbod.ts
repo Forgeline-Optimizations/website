@@ -1,20 +1,10 @@
-// 04 · Aanbod: "het licht gaat aan" (desktop: lichte laag over de onderrand van Werkwijze) en de drie
-// kaarten komen binnen (fade + 16px omhoog). Mobiel: alleen de kaarten.
+// 04 · Aanbod: de drie kaarten komen binnen (fade + 16px omhoog).
 import { gsap } from 'gsap';
 import type { MotionContext } from '../context';
 
 export function setup(c: MotionContext): void {
   const root = document.querySelector<HTMLElement>('[data-motion="aanbod"]');
-  const dawn = document.querySelector<HTMLElement>('[data-motion="dawn"]');
   if (!root) return;
-
-  if (c.desktop && dawn) {
-    gsap.to(dawn, {
-      opacity: 1,
-      ease: 'none',
-      scrollTrigger: { trigger: '#aanbod', start: 'top bottom', end: 'top 40%', scrub: true },
-    });
-  }
 
   gsap.from(root.querySelectorAll('.fl-service'), {
     autoAlpha: 0,

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { nl } from '../../src/i18n/nl';
 import { cases } from '../../src/data/cases';
-import { chaosNodes, chaosNodesMobile } from '../../src/data/hero-chaos';
 
 /** Alle strings in een genest object, met hun pad. */
 function strings(value: unknown, path = 'nl'): [string, string][] {
@@ -49,16 +48,6 @@ describe('nl dictionary', () => {
         expect(nl.cases.items[id][key], `${id}.${key}`).toBeTruthy();
       }
     }
-  });
-
-  it('chaos nodes match', () => {
-    expect(chaosNodes.length).toBe(nl.hero.nodes.length);
-    for (const { node } of chaosNodes) expect(nl.hero.nodes[node]).toBeTruthy();
-  });
-
-  it('mobile hero nodes', () => {
-    expect(nl.hero.nodesMobile.length).toBe(3);
-    for (const { node } of chaosNodesMobile) expect(nl.hero.nodesMobile[node]).toBeTruthy();
   });
 
   it('no prices', () => {

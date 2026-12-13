@@ -33,23 +33,6 @@ test('buttons radius 5', async ({ page }, testInfo) => {
   }
 });
 
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 390, height: 844 },
-]) {
-  test(`hero tiles radius 16 at ${viewport.width}`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/');
-    const radii = await page
-      .locator('#chaos .hero__node')
-      .evaluateAll((els) =>
-        els.filter((e) => e.getClientRects().length > 0).map((e) => getComputedStyle(e).borderTopLeftRadius),
-      );
-    expect(radii.length).toBeGreaterThan(0);
-    for (const r of radii) expect(r).toBe('16px');
-  });
-}
-
 test('markers are round', async ({ page }) => {
   await page.goto('/');
   const round = await page.evaluate(() => {

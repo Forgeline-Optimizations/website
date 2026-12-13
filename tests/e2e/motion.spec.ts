@@ -116,21 +116,6 @@ test('no layout shift from motion', async ({ page }) => {
   expect(cls).toBeLessThan(0.05);
 });
 
-test('advies switches on', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'mobiel: geen node-choreografie');
-  await motionReady(page);
-  const step = page.locator('#werkwijze [data-step="advies"]');
-  const nodes = step.locator('.fl-node');
-  const top = await step.evaluate((el) => el.getBoundingClientRect().top + scrollY);
-
-  await scrollToY(page, top - 800);
-  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'standard');
-  await scrollToY(page, top + 100);
-  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'automated');
-  await scrollToY(page, top - 800);
-  for (const node of await nodes.all()) await expect(node).toHaveAttribute('data-state', 'standard');
-});
-
 test('rail ticks sit next to their tile label', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'ticks alleen op desktop');
   await motionReady(page);
