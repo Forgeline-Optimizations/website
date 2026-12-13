@@ -1,15 +1,15 @@
 import { expect, test } from './fixtures';
 import { nl } from '../../src/i18n/nl';
 import { site } from '../../src/data/site';
-import { verdicts, defaultVerdict } from '../../src/data/verdicts';
+import { verdicts } from '../../src/data/verdicts';
 
-const order = ['chaos', 'missie', 'werkwijze', 'aanbod', 'cases', 'team', 'contact'];
+const order = ['chaos', 'missie', 'werkwijze', 'aanbod', 'cases', 'over-mij', 'contact'];
 const titles: Record<string, string> = {
   missie: nl.missie.title,
   werkwijze: nl.werkwijze.title,
   aanbod: nl.aanbod.title,
   cases: nl.cases.title,
-  team: nl.team.title,
+  'over-mij': nl.overMij.title,
   contact: nl.contact.title,
 };
 
@@ -36,25 +36,17 @@ test('themes', async ({ page }) => {
   }
 });
 
-test('no JS shows all verdicts', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto('/#werkwijze');
-  const panels = page.locator('.fl-verdict__panel');
-  await expect(panels).toHaveCount(verdicts.length);
-  for (const panel of await panels.all()) await expect(panel).toBeVisible();
-  await expect(page.locator('.fl-verdict__steps')).toBeHidden();
-  await context.close();
-});
-
-test('with JS one verdict panel is open', async ({ page }) => {
-  await page.goto('/');
-  // De kaart fadet in zodra stap "oordeel" in beeld komt (motion/chapters/werkwijze.ts).
-  await expect(page.locator('html')).toHaveClass(/forge-js/, { timeout: 10_000 });
-  await page.locator('[data-step="oordeel"]').scrollIntoViewIfNeeded();
-  await expect(page.locator('.fl-verdict__panel:visible')).toHaveCount(1);
-  await expect(page.locator(`#verdict-${defaultVerdict}`)).toBeVisible();
-});
+for (const js of [false, true]) {
+  test(`verdict list shows four outcomes ${js ? 'with' : 'without'} JS`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: js });
+    const page = await context.newPage();
+    await page.goto('/#werkwijze');
+    const items = page.locator('#werkwijze .wk-verdicts__item');
+    await expect(items).toHaveCount(verdicts.length);
+    for (const item of await items.all()) await expect(item.locator('.fl-badge')).toHaveCount(1);
+    await context.close();
+  });
+}
 
 test('form posts to Web3Forms', async ({ page }) => {
   await page.goto('/');
@@ -103,12 +95,6 @@ test('mobile layout', async ({ page }, testInfo) => {
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await expect(page.locator('#chaos .fl-node:visible')).toHaveCount(3);
-  await expect(page.locator('html')).toHaveClass(/forge-js/, { timeout: 10_000 });
-  await page.locator('[data-step="oordeel"]').scrollIntoViewIfNeeded();
-  const steps = page.locator('.fl-verdict__step:visible');
-  await expect(steps).toHaveCount(verdicts.length);
-  const tops = await steps.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(1); // één rij
 });
 
 test('no horizontal scroll at in-between widths', async ({ page }, testInfo) => {

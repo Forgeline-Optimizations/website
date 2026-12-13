@@ -14,7 +14,7 @@
   }
 }
 
-/* Mobiel (ADR-014): lijn op x = 16, inhoud op x = 40, nummer boven de kop. */
+/* Mobiel (ADR-014): lijn op x = 16, inhoud op x = 40, naam boven de kop. */
 /* Vult de sectie (flex: 1), zodat de rail ook bij min-height: 100svh tot de rand doorloopt. */
 .chapter__inner {
   flex: 1 0 auto;
@@ -41,8 +41,27 @@
   grid-row: 2;
   min-width: 0;
 }
+/* Hoofdstuknaam op de plek van het oude oranje nummer (ADR-017); vervangt de kicker boven de kop. */
+.chapter__name {
+  margin-top: 0; /* onderkant: .chapter__num (mobiel ruimte tot de kop, desktop 0) */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 34px;
+  letter-spacing: -0.01em;
+  color: var(--forge);
+  overflow-wrap: normal;
+}
+[data-theme='light'] .chapter__name {
+  color: var(--ink);
+}
+@media (min-width: 900px) {
+  .chapter__name {
+    padding-right: var(--space-4); /* "Business cases" breekt op twee regels binnen de kolom van 160px */
+  }
+}
 
-/* Desktop: rail | nummer | inhoud op één rij; het nummer staat naast de kop zoals op het board. */
+/* Desktop: rail | naam | inhoud op één rij; de naam staat naast de kop zoals op het board. */
 @media (min-width: 900px) {
   .chapter__inner {
     padding-inline: var(--space-6);
@@ -132,7 +151,7 @@ html.forge-js .chapter__tick {
   margin-left: -6px;
 }
 
-/* Missie, Business cases en Team (ADR-016): minder lucht, zodat ze rond één schermhoogte blijven. */
+/* Missie en Business cases (ADR-016): minder lucht, zodat ze rond één schermhoogte blijven. */
 @media (min-width: 900px) {
   .chapter--compact {
     --chapter-pad: var(--space-24);

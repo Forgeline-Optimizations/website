@@ -45,4 +45,10 @@ describe('buildTokensCss', () => {
     expect(css).toContain('--forge:');
     expect(css).toContain('--space-32: 128px;');
   });
+
+  it('emits the rounder shapes of ADR-017', () => {
+    expect(css).toContain('--radius-btn: 5px;');
+    expect(css).toContain('--radius-tile: 16px;');
+    expect(css).toContain('--radius-full: 999px;');
+  });
 });

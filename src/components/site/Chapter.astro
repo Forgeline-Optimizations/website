@@ -1,5 +1,6 @@
 ---
-// De vaste structuur van elk hoofdstuk na de hero (src/sections/CLAUDE.md): rail | nummer | kop + inhoud.
+// De vaste structuur van elk hoofdstuk na de hero (src/sections/CLAUDE.md): rail | naam | kop + inhoud.
+// Sinds fase 9 (ADR-017) staat in kolom 2 de hoofdstuknaam; `num` is alleen nog `data-chapter`.
 // Eén component, zodat de haakjes voor fase 4 (data-chapter, data-forge-anchor) overal gelijk zijn.
 import SectionHeader from '../ui/SectionHeader.astro';
 
@@ -7,7 +8,8 @@ interface Props {
   id: string;
   num: string;
   theme: 'dark' | 'light';
-  kicker: string;
+  /** Hoofdstuknaam in kolom 2 (op de plek van het oude nummer). */
+  name: string;
   title: string;
   lead?: string;
   /** Contact: de rail eindigt in de haak naar de verzendknop i.p.v. door te lopen. */
@@ -15,7 +17,7 @@ interface Props {
   class?: string;
 }
 
-const { id, num, theme, kicker, title, lead, end = false, class: className } = Astro.props;
+const { id, num, theme, name, title, lead, end = false, class: className } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
@@ -32,11 +34,9 @@ const titleId = `${id}-title`;
       <!-- Extra ticks voor een hoofdstuk met meerdere stappen (Werkwijze, ADR-015); leeg bij de rest. -->
       <slot name="rail" />
     </div>
-    <div class="fl-numeral chapter__num" aria-hidden="true">
-      {num}
-    </div>
+    <p class="chapter__num chapter__name">{name}</p>
     <div class="chapter__body">
-      <SectionHeader kicker={kicker} title={title} lead={lead} titleId={titleId} />
+      <SectionHeader title={title} lead={lead} titleId={titleId} />
       <slot />
     </div>
   </div>
