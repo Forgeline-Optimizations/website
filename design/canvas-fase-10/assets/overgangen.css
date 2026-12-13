@@ -1,0 +1,47 @@
+/* ---------- Overgangen licht/donker (fase 10, ADR-018) ----------
+   Elke overgang is 2 x --chapter-pad hoog: de eerste helft onderaan de donkere sectie, de tweede helft
+   bovenaan de lichte (en andersom). De verlooplagen liggen onder het raster en vullen alleen de padding.
+   Verloop = smoothstep in 6 stappen; de getallen zijn uitgerekend, niet met de hand gekozen. */
+.fl-edge {
+  --edge-top: none;
+  --edge-bottom: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    var(--edge-top),
+    var(--edge-bottom);
+  background-size: 48px 48px, 48px 48px, 100% var(--chapter-pad), 100% var(--chapter-pad);
+  background-position: -1px -1px, -1px -1px, top left, bottom left;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+}
+/* Donkere sectie, licht hoofdstuk eronder: onderste helft van de overgang (donker -> 50%). */
+.fl-edge--bottom-to-light { --edge-bottom: linear-gradient(to bottom, color-mix(in srgb, var(--werkplaatswit) 0.0%, var(--smeedzwart)) 0.0%, color-mix(in srgb, var(--werkplaatswit) 2.0%, var(--smeedzwart)) 16.7%, color-mix(in srgb, var(--werkplaatswit) 7.4%, var(--smeedzwart)) 33.3%, color-mix(in srgb, var(--werkplaatswit) 15.6%, var(--smeedzwart)) 50.0%, color-mix(in srgb, var(--werkplaatswit) 25.9%, var(--smeedzwart)) 66.7%, color-mix(in srgb, var(--werkplaatswit) 37.6%, var(--smeedzwart)) 83.3%, color-mix(in srgb, var(--werkplaatswit) 50.0%, var(--smeedzwart)) 100.0%); }
+/* Donkere sectie, licht hoofdstuk erboven: bovenste helft (50% -> donker). */
+.fl-edge--top-from-light { --edge-top: linear-gradient(to bottom, color-mix(in srgb, var(--werkplaatswit) 50.0%, var(--smeedzwart)) 0.0%, color-mix(in srgb, var(--werkplaatswit) 37.6%, var(--smeedzwart)) 16.7%, color-mix(in srgb, var(--werkplaatswit) 25.9%, var(--smeedzwart)) 33.3%, color-mix(in srgb, var(--werkplaatswit) 15.6%, var(--smeedzwart)) 50.0%, color-mix(in srgb, var(--werkplaatswit) 7.4%, var(--smeedzwart)) 66.7%, color-mix(in srgb, var(--werkplaatswit) 2.0%, var(--smeedzwart)) 83.3%, color-mix(in srgb, var(--werkplaatswit) 0.0%, var(--smeedzwart)) 100.0%); }
+/* Lichte sectie, donker erboven: tweede helft (50% -> licht). */
+.fl-edge--top-from-dark { --edge-top: linear-gradient(to bottom, color-mix(in srgb, var(--werkplaatswit) 50.0%, var(--smeedzwart)) 0.0%, color-mix(in srgb, var(--werkplaatswit) 62.4%, var(--smeedzwart)) 16.7%, color-mix(in srgb, var(--werkplaatswit) 74.1%, var(--smeedzwart)) 33.3%, color-mix(in srgb, var(--werkplaatswit) 84.4%, var(--smeedzwart)) 50.0%, color-mix(in srgb, var(--werkplaatswit) 92.6%, var(--smeedzwart)) 66.7%, color-mix(in srgb, var(--werkplaatswit) 98.0%, var(--smeedzwart)) 83.3%, color-mix(in srgb, var(--werkplaatswit) 100.0%, var(--smeedzwart)) 100.0%); }
+/* Lichte sectie, donker eronder: eerste helft (licht -> 50%). */
+.fl-edge--bottom-to-dark { --edge-bottom: linear-gradient(to bottom, color-mix(in srgb, var(--werkplaatswit) 100.0%, var(--smeedzwart)) 0.0%, color-mix(in srgb, var(--werkplaatswit) 98.0%, var(--smeedzwart)) 16.7%, color-mix(in srgb, var(--werkplaatswit) 92.6%, var(--smeedzwart)) 33.3%, color-mix(in srgb, var(--werkplaatswit) 84.4%, var(--smeedzwart)) 50.0%, color-mix(in srgb, var(--werkplaatswit) 74.1%, var(--smeedzwart)) 66.7%, color-mix(in srgb, var(--werkplaatswit) 62.4%, var(--smeedzwart)) 83.3%, color-mix(in srgb, var(--werkplaatswit) 50.0%, var(--smeedzwart)) 100.0%); }
+/* Lichte sectie direct boven de footer: de hele overgang (licht -> donker); de footer is te laag voor een helft. */
+.fl-edge--bottom-to-footer { --edge-bottom: linear-gradient(to bottom, color-mix(in srgb, var(--werkplaatswit) 100.0%, var(--smeedzwart)) 0.0%, color-mix(in srgb, var(--werkplaatswit) 92.6%, var(--smeedzwart)) 16.7%, color-mix(in srgb, var(--werkplaatswit) 74.1%, var(--smeedzwart)) 33.3%, color-mix(in srgb, var(--werkplaatswit) 50.0%, var(--smeedzwart)) 50.0%, color-mix(in srgb, var(--werkplaatswit) 25.9%, var(--smeedzwart)) 66.7%, color-mix(in srgb, var(--werkplaatswit) 7.4%, var(--smeedzwart)) 83.3%, color-mix(in srgb, var(--werkplaatswit) 0.0%, var(--smeedzwart)) 100.0%); }
+
+/* ---------- Raster komt op in Missie (fase 10) ----------
+   De hero heeft geen raster; in Missie fadet het van niets (boven) naar vol (op 70%).
+   Het raster staat dan op een ::before met een masker, omdat een achtergrondlaag zelf geen masker kan krijgen. */
+.chapter--grid-fade-in {
+  background-image: none;
+  isolation: isolate;
+}
+.chapter--grid-fade-in::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.15) 20%, rgb(0 0 0 / 0.5) 40%, rgb(0 0 0 / 0.85) 58%, #000 70%);
+}
