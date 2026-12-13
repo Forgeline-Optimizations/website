@@ -13,9 +13,16 @@ const { locale = 'nl' } = Astro.props;
 const d = t(locale).aanbod;
 ---
 
-<Chapter id="aanbod" num="04" theme="light" name={d.name} title={d.title} lead={d.lead}>
-  <!-- "Het licht gaat aan" (fase 4): lichte laag over de onderrand van Werkwijze; alleen met beweging. -->
-  <div class="fl-dawn" data-theme="light" data-motion="dawn" aria-hidden="true"></div>
+<Chapter
+  id="aanbod"
+  num="04"
+  theme="light"
+  name={d.name}
+  title={d.title}
+  lead={d.lead}
+  edgeTop="from-dark"
+  edgeBottom="to-dark"
+>
   <div class="chapter__visual" data-motion="aanbod">
     <div class="fl-ladder">
       {d.services.map((s, i) => (

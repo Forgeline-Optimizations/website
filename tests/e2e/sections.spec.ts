@@ -81,7 +81,7 @@ test('mobile layout', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'alleen mobiel');
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await expect(page.locator('#chaos .fl-node:visible')).toHaveCount(3);
+  await expect(page.locator('#chaos .hero__visual img')).toBeVisible();
 });
 
 test('no horizontal scroll at in-between widths', async ({ page }, testInfo) => {

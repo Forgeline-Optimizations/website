@@ -15,7 +15,7 @@ const { locale = 'nl' } = Astro.props;
 const d = t(locale).overMij;
 ---
 
-<Chapter id="over-mij" num="06" name={d.name} theme="dark" title={d.title}>
+<Chapter id="over-mij" num="06" name={d.name} theme="dark" title={d.title} edgeBottom="to-light">
   <div class="chapter__visual fl-profile" data-motion="over-mij">
     <div class="fl-profile__photo">
       <Image src={portrait} alt={d.photoAlt} widths={[320, 640]} sizes="(min-width: 1200px) 320px, 280px" />

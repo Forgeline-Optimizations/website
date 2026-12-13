@@ -13,6 +13,7 @@ Instructies voor Claude Code, één plan per fase. Werk ze in volgorde af; een f
 | 7 | `fase-7-verhaal-inkorten.md` | Acht hoofdstukken naar vijf | 4 |
 | 8 | `fase-8-herpositionering.md` | Team, wij-vorm, kernzin, zeven secties, snelmenu | 7 |
 | 9 | `fase-9-canvas-ronde.md` | Hoofdstuknamen, Aanpak in drie kaarten, Over mij terug, rondere vormen | 8 |
+| 10 | `fase-10-hero-en-overgangen.md` | Breinbeeld in de hero, raster dat opkomt in Missie, zachte overgangen licht ↔ donker | 9 |
 
 ## Hoe je een plan gebruikt
 - Elke stap noemt een bestand, **waarom** het nodig is en **wat** erin moet. De codevoorbeelden zijn bindend waar namen, attributen of tokens ertoe doen; elders zijn ze een richting.

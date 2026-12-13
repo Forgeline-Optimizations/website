@@ -19,7 +19,7 @@
 | `Footer.astro` | site | Footer | `locale` | 1 |
 | `ForgeLine.astro` | site | ForgeLine | `part: 'start' \| 'end' \| 'layer'`, `locale?`: begin (Hero), eindhaak (Contact) en de SVG-laag (eerste kind van `<main>` op `/`, alleen zichtbaar onder `html.forge-js`) | 2 ✓, 4 ✓ |
 | `MotionLoader.astro` | site | — | geen; laadt `src/scripts/motion` na `load` + idle. Gerenderd door `BaseLayout` als `motion` aan staat (alleen `/`) | 4 ✓ |
-| `Chapter.astro` | site | SectionHeader + raster | `id`, `num` (alleen `data-chapter`), `theme`, `name` (hoofdstuknaam in kolom 2, fase 9), `title`, `lead?`, `end?`; slot (default) = inhoud, slot `rail` = extra rail-markeringen voor een hoofdstuk met meerdere stappen (Werkwijze's drie `fl-tick`s) | 2 ✓, 7, 9 |
+| `Chapter.astro` | site | SectionHeader + raster | `id`, `num` (alleen `data-chapter`), `theme`, `name` (hoofdstuknaam in kolom 2, fase 9), `title`, `lead?`, `end?`, `edgeTop?: 'from-light' \| 'from-dark'`, `edgeBottom?: 'to-light' \| 'to-dark' \| 'to-footer'`, `gridFadeIn?` (fase 10, ADR-018: overgang licht ↔ donker in de padding, raster dat opkomt; niet samen); slot (default) = inhoud, slot `rail` = extra rail-markeringen voor een hoofdstuk met meerdere stappen (Werkwijze's drie `fl-tick`s) | 2 ✓, 7, 9, 10 |
 | `NextSteps.astro` | site | ContactForm (zijblok) | `locale`, `id` (uniek per pagina), `level?: 2 \| 3` (kop: 3 in Contact, 2 op `/request-received`), `class?` | 3 ✓ |
 | `Analytics.astro` | site | — | geen; Plausible-snippet ongewijzigd, script-URL uit `site.plausibleScriptSrc`. `BaseLayout` rendert hem alleen als `import.meta.env.PROD` en de URL gevuld is | 6 ✓ (vervroegd) |
 | `StructuredData.astro` | site | — | geen; JSON-LD op `/` | 6 |

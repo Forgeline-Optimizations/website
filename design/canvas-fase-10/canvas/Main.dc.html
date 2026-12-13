@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Forgeline · Hero</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/230b5ba570bcc0f00b8467fe12951247">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+/* Hero-visual: brein als achtergrond; de hero heeft geen raster */
+.hero .hero__inner{position:relative;z-index:1}
+.hero__visual{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero__visual img{position:absolute;display:block;max-width:none;mix-blend-mode:lighten;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 72%,transparent 96%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 72%,transparent 96%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+@media (width>=900px){
+  .hero .hero__inner{grid-template-columns:minmax(0,1fr)}
+  .hero .hero__text{max-width:740px}
+  .hero__visual img{width:min(54vw,800px);top:24px;right:max(0px,calc(50% - 720px));opacity:.9;
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 42%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 60%,transparent 88%);
+    mask-image:linear-gradient(to right,transparent 0%,#000 42%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 60%,transparent 88%)}
+}
+@media (width<900px){
+  .hero__visual img{width:150%;top:8px;right:-55%;opacity:.4}
+}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 100%; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 27px;">
+<dc-import name="Nav" hint-size="100%,72px"></dc-import>
+<section aria-labelledby="hero-title" class="hero" data-astro-cid-yig24ztu="" data-chapter="01" data-theme="dark" id="chaos"><div aria-hidden="true" class="hero__visual"><img alt="" src="/_blob/febb7227986eb216c371fb68a5a5cc20"></div><div class="hero__inner" data-astro-cid-yig24ztu=""><div class="hero__text" data-astro-cid-yig24ztu=""><p class="fl-kicker fl-label" data-astro-cid-yig24ztu=""><span class="desk:hidden" data-astro-cid-yig24ztu="">Procesautomatisering &amp; AI</span><span class="hidden desk:inline" data-astro-cid-yig24ztu="">Procesautomatisering &amp; AI voor het mkb</span></p><h1 class="fl-display hero__title" data-astro-cid-yig24ztu="" id="hero-title">Nieuwe technologie, betrouwbaar ingezet.</h1><p class="hero__subtitle" data-astro-cid-yig24ztu="">Zodat je team meer aankan en de kwaliteit gewaarborgd blijft.</p><p class="fl-lead" data-astro-cid-yig24ztu="">Eerst een eerlijke analyse. Daarna automatiseren we alleen wat zich terugverdient, met of zonder AI. Voor kleine mkb-bedrijven in productie, handel en dienstverlening.</p><div class="hero__actions" data-astro-cid-yig24ztu=""><a class="fl-btn fl-btn--primary" data-astro-cid-yig24ztu="true" href="/Contact.dc.html" style="border-radius: 5px">Plan een kennismaking<span aria-hidden="true" class="fl-btn__arrow">→</span></a><a class="fl-btn fl-btn--link hidden desk:inline-flex" data-astro-cid-yig24ztu="true" href="/Werkwijze.dc.html">Bekijk onze aanpak</a></div></div><div class="hero__strip" data-astro-cid-yig24ztu=""><p class="fl-sr" data-astro-cid-yig24ztu="" id="hero-services-label">Wat we doen</p><ol aria-labelledby="hero-services-label" class="hero__services" data-astro-cid-yig24ztu="" data-motion="hero-services"><li data-astro-cid-yig24ztu=""><p aria-hidden="true" class="fl-tag hero__service-num" data-astro-cid-yig24ztu="">01</p><p class="hero__service-title" data-astro-cid-yig24ztu="">Processen in kaart</p><p class="hero__service-text" data-astro-cid-yig24ztu="">Zichtbaar maken en samen één werkwijze afspreken.</p></li><li data-astro-cid-yig24ztu=""><p aria-hidden="true" class="fl-tag hero__service-num" data-astro-cid-yig24ztu="">02</p><p class="hero__service-title" data-astro-cid-yig24ztu="">Automatiseren</p><p class="hero__service-text" data-astro-cid-yig24ztu="">Met vaste regels waar het kan, met AI waar het iets toevoegt.</p></li><li data-astro-cid-yig24ztu=""><p aria-hidden="true" class="fl-tag hero__service-num" data-astro-cid-yig24ztu="">03</p><p class="hero__service-title" data-astro-cid-yig24ztu="">Maatwerkapplicaties</p><p class="hero__service-text" data-astro-cid-yig24ztu="">Kleine applicaties voor als geen standaardpakket past.</p></li><li data-astro-cid-yig24ztu=""><p aria-hidden="true" class="fl-tag hero__service-num" data-astro-cid-yig24ztu="">04</p><p class="hero__service-title" data-astro-cid-yig24ztu="">Systemen koppelen</p><p class="hero__service-text" data-astro-cid-yig24ztu="">Geen overtypen meer, en bedrijfsdata die vindbaar is.</p></li></ol></div></div><div class="fl-forge-start"><span aria-hidden="true" class="fl-tick fl-forge-start__tick" data-forge-anchor="start"></span><p class="fl-tag fl-forge-start__cue">Scroll · volg de lijn</p></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

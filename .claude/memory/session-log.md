@@ -4,6 +4,22 @@
 
 ---
 
+## Fase 10 — Hero en overgangen
+**Datum:** 2026-12-13
+**Doel:** `.claude/docs/fase-10-hero-en-overgangen.md` volledig uitvoeren; besluiten in [ADR-018](../decisions/ADR-018-hero-brein-en-overgangen.md).
+**Branch:** `fase-10-hero-en-overgangen` (van `main`, `29c6cde`).
+**Stap 0 — afwijkingen van het plan:** de snapshot stond als map (niet als zip) in `.claude/docs/canvas-fase-10/`; verplaatst naar `design/canvas-fase-10/`. Sander zette ook `src/assets/images/Graphite brain.png` neer; die is gelijk aan `design/canvas-fase-10/assets/origineel-graphite-brain.png` en is niet gecommit (de site gebruikt `hero-brein.png`).
+**Gedaan:** alle stappen, met alle beslispunten op hun default. Kleine keuzes buiten het plan:
+- De build zet in scoped Astro-CSS geen `-webkit-mask-*`-prefixen (in de globale CSS wel); `Hero.astro` schrijft beide vormen uit.
+- De dode test `advies switches on` (motion.spec, Advies heeft sinds de illustraties geen nodes meer) is weg; de eindtoestand-check in motion.spec kijkt nu naar de drie Aanpak-kaarten.
+- Het fase-9 punt 15 (Analyse-beeld) was al opgelost door de illustraties in Aanpak (commit `250d31d`).
+**Tests:** check groen · Vitest 27 · Playwright 185 groen, 9 bewust overgeslagen. Visueel vergeleken met `design/canvas-fase-10/referentie/` (hero 1440, 1280 en 390; hero → Missie; de vier overgangen; JS uit): komt overeen.
+**Niet af:**
+- Lighthouse niet gedraaid: `npm run lhci` bestaat nog niet (fase 5, stap 4). Bij een score < 0,95: eerst `fetchpriority="high"` op het breinbeeld (B2).
+- Sander: branch nalopen en mergen; fase 8 B3, B5, B6; portret in Over mij is nog tijdelijk (`docs/README.md`, punt 16).
+
+---
+
 ## Fase 9 — Canvas-ronde
 **Datum:** 2026-12-13
 **Doel:** `.claude/docs/fase-9-canvas-ronde.md` volledig uitvoeren; besluiten in [ADR-017](../decisions/ADR-017-canvas-ronde.md).

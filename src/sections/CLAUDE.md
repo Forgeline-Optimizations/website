@@ -47,19 +47,20 @@ Deze structuur zit in **`src/components/site/Chapter.astro`** (props `id`, `num`
 
 ## Ontwerpkeuzes
 - **Board → flow-layout.** De absolute posities in de artboards worden flex/grid met de tussenruimtes van het board (bijv. nodes 218px uit elkaar → `gap` = 218 − 168 = 50px; gebruik `var(--space-12)` = 48px). Doel: op 1440 breed binnen ± 32px gelijk aan het board.
-- **Hero is de uitzondering:** twee kolommen (tekst | chaos-veld) zonder rail en zonder nummer. Het chaos-veld is het enige element met absolute posities binnen een vaste doos van 600 × 580 (schaalt mee met `aspect-ratio` en een `scale()` onder 1280px). Coördinaten in `src/data/hero-chaos.ts`.
+- **Hero is de uitzondering:** één kolom tekst (max 740px) zonder rail, naam of raster, met het breinbeeld (`src/assets/images/hero-brein.png`) als decoratieve achtergrondlaag `.hero__visual` (ADR-018). Geen z-index, opacity of transform op `.hero__visual`, anders mengt `mix-blend-mode: lighten` niet meer met de achtergrond.
+- **Overgangen en raster (fase 10, ADR-018):** geef `Chapter` `edgeTop`/`edgeBottom` voor een overgang licht ↔ donker (Werkwijze, Aanbod, Cases, Over mij, Contact) en `gridFadeIn` voor Missie. Zet geen `background`-shorthand op een sectie met overgang: dat wist de verlooplagen; gebruik `background-color`.
 - **Lijnen tussen nodes** zijn inline SVG (`aria-hidden`), gepositioneerd binnen dezelfde container als de nodes. Gebruik `viewBox` in dezelfde px-maat als de container zodat de board-coördinaten één-op-één bruikbaar zijn.
 - **Voorbeeldlabels** ("Voorbeeld · …") waren verplicht in de oude Automatisch en Oordeel (fase 2–6). Sinds fase 7 (ADR-015) heeft Werkwijze bewust géén voorbeeldlabel en géén verzonnen getallen: abstract in plaats van één bedrijfsvoorbeeld.
 - **Mobiel (< 900px):** één kolom; rail-kolom 16px met lijn op x = 16; naam boven de kop; rijen nodes worden stapels; zie `docs/storyboard.md` → Mobiel.
 
 ## Haakjes voor beweging (fase 4, uitgebreid in fase 7)
 - `data-motion="…"` op het blok van elk hoofdstuk (Werkwijze: `data-motion="step-…"` per kaart); motion zoekt daarbinnen op klasse.
-- **Aanbod:** `.fl-dawn` (`data-motion="dawn"`, `data-theme="light"`) hangt boven de sectie, over de onderrand van Werkwijze: een verloop naar licht, ter hoogte van de hoofdstuk-padding (niet 30vh zoals het plan: dat zou over het verdict-blok vallen). Alleen zichtbaar onder `forge-js`.
+- **Aanbod:** geen `.fl-dawn` meer sinds fase 10 (ADR-018); de overgang vanaf Werkwijze is statische CSS (`fl-edge`).
 
 ## Zoals gebouwd (fase 2, Werkwijze toegevoegd in fase 7)
 - **Breekpunten per sectie.** Onder 900px mobiel. Contact en de dienstenladder (Aanbod) vallen terug op de stapel onder **1200px**: daaronder is de inhoudskolom (1260 − 48 − 200) te smal. Op 1440 is de inhoudskolom 1012px, niet de 1060 van het board.
 - **Sectiespecifieke layout** staat in een scoped `<style>` in de sectie; gedeelde patronen (`.fl-columns`, badge, profiel, `.fl-next`) in `components.css`.
-- **Hero:** chaos-veld is een vaste doos van 600 × 580 met `scale()` per breekpunt (0,62 / 0,7 / 0,8); geen container-query-deling (Firefox kan geen lengte door lengte delen). Mobiel: drie nodes in een doos van 334 × 200, labels uit `hero.nodesMobile` (eigen, kortere lijst, niet een subset van `hero.nodes`).
+- **Hero (fase 10):** het breinbeeld schaalt met `width: min(54vw, 800px)` op desktop en `150%` op mobiel; `.hero__visual` knipt af met `overflow: hidden`, zodat er geen horizontale scroll ontstaat.
 - **Forge line:** `ForgeLine part="start"` in de Hero (vierkant + scroll-cue, lijn naar de onderrand), `part="end"` in Contact (L-vormige haak naar de verzendknop; `Chapter end` knipt hem af met `overflow: clip` en verbergt de eigen rail).
 - **Werkwijze:** drie kaarten met tekst en illustratie, met en zonder JS gelijk (fase 9; de klikkaart, `verdict.ts` en de oordelenlijst bestaan niet meer).
 - **Tekst met inline link** (privacy-checkbox): op één regel houden met `<!-- prettier-ignore -->`, anders komt er een spatie vóór de punt.

@@ -1,6 +1,8 @@
 ---
 // De vaste structuur van elk hoofdstuk na de hero (src/sections/CLAUDE.md): rail | naam | kop + inhoud.
 // Sinds fase 9 (ADR-017) staat in kolom 2 de hoofdstuknaam; `num` is alleen nog `data-chapter`.
+// Sinds fase 10 (ADR-018): `edgeTop`/`edgeBottom` tekenen de zachte overgang licht ↔ donker in de padding;
+// `gridFadeIn` laat het raster geleidelijk opkomen (Missie, direct onder de hero zonder raster).
 // Eén component, zodat de haakjes voor fase 4 (data-chapter, data-forge-anchor) overal gelijk zijn.
 import SectionHeader from '../ui/SectionHeader.astro';
 
@@ -14,16 +16,42 @@ interface Props {
   lead?: string;
   /** Contact: de rail eindigt in de haak naar de verzendknop i.p.v. door te lopen. */
   end?: boolean;
+  /** Overgang aan de bovenrand (ADR-018): 'from-light' = donkere sectie onder een lichte; 'from-dark' = lichte onder een donkere. */
+  edgeTop?: 'from-light' | 'from-dark';
+  /** Overgang aan de onderrand: 'to-light' / 'to-dark' = halve overgang; 'to-footer' = hele overgang naar de donkere footer. */
+  edgeBottom?: 'to-light' | 'to-dark' | 'to-footer';
+  /** Missie: raster komt geleidelijk op in plaats van direct vol. */
+  gridFadeIn?: boolean;
   class?: string;
 }
 
-const { id, num, theme, name, title, lead, end = false, class: className } = Astro.props;
+const {
+  id,
+  num,
+  theme,
+  name,
+  title,
+  lead,
+  end = false,
+  edgeTop,
+  edgeBottom,
+  gridFadeIn = false,
+  class: className,
+} = Astro.props;
+// gridFadeIn en edge* komen niet samen voor (Missie grenst aan twee donkere secties); gridFadeIn wint.
 const titleId = `${id}-title`;
 ---
 
 <section
   id={id}
-  class:list={['chapter fl-grid-bg', { 'chapter--end': end }, className]}
+  class:list={[
+    'chapter',
+    gridFadeIn ? 'chapter--grid-fade-in' : edgeTop || edgeBottom ? 'fl-edge' : 'fl-grid-bg',
+    edgeTop && `fl-edge--top-${edgeTop}`,
+    edgeBottom && `fl-edge--bottom-${edgeBottom}`,
+    { 'chapter--end': end },
+    className,
+  ]}
   data-chapter={num}
   data-theme={theme}
   aria-labelledby={titleId}

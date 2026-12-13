@@ -19,7 +19,15 @@ const d = t(locale).werkwijze;
 const images = { analyse: analyseImg, beoordeling: beoordelingImg, advies: adviesImg } as const;
 ---
 
-<Chapter id="werkwijze" num="03" name={d.name} theme="dark" title={d.title} lead={d.lead}>
+<Chapter
+  id="werkwijze"
+  num="03"
+  name={d.name}
+  theme="dark"
+  title={d.title}
+  lead={d.lead}
+  edgeBottom="to-light"
+>
   <Fragment slot="rail">
     {d.tiles.map((tile) => (
       <span class="fl-tick wk-tick" data-forge-tick={tile.id} aria-hidden="true" />

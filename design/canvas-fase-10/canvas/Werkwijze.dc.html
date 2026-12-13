@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Forgeline · Aanpak</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/230b5ba570bcc0f00b8467fe12951247">
+<link rel="stylesheet" href="/_blob/86f14c498c6b49b813b079767d28b030">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+/* overgang-licht-donker */
+/* onderkant loopt half over naar het lichte Aanbod */
+#werkwijze.fl-grid-bg{background-color:var(--smeedzwart);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+  linear-gradient(to bottom,
+    var(--smeedzwart) calc(100% - var(--chapter-pad)),
+    color-mix(in srgb, var(--werkplaatswit) 0.0%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 1.000),
+    color-mix(in srgb, var(--werkplaatswit) 2.0%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 0.833),
+    color-mix(in srgb, var(--werkplaatswit) 7.4%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 0.667),
+    color-mix(in srgb, var(--werkplaatswit) 15.6%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 0.500),
+    color-mix(in srgb, var(--werkplaatswit) 25.9%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 0.333),
+    color-mix(in srgb, var(--werkplaatswit) 37.6%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 0.167),
+    color-mix(in srgb, var(--werkplaatswit) 50.0%, var(--smeedzwart)) calc(100% - var(--chapter-pad) * 0.000));
+  background-size:48px 48px,48px 48px,100% 100%;background-position:-1px -1px,-1px -1px,0 0;background-repeat:repeat,repeat,no-repeat}
+/* einde overgang */
+</style>
+</helmet>
+<div data-theme="dark" style="width: 100%; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 27px;">
+<section aria-labelledby="werkwijze-title" class="chapter fl-grid-bg" data-chapter="03" data-theme="dark" id="werkwijze" style="background-color: var(--smeedzwart, #111111)"><div class="chapter__inner" style="position: relative"><div aria-hidden="true" class="chapter__rail" data-forge-anchor="chapter"><span class="fl-tick chapter__tick"></span><!-- Extra ticks voor een hoofdstuk met meerdere stappen (Werkwijze, ADR-015); leeg bij de rest. --></div><div class="fl-numeral chapter__num" style="font-size: 30px; line-height: 34px; padding-right: var(--space-4); overflow-wrap: normal;">Aanpak</div><div class="chapter__body"><header class="fl-section-head"><h2 id="werkwijze-title">Eerst een eerlijke diagnose</h2><p>Elk traject begint met een Automation Audit. In drie tot vier weken brengen we in kaart waar tijd verloren gaat en geven we per processtap een eerlijk oordeel. Daarna weet je wat automatiseren oplevert, en wat niet.</p></header><ol class="wk-tiles" style="list-style: none; margin: var(--space-12) 0 0; padding: 0; display: grid; gap: var(--space-6);"><li class="fl-card fl-card--line wk-tile" data-step="analyse" style="padding: 0; overflow: hidden;"><div class="wk-tile__text" style="padding: var(--space-8); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2);">
+<p class="fl-label" style="margin: 0; color: var(--ink-muted);">Analyse</p>
+<h3 class="missie__principle" data-astro-cid-themso7l="" style="font-size: 24px; line-height: 30px; margin: 0;">Een brede analyse van je bedrijf</h3>
+<p class="missie__principle-text" data-astro-cid-themso7l="" style="font-size: 16px; line-height: 25px;">We beginnen bij de beslisser: wat wil je bereiken, en waar gaat het bedrijf naartoe? Daarna brengen we samen met het management en de mensen die het werk doen alle processen en systemen in kaart, uitzonderingen inbegrepen.</p>
+</div><div class="wk-tile__media"><img alt="" src="/_blob/e4eb517d50ce3609f7de2cca6d0fe728" style="display: block; width: 100%; height: 100%; object-fit: cover;"/></div></li><li class="fl-card fl-card--line wk-tile wk-tile--flip" data-step="beoordeling" style="padding: 0; overflow: hidden;"><div class="wk-tile__text" style="padding: var(--space-8); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2);">
+<p class="fl-label" style="margin: 0; color: var(--ink-muted);">Beoordeling</p>
+<h3 class="missie__principle" data-astro-cid-themso7l="" style="font-size: 24px; line-height: 30px; margin: 0;">Niet alles moet automatisch. En niet alles heeft AI nodig.</h3>
+<p class="missie__principle-text" data-astro-cid-themso7l="" style="font-size: 16px; line-height: 25px;">Per processtap wegen we tijd, foutgevoeligheid, afhankelijkheid, impact op de klant en automatiseerbaarheid. Daarna krijgt elke stap een van vier uitkomsten.</p>
+</div><div class="wk-tile__media"><img alt="" src="/_blob/5d7546bfc185352391098e95df48b8d0" style="display: block; width: 100%; height: 100%; object-fit: cover;"/></div></li><li class="fl-card fl-card--line wk-tile" data-step="advies" style="padding: 0; overflow: hidden;"><div class="wk-tile__text" style="padding: var(--space-8); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2);">
+<p class="fl-label" style="margin: 0; color: var(--ink-muted);">Advies</p>
+<h3 class="missie__principle" data-astro-cid-themso7l="" style="font-size: 24px; line-height: 30px; margin: 0;">Een plan dat je kunt uitvoeren</h3>
+<p class="missie__principle-text" data-astro-cid-themso7l="" style="font-size: 16px; line-height: 25px;">Je krijgt de kansen op volgorde van opbrengst, een quick win om mee te beginnen en een roadmap, gepresenteerd in een sessie van ongeveer een uur.</p>
+</div><div class="wk-tile__media"><img alt="" src="/_blob/3f13e75466b4ac075d857d77c5318ba2" style="display: block; width: 100%; height: 100%; object-fit: cover;"/></div></li></ol></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 3652}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

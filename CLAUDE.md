@@ -2,7 +2,7 @@
 
 > Waarom dit bestaat en wat nooit mag: [`.claude/SOUL.md`](.claude/SOUL.md).
 
-Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal langs **de forge line**, één doorlopende lijn van chaos naar automatisering, in zeven hoofdstukken. Statische Astro-site op GitHub Pages, domein bij TransIP. Huidige fase: **Fase 9 — Canvas-ronde** (zie `.claude/docs/`).
+Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal langs **de forge line**, één doorlopende lijn van chaos naar automatisering, in zeven hoofdstukken. Statische Astro-site op GitHub Pages, domein bij TransIP. Huidige fase: **Fase 10 — Hero en overgangen** (zie `.claude/docs/`).
 
 ## Start van elke sessie
 
@@ -16,6 +16,7 @@ Eén-pagina visitekaartje voor forgelineoptimizations.nl: een scroll-verhaal lan
 
 | Wat | Waar | Rol |
 |---|---|---|
+| Canvas fase 10 | `design/canvas-fase-10/` (beelden in `referentie/`) | Visuele bron sinds fase 10 voor de hero (breinbeeld), het raster in Missie en de overgangen licht ↔ donker. |
 | Canvas fase 9 | `design/canvas-fase-9/` (beelden in `referentie/`) | Visuele bron sinds fase 9: hoofdstuknamen, Aanpak, Over mij, rondere vormen. Gaat vóór het storyboard waar ze verschillen. |
 | Storyboard (vastgelegd) | `design/storyboard/` · live: https://claude.ai/artifact/KrJVBy6i4DRLV83pWunzfN (versie `1791838245-b376`) | Layout, inhoud en beweging per hoofdstuk. **Desktop-artboards zijn leidend**; mobiel volgt de desktoptekst. |
 | Design system | `design/design-system/` · live: https://claude.ai/artifact/8PAneU9PBmjifEr2sNGg92 (versie `1791835914-59ed`) | Tokens (`tokens.json`), componentstijlen (`components/bundle.css`), regels (`README.md`). |
@@ -43,7 +44,7 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 
 ## Architectuur
 
-- **Eén pagina, zeven secties** in `src/sections/`, samengesteld in `src/pages/index.astro`. Volgorde en anker-id's: `#chaos` (hero), `#missie`, `#werkwijze` (menu: Aanpak), `#aanbod`, `#cases`, `#over-mij`, `#contact`. Kolom 2 van elk hoofdstuk toont de hoofdstuknaam (geen nummer, geen kicker). `#werkwijze` volgt sinds fase 9 ([ADR-017](.claude/decisions/ADR-017-canvas-ronde.md)) de Automation Audit in drie kaarten (Analyse → Beoordeling → Advies).
+- **Eén pagina, zeven secties** in `src/sections/`, samengesteld in `src/pages/index.astro`. Volgorde en anker-id's: `#chaos` (hero), `#missie`, `#werkwijze` (menu: Aanpak), `#aanbod`, `#cases`, `#over-mij`, `#contact`. Kolom 2 van elk hoofdstuk toont de hoofdstuknaam (geen nummer, geen kicker). `#werkwijze` volgt sinds fase 9 ([ADR-017](.claude/decisions/ADR-017-canvas-ronde.md)) de Automation Audit in drie kaarten (Analyse → Beoordeling → Advies). Sinds fase 10 ([ADR-018](.claude/decisions/ADR-018-hero-brein-en-overgangen.md)) heeft de hero een breinbeeld en geen raster, komt het raster op in Missie en lopen donker en licht zacht in elkaar over (`Chapter.astro`: `edgeTop`, `edgeBottom`, `gridFadeIn`).
 - **Losse pagina's:** `/request-received`, `/privacy`, `/voorwaarden`, `404`.
 - **Tekst staat nooit in componenten.** Secties lezen uit `src/i18n/nl.ts` via `t()`; bedrijfsgegevens uit `src/data/site.ts`; volgorde en publicatie van verdicts en cases uit `src/data/`.
 - **Tokens:** `scripts/sync-tokens.mjs` genereert `src/styles/tokens.css` uit `design/design-system/tokens.json` (draait vóór `dev` en `build`). Nooit `tokens.css` met de hand bewerken.
@@ -64,15 +65,17 @@ De `.dc.html`-bestanden zijn **referentie, geen broncode**. Ze gebruiken absolut
 | 5 | `.claude/docs/fase-5-kwaliteit.md` | Mobiel, toegankelijkheid, prestaties, Lighthouse-gate | 🔨 Deels open |
 | 6 | `.claude/docs/fase-6-lancering.md` | SEO, OG, Plausible, DNS, livegang | ⏳ |
 | 8 | `.claude/docs/fase-8-herpositionering.md` | Team, wij-vorm, kernzin, snelmenu; Missie, Business cases en Team; Werkwijze volgt de audit | ✓ |
-| 9 | `.claude/docs/fase-9-canvas-ronde.md` | Hoofdstuknamen, Aanpak in drie kaarten, Over mij terug, rondere vormen | 🔨 Huidig (gebouwd, wacht op merge) |
+| 9 | `.claude/docs/fase-9-canvas-ronde.md` | Hoofdstuknamen, Aanpak in drie kaarten, Over mij terug, rondere vormen | ✓ |
+| 10 | `.claude/docs/fase-10-hero-en-overgangen.md` | Breinbeeld in de hero, raster dat opkomt in Missie, zachte overgangen licht ↔ donker | 🔨 Huidig (gebouwd, wacht op merge) |
 | 7 | `.claude/docs/fase-7-verhaal-inkorten.md` | Verhaal inkorten: vier hoofdstukken (Inzicht/Standaard/Automatisch/Oordeel) samen tot één hoofdstuk Werkwijze; acht naar vijf hoofdstukken | ✓ |
 
 Overzicht en volgorde: `.claude/docs/README.md`.
 
-## Huidige fase: Fase 9 — Canvas-ronde
-**Doel:** de site volgt het canvas van 11–13 december 2026 (ADR-017). Plan: `.claude/docs/fase-9-canvas-ronde.md`.
-- [x] Stap 0–6: snapshot, ADR-017, tokens, rondere vormen, hoofdstuknamen, Aanpak in drie kaarten, Over mij terug, documentatie, tests
-- [ ] Sander: branch `fase-9-canvas-ronde` nalopen en mergen; fase 8 B3, B5 en B6 staan nog open (`docs/README.md`)
+## Huidige fase: Fase 10 — Hero en overgangen
+**Doel:** de site volgt het canvas van 13 december 2026 (ADR-018). Plan: `.claude/docs/fase-10-hero-en-overgangen.md`.
+- [x] Stap 0–4: snapshot, ADR-018, hero met breinbeeld, raster in Missie, overgangen licht ↔ donker, `.fl-dawn` weg, documentatie, tests
+- [ ] Sander: branch `fase-10-hero-en-overgangen` nalopen en mergen; fase 8 B3, B5 en B6 staan nog open (`docs/README.md`)
+- [ ] Lighthouse ≥ 0,95 controleren zodra fase 5, stap 4 er is (B2: zakt het, dan eerst `fetchpriority="high"` op het breinbeeld)
 
 ### Nog open uit fase 5
 Plan: `.claude/docs/fase-5-kwaliteit.md`.
@@ -83,6 +86,7 @@ Plan: `.claude/docs/fase-5-kwaliteit.md`.
 - [ ] Stap 5 (optioneel): Lenis
 
 ## Mijlpalen
+- Fase 10 — Hero en overgangen: breinbeeld in de hero i.p.v. het chaos-veld, geen raster in de hero, raster komt op in Missie, zachte overgangen licht ↔ donker, `.fl-dawn` weg (2026-12-13, branch `fase-10-hero-en-overgangen`).
 - Fase 9 — Canvas-ronde: hoofdstuknamen i.p.v. nummers, Aanpak in drie kaarten, Over mij terug (Team weg), knoppen 5px, hero-tegels 16px, ronde markeringen (2026-12-13, branch `fase-9-canvas-ronde`).
 - Fase 8 — Herpositionering: kernzin, wij-vorm, zeven secties (Missie, Business cases en Team nieuw), Werkwijze als audit in vijf stappen, snelmenu (2026-12-11, branch `fase-8-herpositionering`).
 - Fase 7 — Verhaal inkorten: acht hoofdstukken naar vijf; Inzicht/Standaard/Automatisch/Oordeel vervangen door één hoofdstuk Werkwijze met vier stappen en een verdict over soorten werk (met/zonder AI) (2026-10-19). ✓
@@ -136,6 +140,7 @@ Elke map onder `src/` heeft een eigen `CLAUDE.md`, behalve `src/pages/`: daar he
 - **ADR-015 Verhaal inkorten:** vijf hoofdstukken i.p.v. acht; Inzicht/Standaard/Automatisch/Oordeel samen in één abstract hoofdstuk Werkwijze (vier stappen, verdict over soorten werk met/zonder AI), geen pinning meer in dat hoofdstuk.
 - **ADR-016 Herpositionering:** kernzin als h1 + subtitel (één bron: `kernzin` in `nl.ts`), wij-vorm, zeven secties, Werkwijze volgt de audit in vijf stappen, snelmenu onder 1100px; juridisch blijft het de eenmanszaak van Sander, geen eigendomstaal of titels op de site.
 - **ADR-017 Canvas-ronde:** hoofdstuknaam in kolom 2 i.p.v. nummer en kicker; Aanpak in drie kaarten (Analyse, Beoordeling, Advies), elk met een illustratie van Sander; Over mij terug in de ik-vorm (enige uitzondering op wij-vorm en eigendomstaal); knoppen 5px, hero-tegels 16px, markeringen rond, kaarten blijven 4px.
+- **ADR-018 Hero en overgangen:** breinbeeld als decoratieve achtergrondlaag in de hero (geen chaos-veld, geen raster); raster komt op in Missie; elke overgang licht ↔ donker is een verloop van 2 × `--chapter-pad`, half in elke sectie (Contact → footer helemaal in Contact); `.fl-dawn` vervalt.
 
 ## Wat NIET te doen
 - Geen teksten, kleuren of maten hard-coded in componenten.

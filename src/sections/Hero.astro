@@ -1,11 +1,12 @@
 ---
 // 01 · Chaos — design/storyboard/Main.dc.html en MobielHero.dc.html.
-// Uitzondering op het hoofdstukraster: twee kolommen (tekst | chaos-veld), geen rail en geen nummer.
+// Uitzondering op het hoofdstukraster: één kolom tekst, met het breinbeeld als achtergrondlaag (ADR-018);
+// geen rail, geen naam en geen raster.
 import Button from '../components/ui/Button.astro';
-import ProcessNode from '../components/ui/ProcessNode.astro';
 import ForgeLine from '../components/site/ForgeLine.astro';
 import { t, type Locale } from '../i18n';
-import { chaosBox, chaosNodes, chaosWires, chaosBoxMobile, chaosNodesMobile } from '../data/hero-chaos';
+import { Image } from 'astro:assets';
+import heroBrein from '../assets/images/hero-brein.png';
 
 interface Props {
   locale?: Locale;
@@ -15,7 +16,18 @@ const { locale = 'nl' } = Astro.props;
 const d = t(locale).hero;
 ---
 
-<section id="chaos" class="hero fl-grid-bg" data-theme="dark" data-chapter="01" aria-labelledby="hero-title">
+<section id="chaos" class="hero" data-theme="dark" data-chapter="01" aria-labelledby="hero-title">
+  <!-- Decoratief (ADR-018): brein als achtergrond, vloeit weg naar links en naar onder. -->
+  <div class="hero__visual" aria-hidden="true">
+    <Image
+      src={heroBrein}
+      alt=""
+      widths={[600, 800, 1054]}
+      sizes="(min-width: 900px) min(54vw, 800px), 150vw"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
   <div class="hero__inner">
     <div class="hero__text">
       <p class="fl-kicker fl-label">
@@ -53,52 +65,6 @@ const d = t(locale).hero;
         ))}
       </ol>
     </div>
-
-    <!-- Decoratief: dezelfde inhoud staat in de tekst. -->
-    <div class="hero__chaos-wrap hidden desk:block" aria-hidden="true">
-      <div
-        class="hero__chaos"
-        data-motion="hero-chaos"
-        style={`width: ${chaosBox.width}px; height: ${chaosBox.height}px`}
-      >
-        <svg
-          class="hero__wires"
-          width={chaosBox.width}
-          height={chaosBox.height}
-          viewBox={`0 0 ${chaosBox.width} ${chaosBox.height}`}
-        >
-          {chaosWires.map((path) => (
-            <path class="fl-wire fl-wire--chaos" d={path} />
-          ))}
-        </svg>
-        {chaosNodes.map((n) => (
-          <ProcessNode
-            class="hero__node"
-            state="chaos"
-            index={d.nodeIndex}
-            name={d.nodes[n.node]}
-            rotate={n.rotate}
-            style={`left: ${n.x}px; top: ${n.y}px`}
-          />
-        ))}
-      </div>
-    </div>
-
-    <div
-      class="hero__chaos-mobile desk:hidden"
-      aria-hidden="true"
-      style={`max-width: ${chaosBoxMobile.width}px; height: ${chaosBoxMobile.height}px`}
-    >
-      {chaosNodesMobile.map((n) => (
-        <ProcessNode
-          class="hero__node hero__node--mobile"
-          state="chaos"
-          name={d.nodesMobile[n.node]}
-          rotate={n.rotate}
-          style={`left: ${n.x}px; top: ${n.y}px`}
-        />
-      ))}
-    </div>
   </div>
 
   <ForgeLine part="start" locale={locale} />
@@ -121,6 +87,8 @@ const d = t(locale).hero;
     padding-inline: calc(var(--space-8) + var(--space-2)) var(--space-4);
     display: grid;
     row-gap: var(--space-12);
+    position: relative;
+    z-index: 1; /* tekst boven de beeldlaag */
   }
   .hero__text {
     display: flex;
@@ -191,35 +159,40 @@ const d = t(locale).hero;
     margin-top: var(--space-2);
   }
 
-  /* Het chaos-veld is een vaste doos van 600 × 580 met de board-coördinaten; hij schaalt als geheel. */
-  .hero__chaos-wrap {
-    --chaos-scale: 0.62;
-    position: relative;
-    width: calc(600px * var(--chaos-scale));
-    height: calc(580px * var(--chaos-scale));
-  }
-  .hero__chaos {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform: scale(var(--chaos-scale));
-    transform-origin: 0 0;
-  }
-  .hero__wires {
+  /* Breinbeeld (ADR-018). Geen z-index, opacity of transform op .hero__visual: dan wordt het een eigen
+     stacking context en mengt mix-blend-mode niet meer met de achtergrond van de hero. */
+  .hero__visual {
     position: absolute;
     inset: 0;
-    overflow: visible;
+    overflow: hidden;
+    pointer-events: none;
   }
-  .hero__chaos-mobile {
-    position: relative;
-    width: 100%;
-  }
-  :global(.hero__node) {
+  .hero__visual img {
     position: absolute;
-    border-radius: var(--radius-tile); /* rondere tegels (ADR-017) */
+    display: block;
+    max-width: none;
+    height: auto;
+    /* De achtergrond van het beeld (#0e0e0e) is iets donkerder dan --surface (#111); lighten laat die wegvallen. */
+    mix-blend-mode: lighten;
+    /* Wegvloeien: links naar transparant, onder vóór de strook "Wat we doen". */
+    /* Scoped Astro-CSS krijgt geen automatische prefixen (de globale CSS wel): beide vormen uitgeschreven. */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 38%),
+      linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 38%),
+      linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 96%);
+    mask-composite: intersect;
   }
-  :global(.hero__node--mobile) {
-    min-width: 0;
+  @media (max-width: 899px) {
+    /* Mobiel: stil achtergrondbeeld rechtsboven, achter de kop. */
+    .hero__visual img {
+      width: 150%;
+      top: var(--space-2); /* 8px */
+      right: -55%;
+      opacity: 0.4;
+    }
   }
 
   @media (min-width: 900px) {
@@ -228,9 +201,25 @@ const d = t(locale).hero;
     }
     .hero__inner {
       padding-inline: var(--space-16) var(--space-6);
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
-      column-gap: var(--space-12);
+    }
+    /* Zonder tweede kolom zou de tekst over de hele breedte lopen; 740px houdt de kop op twee regels. */
+    .hero__text {
+      max-width: 740px;
+    }
+    .hero__visual img {
+      width: min(54vw, 800px);
+      top: var(--space-6); /* 24px */
+      /* Rechts uitgelijnd op het kader van 1440px; op bredere schermen schuift het niet naar de rand. */
+      right: max(0px, calc(50% - 720px));
+      opacity: 0.9;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 42%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 60%, transparent 88%);
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 42%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 60%, transparent 88%);
     }
     .hero__strip {
       grid-column: 1 / -1;
@@ -240,16 +229,6 @@ const d = t(locale).hero;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       column-gap: var(--space-8);
       padding-top: 20px;
-    }
-  }
-  @media (min-width: 1100px) {
-    .hero__chaos-wrap {
-      --chaos-scale: 0.7;
-    }
-  }
-  @media (min-width: 1300px) {
-    .hero__chaos-wrap {
-      --chaos-scale: 0.8;
     }
   }
 </style>
