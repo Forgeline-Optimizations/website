@@ -60,7 +60,7 @@ Logo horizontaal wit (licht thema: zwart), vijf hoofdstuklabels (Missie · Aanpa
 ### 01 · Chaos (hero) — `Main.dc.html`
 - **Links** (x 120, y 176, b 680): kicker, `display`-kop (72/76, 2–4 regels), lead (max 560), primaire knop + tekstlink (linkt naar `#werkwijze`).
 - **Fase 8:** h1 = kernzin-titel, daaronder de subtitel; onder de twee kolommen, over de volle breedte, de strook "Wat we doen" met vier onderdelen. Alles past boven de vouw op 1440 × 900 en 1280 × 800.
-- **Rechts:** het breinbeeld als achtergrondlaag (ADR-018), wegvloeiend naar links en onder; geen raster in de hero.
+- **Rechts** staat het grafietkleurige 3D-brein uit `Forgeline-Brain.html`. Het vloeit naar links en onder weg. Op mobiel, bij verminderde beweging en zonder JavaScript of WebGL 2 blijft de bijbehorende poster zichtbaar.
 - **Onderaan** (x 720, y 806): het beginpunt van de forge line: vierkant van 12px met `glow-forge`, label "Scroll · volg de lijn".
 - **Geen rail links** in de hero; de lijn begint pas onderaan het midden.
 
@@ -118,7 +118,7 @@ Regels: één bewegend idee per scherm; alles in `gsap.matchMedia()`; met reduce
 
 | # | Trigger | Wat beweegt |
 |---|---|---|
-| 01 | — | Het breinbeeld staat stil (fase 10). Beginpunt van de lijn pulseert niet, maar gloeit. |
+| 01 | bij laden en muisbeweging | Op desktop kantelt het brein licht mee met de muis en volgt een lichtpunt de oranje lijn. Slepen heeft geen effect. Het beeld komt na 4,5 seconden zonder muisbeweging tot rust. Het beginpunt van de forge line gloeit. |
 | 01→02 | eerste scroll | De forge line tekent zich vanaf het beginpunt naar beneden en buigt naar de rail-positie links (in hoofdstuk 02, Missie). |
 | 01 | bij laden | De strook "Wat we doen" fadet eenmalig in, gestaffeld. |
 | 02, 05 | in beeld | Blokken en kaarten faden eenmalig in (`fade-items.ts`). Geen scrub. |
