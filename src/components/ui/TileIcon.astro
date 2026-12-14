@@ -1,0 +1,47 @@
+---
+export type TileIconName = 'target' | 'layers' | 'check' | 'person' | 'audit' | 'box' | 'pulse';
+
+interface Props {
+  name: TileIconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  class="fl-tile__icon"
+  aria-hidden="true"
+  width="33"
+  height="33"
+  viewBox="0 0 36 36"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  fill="none"
+>
+  {name === 'target' && (
+    <>
+      <circle cx="18" cy="18" r="13" />
+      <circle cx="18" cy="18" r="7" />
+      <path d="M18 1v8m0 18v8M1 18h8m18 0h8" />
+      <circle cx="18" cy="18" r="1.5" fill="var(--tile-ink)" />
+    </>
+  )}
+  {name === 'layers' && <path d="m2 11 16-8 16 8-16 8zM2 18l16 8 16-8M2 25l16 8 16-8" />}
+  {name === 'check' && <path d="M32 17a14 14 0 1 0-3 10m3-18v9h-9M11 18l5 5 9-11" />}
+  {name === 'person' && (
+    <>
+      <circle cx="18" cy="10" r="6.5" />
+      <path d="M5 32v-4q0-7 8-7h10q8 0 8 7v4M18 26v6" />
+    </>
+  )}
+  {name === 'audit' && (
+    <>
+      <circle cx="14" cy="14" r="11" />
+      <path d="m22 22 11 11M8 17v-3m6 3V9m5 8v-6" />
+    </>
+  )}
+  {name === 'box' && <path d="m3 10 15-8 15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M11 6l15 8v8" />}
+  {name === 'pulse' && <path d="M2 18h7l5-12 8 24 5-12h7M6 10a14 14 0 0 1 24 0M6 26a14 14 0 0 0 24 0" />}
+</svg>

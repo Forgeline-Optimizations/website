@@ -6,8 +6,8 @@ export function setup(c: MotionContext): void {
   const root = document.querySelector<HTMLElement>('[data-motion="aanbod"]');
   if (!root) return;
 
-  gsap.from(root.querySelectorAll('.fl-service'), {
-    autoAlpha: 0,
+  gsap.from(root.querySelectorAll('[data-motion-item]'), {
+    opacity: 0,
     y: 16,
     stagger: 0.12,
     duration: c.tokens.durSlow,
