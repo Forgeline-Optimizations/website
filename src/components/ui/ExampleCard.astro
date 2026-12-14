@@ -1,0 +1,80 @@
+---
+import type { Dictionary } from '../../i18n';
+import TileIcon, { type TileIconName } from './TileIcon.astro';
+import '../../styles/tiles.css';
+
+interface Props {
+  id: string;
+  icon: TileIconName;
+  item: Dictionary['missie']['principles'][number] | Dictionary['aanbod']['services'][number];
+  exampleLabel: string;
+}
+
+const { id, icon, item, exampleLabel } = Astro.props;
+const service = 'num' in item ? item : null;
+---
+
+<article class:list={['fl-tile', { 'fl-service': service }]}>
+  <div class="fl-tile__row">
+    {service && (
+      <span class="fl-service__num" aria-hidden="true">
+        {service.num}
+      </span>
+    )}
+    <TileIcon name={icon} />
+    <button
+      type="button"
+      class="fl-tile__toggle"
+      aria-expanded="false"
+      aria-controls={`${id}-example`}
+      aria-label={`${item.title} · ${exampleLabel}`}
+    >
+      <span class="fl-tile__mark" aria-hidden="true"></span>
+    </button>
+  </div>
+  {service && <p class="fl-tile__label fl-service__kicker">{service.kicker}</p>}
+  <h3 class="fl-tile__title">{item.title}</h3>
+  <p class="fl-tile__text">{item.text}</p>
+  {service && (
+    <>
+      <ul class="fl-service__list">
+        {service.items.map((entry) => (
+          <li>{entry}</li>
+        ))}
+      </ul>
+      <p class="fl-tile__label fl-service__meta">{service.meta}</p>
+    </>
+  )}
+  <div class="fl-tile__reveal" id={`${id}-example`}>
+    <div>
+      <p class="fl-tile__example">
+        <span class="fl-tile__label">{exampleLabel}</span>
+        {item.example}
+      </p>
+    </div>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.fl-tile__toggle').forEach((button) => {
+    const tile = button.closest<HTMLElement>('.fl-tile')!;
+    const reveal = document.getElementById(button.getAttribute('aria-controls')!)!;
+    reveal.setAttribute('aria-hidden', 'true');
+
+    button.addEventListener('click', async () => {
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(expanded));
+      reveal.setAttribute('aria-hidden', String(!expanded));
+
+      if (!expanded || window.innerWidth >= 660) return;
+      // Wacht op de werkelijke uitklapduur. Bij minder beweging is het voorbeeld al zichtbaar.
+      await Promise.allSettled(reveal.getAnimations().map((animation) => animation.finished));
+      const { bottom, height } = tile.getBoundingClientRect();
+      if (button.getAttribute('aria-expanded') !== 'true' || bottom <= innerHeight - 30) return;
+
+      // Op een kort scherm krijgt het voorbeeld voorrang als de kaart niet onder de navigatie past.
+      const navHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      tile.scrollIntoView({ block: height > innerHeight - navHeight ? 'end' : 'center' });
+    });
+  });
+</script>

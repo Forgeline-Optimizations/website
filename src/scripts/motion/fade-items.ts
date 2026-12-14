@@ -8,13 +8,14 @@ import type { MotionContext } from './context';
 export function fadeItems(name: string, c: MotionContext): void {
   const items = gsap.utils.toArray<HTMLElement>(`[data-motion="${name}"] [data-motion-item]`);
   if (!items.length) return;
-  gsap.set(items, { autoAlpha: 0, y: 16 });
+  // Met autoAlpha zouden knoppen buiten beeld uit de tabvolgorde verdwijnen.
+  gsap.set(items, { opacity: 0, y: 16 });
   ScrollTrigger.batch(items, {
     start: 'top 85%',
     once: true,
     onEnter: (batch) =>
       gsap.to(batch, {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         duration: c.tokens.durSlow,
         ease: 'power2.out',

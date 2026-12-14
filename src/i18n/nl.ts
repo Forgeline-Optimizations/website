@@ -31,7 +31,8 @@ export const nl = {
     ],
   },
   common: {
-    scrollCue: 'Scroll · volg de lijn',
+    scrollCue: 'Scroll',
+    exampleLabel: 'In de praktijk',
   },
 
   // 01 · Chaos (hero)
@@ -40,7 +41,7 @@ export const nl = {
     kickerShort: 'Procesautomatisering & AI',
     title: kernzin.titel,
     subtitle: kernzin.subtitel,
-    lead: 'Eerst een eerlijke analyse. Daarna automatiseren we alleen wat zich terugverdient, met of zonder AI. Voor kleine mkb-bedrijven in productie, handel en dienstverlening.',
+    lead: 'Eerst een eerlijke analyse. Daarna automatiseren we alleen wat zich terugverdient, met of zonder AI.',
     ctaPrimary: 'Plan een kennismaking',
     ctaSecondary: 'Bekijk onze aanpak',
     servicesLabel: 'Wat we doen',
@@ -67,7 +68,7 @@ export const nl = {
   // 02 · Missie
   missie: {
     name: 'Missie',
-    title: 'Technologie waar het iets oplevert, niet overal',
+    title: 'Technologie waar het iets oplevert',
     lead: 'We helpen organisaties meer te bereiken met dezelfde mensen en middelen: we zoeken de kansen en maken ze waar met de juiste inzet van technologie.',
     vision: {
       label: 'Waar we in geloven',
@@ -81,19 +82,27 @@ export const nl = {
     principles: [
       {
         title: 'Eerst het probleem',
-        text: 'We beginnen bij wat er in je bedrijf misgaat, niet bij een tool. AI zetten we alleen in waar het echt iets toevoegt.',
+        text: 'We beginnen bij de bottlenecks, niet bij een tool. AI zetten we alleen in waar het echt iets toevoegt.',
+        example:
+          'Een team typt orders twee keer over. We zoeken eerst uit waarom de systemen die gegevens niet delen.',
       },
       {
         title: 'Standaardiseren vóór automatiseren',
         text: 'Zonder afgesproken werkwijze geen automatisering. Wie chaos automatiseert, krijgt snellere chaos.',
+        example:
+          'Drie afdelingen gebruiken elk een eigen bestelformulier. We maken er eerst één van, met dezelfde verplichte velden.',
       },
       {
         title: 'Gebouwd om te blijven draaien',
-        text: 'Getest, gedocumenteerd en overgedragen. Geen demo, maar iets waar je team elke dag op kan bouwen.',
+        text: 'Getest, gedocumenteerd en overgedragen. Geen demo, maar iets waar je organisatie op kan bouwen.',
+        example:
+          'Valt een koppeling uit? Je team krijgt een melding en kan de verwerking hervatten zonder dubbele orders.',
       },
       {
         title: 'De mens blijft aan zet',
-        text: 'Waar oordeel of persoonlijk contact telt, blijft een mens betrokken. De beslissingen blijven bij jou.',
+        text: 'Waar oordeel of persoonlijk contact telt, blijft de mens betrokken. De beslissingen blijven bij jou.',
+        example:
+          'Een factuur wijkt af van de bestelling. De software markeert het verschil. Een medewerker beslist over betaling.',
       },
     ],
   },
@@ -151,6 +160,8 @@ export const nl = {
           'Wat je níet moet automatiseren',
         ],
         meta: '3–4 weken · vaste prijs',
+        example:
+          'We volgen een order van aanvraag tot factuur. Je ziet waar handwerk en fouten ontstaan, welke koppeling het meeste oplevert en wat de uitvoering kost.',
       },
       {
         num: '02',
@@ -159,6 +170,8 @@ export const nl = {
         text: 'We bouwen de beste kans uit de audit, testen hem en dragen hem over aan je team.',
         items: ['Plan, bouw en tests', 'Documentatie en overdracht', 'Garantieperiode na oplevering'],
         meta: 'Vaste scope · vaste prijs',
+        example:
+          'We koppelen de webshop aan het ordersysteem. Samen testen we nieuwe orders, wijzigingen en annuleringen. Daarna leert je team hoe het uitzonderingen opvangt.',
       },
       {
         num: '03',
@@ -167,6 +180,8 @@ export const nl = {
         text: 'We houden het draaiend en verbeteren het, maand na maand.',
         items: ['Monitoring en fixes', 'Kleine verbeteringen', 'Periodieke procescheck'],
         meta: 'Maandelijks abonnement',
+        example:
+          'Een leverancier verandert de opmaak van een orderbestand. We detecteren de afwijking, passen de koppeling aan en controleren of alle orders zijn verwerkt.',
       },
     ],
     note: 'Prijzen bespreken we in een eerste gesprek. Afhankelijk van je regio en sector is een deel van het advieswerk subsidiabel; we wijzen je de weg.',

@@ -1,6 +1,7 @@
 ---
 // 02 · Missie (ADR-016): missie als lead, links visie en ambitie, rechts de vier principes.
 import Chapter from '../components/site/Chapter.astro';
+import ExampleCard from '../components/ui/ExampleCard.astro';
 import { t, type Locale } from '../i18n';
 
 interface Props {
@@ -8,7 +9,8 @@ interface Props {
 }
 
 const { locale = 'nl' } = Astro.props;
-const d = t(locale).missie;
+const { missie: d, common } = t(locale);
+const icons = ['target', 'layers', 'check', 'person'] as const;
 ---
 
 <Chapter
@@ -34,11 +36,10 @@ const d = t(locale).missie;
       <p class="fl-label missie__label" id="missie-principles">
         {d.principlesLabel}
       </p>
-      <ul class="missie__principles" aria-labelledby="missie-principles">
-        {d.principles.map((p) => (
-          <li class="fl-card fl-card--line" data-motion-item>
-            <h3 class="missie__principle">{p.title}</h3>
-            <p class="missie__principle-text">{p.text}</p>
+      <ul class="fl-tile-grid missie__principles" aria-labelledby="missie-principles">
+        {d.principles.map((p, i) => (
+          <li data-motion-item>
+            <ExampleCard id={`missie-${i}`} item={p} icon={icons[i]} exampleLabel={common.exampleLabel} />
           </li>
         ))}
       </ul>
@@ -66,35 +67,25 @@ const d = t(locale).missie;
     color: var(--ink-muted);
   }
   .missie__principles {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
-  .missie__principle {
-    margin: 0 0 var(--space-2);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 20px;
-    line-height: 26px;
-  }
-  .missie__principle-text {
-    margin: 0;
-    font-size: 15px;
-    line-height: 23px;
-    color: var(--ink-muted);
-  }
-  @media (min-width: 900px) {
-    .missie__beliefs,
+  @media (min-width: 661px) {
     .missie__principles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (min-width: 1200px) {
+  @media (min-width: 900px) {
+    .missie__beliefs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1101px) {
     .missie {
-      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-      column-gap: var(--space-16);
+      grid-template-columns: 34% minmax(0, 1fr);
+      column-gap: 5.7%;
+    }
+    .missie__principles {
+      gap: var(--space-4);
     }
     .missie__beliefs {
       grid-template-columns: minmax(0, 1fr);
