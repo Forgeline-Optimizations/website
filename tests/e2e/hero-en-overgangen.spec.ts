@@ -5,11 +5,13 @@ for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
 ]) {
-  test(`brain image at ${viewport.width}`, async ({ page }) => {
+  test(`brain poster with reduced motion at ${viewport.width}`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const visual = page.locator('#chaos .hero__visual');
     await expect(visual).toHaveAttribute('aria-hidden', 'true');
+    await expect(visual.locator('canvas')).toBeHidden();
     const img = visual.locator('img');
     await expect(img).toHaveAttribute('alt', '');
     await expect(img).toBeVisible();
@@ -17,6 +19,67 @@ for (const viewport of [
     await expect(page.locator('#chaos .fl-node')).toHaveCount(0);
   });
 }
+
+test('brain follows mouse movement and ignores dragging', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', '3D alleen op desktop');
+  await page.goto('/');
+  const canvas = page.locator('[data-motion="hero-brain"]');
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
+  await expect(canvas).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('.hero__visual img')).toBeHidden();
+
+  // Lees de echte rotatiematrix uit. De vonk beweegt ook zonder muis,
+  // dus twee verschillende screenshots bewijzen nog geen interactie.
+  const tilt = await canvas.evaluateHandle((el: HTMLCanvasElement) => {
+    const gl = el.getContext('webgl2')!;
+    const setMatrix = gl.uniformMatrix3fv.bind(gl);
+    const state = { yaw: 0, frames: 0 };
+    gl.uniformMatrix3fv = (...args) => {
+      state.yaw = Array.from(args[2])[6]; // sin van de draaihoek rond de verticale as
+      state.frames++;
+      setMatrix(...args);
+    };
+    return state;
+  });
+  const yaw = () => tilt.evaluate((s) => s.yaw);
+  await page.mouse.move(1410, 320);
+  await expect.poll(yaw).toBeGreaterThan(0.05);
+
+  await page.mouse.down();
+  await page.mouse.move(80, 320);
+  const frames = await tilt.evaluate((s) => s.frames);
+  await expect.poll(() => tilt.evaluate((s) => s.frames)).toBeGreaterThan(frames + 3);
+  expect(await yaw()).toBeGreaterThan(0);
+  await page.mouse.up();
+  await page.mouse.move(30, 320);
+  await expect.poll(yaw).toBeLessThan(-0.05);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(canvas).toBeHidden();
+  await expect(page.locator('.hero__visual img')).toBeVisible();
+});
+
+test('brain poster remains visible without WebGL', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', '3D alleen op desktop');
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: Parameters<typeof getContext>
+    ) {
+      if (args[0] === 'webgl2') {
+        this.dataset.unavailable = '';
+        return null;
+      }
+      return getContext.apply(this, args);
+    } as typeof getContext;
+  });
+  await page.goto('/');
+  await expect(page.locator('.hero__visual canvas')).toHaveAttribute('data-unavailable', '', {
+    timeout: 10_000,
+  });
+  await expect(page.locator('.hero__visual img')).toBeVisible();
+});
 
 for (const viewport of [
   { width: 1440, height: 900 },

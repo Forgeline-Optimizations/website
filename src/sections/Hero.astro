@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.astro';
 import ForgeLine from '../components/site/ForgeLine.astro';
 import { t, type Locale } from '../i18n';
 import { Image } from 'astro:assets';
-import heroBrein from '../assets/images/hero-brein.png';
+import heroBrein from '../assets/images/hero-brein.webp';
 
 interface Props {
   locale?: Locale;
@@ -17,12 +17,13 @@ const d = t(locale).hero;
 ---
 
 <section id="chaos" class="hero" data-theme="dark" data-chapter="01" aria-labelledby="hero-title">
-  <!-- Decoratief (ADR-018): brein als achtergrond, vloeit weg naar links en naar onder. -->
+  <!-- De poster en het 3D-model delen dezelfde uitsnede en raken de bediening niet. -->
   <div class="hero__visual" aria-hidden="true">
+    <canvas data-motion="hero-brain" width="1050" height="890"></canvas>
     <Image
       src={heroBrein}
       alt=""
-      widths={[600, 800, 1054]}
+      widths={[600, 800, 1050]}
       sizes="(min-width: 900px) min(54vw, 800px), 150vw"
       loading="eager"
       decoding="async"
@@ -167,12 +168,16 @@ const d = t(locale).hero;
     overflow: hidden;
     pointer-events: none;
   }
-  .hero__visual img {
+  .hero__visual canvas:not([data-ready]),
+  .hero__visual canvas[data-ready] + img {
+    visibility: hidden;
+  }
+  .hero__visual :is(img, canvas) {
     position: absolute;
     display: block;
     max-width: none;
     height: auto;
-    /* De achtergrond van het beeld (#0e0e0e) is iets donkerder dan --surface (#111); lighten laat die wegvallen. */
+    aspect-ratio: 105 / 89;
     mix-blend-mode: lighten;
     /* Wegvloeien: links naar transparant, onder vóór de strook "Wat we doen". */
     /* Scoped Astro-CSS krijgt geen automatische prefixen (de globale CSS wel): beide vormen uitgeschreven. */
@@ -187,7 +192,7 @@ const d = t(locale).hero;
   }
   @media (max-width: 899px) {
     /* Mobiel: stil achtergrondbeeld rechtsboven, achter de kop. */
-    .hero__visual img {
+    .hero__visual :is(img, canvas) {
       width: 150%;
       top: var(--space-2); /* 8px */
       right: -55%;
@@ -208,18 +213,23 @@ const d = t(locale).hero;
     .hero__text {
       max-width: 740px;
     }
-    .hero__visual img {
+    /* Houd de intro vrij van de oranje lijn op smallere laptops. */
+    .hero .fl-lead {
+      width: 44vw;
+    }
+    .hero__visual :is(img, canvas) {
       width: min(54vw, 800px);
-      top: var(--space-6); /* 24px */
+      /* Op hoge schermen schuift het brein mee met de gecentreerde tekst. */
+      top: max(var(--space-6), calc(50% - 390px));
       /* Rechts uitgelijnd op het kader van 1440px; op bredere schermen schuift het niet naar de rand. */
       right: max(0px, calc(50% - 720px));
       opacity: 0.9;
       -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 42%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 60%, transparent 88%);
+        linear-gradient(to right, transparent 9%, #000 36%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 58%, transparent 82%);
       mask-image:
-        linear-gradient(to right, transparent 0%, #000 42%),
-        linear-gradient(to bottom, transparent 0%, #000 12%, #000 60%, transparent 88%);
+        linear-gradient(to right, transparent 9%, #000 36%),
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 58%, transparent 82%);
     }
     .hero__strip {
       grid-column: 1 / -1;
