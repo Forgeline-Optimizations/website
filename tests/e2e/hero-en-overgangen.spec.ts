@@ -22,11 +22,15 @@ for (const viewport of [
 
 test('brain follows mouse movement and ignores dragging', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', '3D alleen op desktop');
+  await page.clock.install({ time: 0 });
   await page.goto('/');
   const canvas = page.locator('[data-motion="hero-brain"]');
   await expect(canvas).toBeVisible({ timeout: 15_000 });
   await expect(canvas).toHaveCSS('pointer-events', 'none');
   await expect(page.locator('.hero__visual img')).toBeHidden();
+
+  // Laat de introductie aflopen. De eerste muisbeweging moet het brein zelf weer activeren.
+  await page.clock.pauseAt(60_000);
 
   // Lees de echte rotatiematrix uit. De vonk beweegt ook zonder muis,
   // dus twee verschillende screenshots bewijzen nog geen interactie.
@@ -41,19 +45,26 @@ test('brain follows mouse movement and ignores dragging', async ({ page }, testI
     };
     return state;
   });
-  const yaw = () => tilt.evaluate((s) => s.yaw);
+  // Op een trage CI-runner kan de animatie al stoppen voordat er vier frames zijn getekend.
+  // Stap per frame met de maximale tijdstap van de renderer, ook bij softwarematige WebGL.
+  const readTilt = async () => {
+    for (let i = 0; i < 6; i++) await page.clock.fastForward(64);
+    return tilt.jsonValue();
+  };
   await page.mouse.move(1410, 320);
-  await expect.poll(yaw).toBeGreaterThan(0.05);
+  const right = await readTilt();
+  expect(right.yaw).toBeGreaterThan(0.05);
 
   await page.mouse.down();
   await page.mouse.move(80, 320);
-  const frames = await tilt.evaluate((s) => s.frames);
-  await expect.poll(() => tilt.evaluate((s) => s.frames)).toBeGreaterThan(frames + 3);
-  expect(await yaw()).toBeGreaterThan(0);
+  const dragging = await readTilt();
+  expect(dragging.frames).toBeGreaterThan(right.frames + 3);
+  expect(dragging.yaw).toBeGreaterThan(0);
   await page.mouse.up();
   await page.mouse.move(30, 320);
-  await expect.poll(yaw).toBeLessThan(-0.05);
+  expect((await readTilt()).yaw).toBeLessThan(-0.05);
 
+  await page.clock.resume();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(canvas).toBeHidden();
   await expect(page.locator('.hero__visual img')).toBeVisible();
