@@ -31,7 +31,7 @@ export const nl = {
     ],
   },
   common: {
-    scrollCue: 'Scroll · volg de lijn',
+    scrollCue: 'Scroll',
     exampleLabel: 'In de praktijk',
   },
 
@@ -41,7 +41,7 @@ export const nl = {
     kickerShort: 'Procesautomatisering & AI',
     title: kernzin.titel,
     subtitle: kernzin.subtitel,
-    lead: 'Eerst een eerlijke analyse. Daarna automatiseren we alleen wat zich terugverdient, met of zonder AI. Voor kleine mkb-bedrijven in productie, handel en dienstverlening.',
+    lead: 'Eerst een eerlijke analyse. Daarna automatiseren we alleen wat zich terugverdient, met of zonder AI.',
     ctaPrimary: 'Plan een kennismaking',
     ctaSecondary: 'Bekijk onze aanpak',
     servicesLabel: 'Wat we doen',
@@ -68,7 +68,7 @@ export const nl = {
   // 02 · Missie
   missie: {
     name: 'Missie',
-    title: 'Technologie waar het iets oplevert, niet overal',
+    title: 'Technologie waar het iets oplevert',
     lead: 'We helpen organisaties meer te bereiken met dezelfde mensen en middelen: we zoeken de kansen en maken ze waar met de juiste inzet van technologie.',
     vision: {
       label: 'Waar we in geloven',
@@ -82,7 +82,7 @@ export const nl = {
     principles: [
       {
         title: 'Eerst het probleem',
-        text: 'We beginnen bij wat er in je bedrijf misgaat, niet bij een tool. AI zetten we alleen in waar het echt iets toevoegt.',
+        text: 'We beginnen bij de bottlenecks, niet bij een tool. AI zetten we alleen in waar het echt iets toevoegt.',
         example:
           'Een team typt orders twee keer over. We zoeken eerst uit waarom de systemen die gegevens niet delen.',
       },
@@ -94,13 +94,13 @@ export const nl = {
       },
       {
         title: 'Gebouwd om te blijven draaien',
-        text: 'Getest, gedocumenteerd en overgedragen. Geen demo, maar iets waar je team elke dag op kan bouwen.',
+        text: 'Getest, gedocumenteerd en overgedragen. Geen demo, maar iets waar je organisatie op kan bouwen.',
         example:
           'Valt een koppeling uit? Je team krijgt een melding en kan de verwerking hervatten zonder dubbele orders.',
       },
       {
         title: 'De mens blijft aan zet',
-        text: 'Waar oordeel of persoonlijk contact telt, blijft een mens betrokken. De beslissingen blijven bij jou.',
+        text: 'Waar oordeel of persoonlijk contact telt, blijft de mens betrokken. De beslissingen blijven bij jou.',
         example:
           'Een factuur wijkt af van de bestelling. De software markeert het verschil. Een medewerker beslist over betaling.',
       },
